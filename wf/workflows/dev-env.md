@@ -55,6 +55,10 @@
 
 [線上戰鬥](https://justty32.github.io/mecha-srpg/)｜[營運](https://justty32.github.io/mecha-srpg/#/ops)｜[百科](https://justty32.github.io/mecha-srpg/#/wiki)。每次推送 main 後，[Pages 工作流](https://github.com/justty32/mecha-srpg/actions/workflows/pages.yml) 以 Node 24 與現有 lock 建置、只發布 dist，也可在 Actions 手動執行；部署用 `/mecha-srpg/` base，本機仍以 `npm run dev` 開根路徑。營運存檔與操作設定存在該瀏覽器的 localStorage：localhost 與 Pages 分開、不跨裝置同步，清網站資料即消失（2026-10-29 pages-1029 交付，原證據見 git `3fad8aea`）。
 
+## Godot 遷移工具
+
+2026-12-08 的本機 Godot、skills 與 MCP 準備見 [Godot 開發工具](dev-env/godot.md)。
+
 ## 交接
 
 - 環境就緒要開工 → [feature-dev](feature-dev/README.md)；先確認驗證跑得動 → [testing](testing.md)。

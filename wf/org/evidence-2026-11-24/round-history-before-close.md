@@ -28,11 +28,11 @@ main 已讀 testing、user、SESSION-LOG、WAIT_USER、playtest-1118 REPORT 並�
 
 基準命令取得 HEAD，暫存目錄的頂層檔案查詢未輸出，尚不能證明舊戰役存檔可復用。git diff --check 未輸出錯誤；同一 shell 後續 wf-lint 只輸出入口後超過 30 秒，被工具終止整組程序；本輪文件 lint 未完成，不宣稱通過，也未重試。
 
-第一輪審查完成，三項發現與驗收已抽到 [review-2026-11-24.json](review-2026-11-24.json)（3 列）。main 對照正式 objectives、flow、unitName 與契約重繪路徑，接受為靜態確認待執行重現；兩位 reviewer 均已 rm。根中心回覆共用鎖尚未裁示，繼續僅靜態工作。
+第一輪審查完成，三項發現與驗收已抽到 [review-2026-11-24.json](../review-2026-11-24.json)（3 列）。main 對照正式 objectives、flow、unitName 與契約重繪路徑，接受為靜態確認待執行重現；兩位 reviewer 均已 rm。根中心回覆共用鎖尚未裁示，繼續僅靜態工作。
 
 本機 codex 入口首行是 Node shebang，故目前也不啟動 codex 工人，不找原生 binary 繞過；已將此範圍告知根中心。測試檔在 CLAIMS 仍列 test-prune-1105 領地；程序查詢未發現 codex exec 或具名舊線，但不足以證明其他 session 不持有領地，不自行撤銷舊 claim。
 
-修正範圍、取捨與固定驗收已寫成 [修正切片草案](fix-2026-11-24-draft.md)，尚未派工。獨立重跑 git diff --check 通過；資料表連結檢查為空且 exit 0。明確確認 /tmp/mecha-play-1118 目錄不存在，不能沿用原第28天存檔，後續需新局或使用者提供存檔。文件整體 lint 仍屬逾時未完成。
+修正範圍、取捨與固定驗收已寫成 [修正切片草案](../fix-2026-11-24-draft.md)，尚未派工。獨立重跑 git diff --check 通過；資料表連結檢查為空且 exit 0。明確確認 /tmp/mecha-play-1118 目錄不存在，不能沿用原第28天存檔，後續需新局或使用者提供存檔。文件整體 lint 仍屬逾時未完成。
 
 組織經驗：把不能跑動態驗證時的工作切成兩個有明確檔案邊界的唯讀審查，比開常駐部門更容易回收。規範要求每次啟動先 check；本輪沿用已驗過定義但漏做當輪 check，已記錄此流程缺口，下輪啟動補回，不把首次驗證當永久保證。資源限制應明定是否涵蓋 CLI launcher，不能只看任務是否為遊戲測試。是否值得工具化，待實際重複步驟後再判斷，不先造工具。
 
@@ -42,4 +42,4 @@ main 已讀 testing、user、SESSION-LOG、WAIT_USER、playtest-1118 REPORT 並�
 
 13:38診斷：FSM review已回收；main沿原成功npm入口加DEBUG，build20秒、preview HTTP200，證實此環境能啟動，未證實codex環境原因。原精確grep加^$匹配不到Playwright帶前綴全名；--list改子字串確認唯一1案，再執行取計時。e2e-timed.log：load17.326秒+runBattle13.378秒，settle-request已32.658秒，沒有browser evaluate-enter標記即整案30秒逾時。本次證實前置耗盡預算，不是settle耗30秒。正在FSM e2e-budget-1124評估原案專屬標準前置拆分，僅1檔可寫，禁止改timeout/seed/斷言；definition當輪check過，不跑Node。
 
-13:53更新：[觀戰預算修正與驗證](evidence-2026-11-24/e2e-budget-report.md)。單案原斷言全過，FSM已回收撤領地；修改後完整e2e待驗，舊failed閘門保留。
+13:53更新：[觀戰預算修正與驗證](e2e-budget-report.md)。單案原斷言全過，FSM已回收撤領地；修改後完整e2e待驗，舊failed閘門保留。

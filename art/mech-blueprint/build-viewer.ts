@@ -1,9 +1,10 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { stripTypeScriptTypes } from 'node:module';
 import { loadBlueprint } from './build.ts';
 import { buildLayout } from './layout.ts';
+import { loadOverlapData } from './overlap-data.ts';
 import { verifyBlueprint } from './verify.ts';
 import { renderBlueprint, explodedMatrix } from './render.ts';
 import type { Attachment, Diagnostic, OverlapRule } from './schema.ts';
@@ -31,9 +32,7 @@ export async function buildViewer(directory = fileURLToPath(new URL('./', import
     diagnostics.push({ code: 'attachments-data', severity: 'error', ids: [], message: String(e) });
   }
   try {
-    const data = await json('overlaps');
-    overlaps = Array.isArray(data) ? data : (data.rules ?? data.overlaps);
-    if (!Array.isArray(overlaps)) throw new Error('overlaps must be an array');
+    ({ rules: overlaps } = await loadOverlapData(pathToFileURL(resolve(directory, 'data') + sep)));
   } catch (e) {
     overlaps = [];
     diagnostics.push({ code: 'overlaps-data', severity: 'error', ids: [], message: String(e) });

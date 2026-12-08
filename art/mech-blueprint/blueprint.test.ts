@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import type { Attachment, Blueprint, Joint, OverlapIntent, Region } from './schema.ts';
+import type { Attachment, Blueprint, Joint, Region } from './schema.ts';
 import { buildLayout, planOverlapRules, validateAttachmentGeometry, validateOrder } from './layout.ts';
 import { contains, convexHull, parseSvgGeometry, regionArea, regionDifference, regionIntersection, transformRegion } from './geometry.ts';
 import { frameMatrix, interpolatePose, sampleTransition, slotMatrices, transformPoint, worldMatrices } from './rig.ts';
 import { loadBlueprint } from './build.ts';
+import { loadOverlapData } from './overlap-data.ts';
 import { readFile } from 'node:fs/promises';
 import { allowedOverlap } from './layout.ts';
 
@@ -106,14 +107,15 @@ test('real trial SVGs pass locally, then moved chest armor and shoulder keepOut 
   assert.ok(validateAttachmentGeometry(getAttachment(shoulder),getOrder(shoulder),wrongShoulder).some(d=>d.code==='keepout'));
   const worlds=worldMatrices(b.rig.bones),matrices=slotMatrices(b.slots.slots,worlds),frame=parseSvgGeometry(await readSource('torso-frame'),'torso-frame');
   const overlap=regionIntersection(transformRegion(wrongChest,matrices[getOrder(chest).slot]!),transformRegion(frame,matrices[getOrder('torso-frame').slot]!));
-  const {rules}=JSON.parse(await readFile(new URL('data/overlaps.json',base),'utf8'));
+  const {rules}=await loadOverlapData();
   assert.ok(regionArea(allowedOverlap(overlap,chest,'torso-frame','bind',rules,worlds))>1);
 });
 test('float-jitter hull preserves corners and a fixed local joint zone stays valid through rotated frames',async()=>{
   const hull=convexHull([[-9,171],[-9+1e-13,175],[-9-1e-13,177],[9,171],[9,177]]);
   const rectangle:Region=[[[ -9,171],[9,171],[9,177],[-9,177]]];
   assert.ok(contains([hull],rectangle));assert.ok(contains(rectangle,[hull]));
-  const b=await loadBlueprint(),data=JSON.parse(await readFile(new URL('data/overlaps.json',import.meta.url),'utf8')) as {intents:OverlapIntent[]};
+  const b=await loadBlueprint(),data=await loadOverlapData();
+  assert.ok(data.intents);
   const intent=data.intents.find(p=>p.a==='arm-left-forearm-frame'&&p.b==='arm-left-hand-gauntlet')!;
   assert.ok(intent);const rules=planOverlapRules(b,[intent]),bindRule=rules.find(r=>r.poses.includes('bind'))!;
   const localOverlap:Region=[[[ -8.9,171.1],[-8.6,171.1],[-8.6,171.4],[-8.9,171.4]]];
@@ -129,6 +131,5 @@ test('float-jitter hull preserves corners and a fixed local joint zone stays val
     assert.ok(regionArea(allowedOverlap(worldOverlap,intent.a,intent.b,target.id,wrongRules,worlds))>.05);
   }
   const regenerated=planOverlapRules(b,data.intents);
-  const saved=JSON.parse(await readFile(new URL('data/overlaps.json',import.meta.url),'utf8'));
-  assert.equal(saved.revision,b.design.revision);assert.deepEqual(regenerated,saved.rules);
+  assert.equal(data.revision,b.design.revision);assert.deepEqual(regenerated,data.rules);
 });

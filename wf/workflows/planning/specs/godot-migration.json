@@ -1,0 +1,124 @@
+{
+ "contract": "wf-table/1",
+ "source": "godot-migration.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "id",
+  "source",
+  "scope",
+  "target",
+  "verification",
+  "evidence",
+  "status"
+ ],
+ "rows": [
+  {
+   "id": "core",
+   "source": "src/core/ (13 TS / 4 tests / 930 non-test lines)",
+   "scope": "PCG32、事件、canonical JSON/FNV、NumExpr、id、深複製、人物年齡與全部資料型別",
+   "target": "game/core/",
+   "verification": "已知PCG序列、UTF-8與特殊數值、clone獨立性、NumExpr及事件seq正反例",
+   "evidence": "src/core/rng.ts createRng/nextU32; eventlog.ts canonicalJson/fnv1a64; src/core/*.test.ts",
+   "status": "planned"
+  },
+  {
+   "id": "content",
+   "source": "src/content/ (8 TS / 3 tests)、schemas/、content/base/",
+   "scope": "所有pack拓樸/覆蓋、schema子集、引用、registries、rules、怪獸override、世界內容與語意lint",
+   "target": "game/content/、game/ops/content/；content/維持來源",
+   "verification": "真實全包counts/ids/hash等價、壞schema/引用拒絕、查詢不污染DB",
+   "evidence": "src/content/loader.ts loadPacks/checkMerged; contentdb.ts createContentDB; src/ops/content/load.ts loadWorldPacks",
+   "status": "planned"
+  },
+  {
+   "id": "rules",
+   "source": "src/rules/ (47 TS / 23 tests / 2737 non-test lines)",
+   "scope": "turn/command/state、層/傷害/命中/部位/防禦/傳導、池/效果/人物/士氣/控制、移動/撤離/目標/物件/戰果",
+   "target": "game/rules/",
+   "verification": "原規則單元/黃金/回歸逐事件與狀態對照；合法/非法命令與preview不改狀態",
+   "evidence": "src/rules/index.ts; command.ts; flow.ts; test/golden.test.ts; test/rules/",
+   "status": "planned"
+  },
+  {
+   "id": "ai",
+   "source": "src/ai/ (22 TS / 2121 lines)、test/ai/",
+   "scope": "全部policies、RulesQuery adapter、knowledge、intent/AND撤退、搜索記憶、支援/部位/角色評分",
+   "target": "game/ai/",
+   "verification": "同seed同命令、RNG次序、敵我情報與離場殘影、拒絕不提交記憶、既有AI覆蓋與平衡基準",
+   "evidence": "src/ai/agent.ts; knowledge.ts; search.ts; intent.ts; adapters/rules-adapter.ts; test/ai/",
+   "status": "planned"
+  },
+  {
+   "id": "battle_sim",
+   "source": "src/sim/ (10 TS / 1111 non-test lines)、test/sim/",
+   "scope": "setup/slot出口派生、run/session/preview/legal actions、重播/存檔、probe/measure",
+   "target": "game/sim/、game/tools/",
+   "verification": "6戰鬥黃金、同輸入逐事件/hash、save重播/快照/內容不符、手動/AI/觀戰共用路徑",
+   "evidence": "src/sim/session.ts BattleSession; run.ts scenarioToSetup/runBattle; save.ts; exits.ts; test/golden/",
+   "status": "planned"
+  },
+  {
+   "id": "operations",
+   "source": "src/ops/ (152 TS / 57 tests / 8939 non-test lines)",
+   "scope": "state/ledger/calendar、world/grid/move/fog/rifts/blight/actors/lords、市場/補彈、crew/ship/jobs/debt/restraint/growth、contracts、war外交/作戰/研發、八段time、text、sortie/sim",
+   "target": "game/ops/ 按原子目錄",
+   "verification": "各模組既有單元與長期不變量、6戰役hash及campaign fixture；八段中斷/續跑與帳本守恆",
+   "evidence": "src/ops/time/tick.ts tickDaily; time/commands.ts; sim/invariants.ts; sim/save.ts; test/campaigns/",
+   "status": "planned"
+  },
+  {
+   "id": "sortie_save",
+   "source": "src/ops/sortie/、src/ops/sim/replay.ts、src/ui-adapter/ops/vm/controller.ts",
+   "scope": "編成/駕駛/座位/友軍/目標生成、begin/finish/cancel、戰果/戰利品/成長去重、campaign命令記錄與存讀",
+   "target": "game/ops/sortie/、game/ops/sim/、game/ui/ops/",
+   "verification": "完整接約航行出戰返回、互動/自動戰役hash等價、cancel原狀、重播不調battle runner、壞記錄拒絕",
+   "evidence": "OpsController execute/launch/serialize/fromSave; replayCampaign; src/mcp/sortie.test.ts",
+   "status": "planned"
+  },
+  {
+   "id": "battle_ui",
+   "source": "src/ui-adapter/vm/ (不含wiki)、src/ui-adapter/dom/ (不含wiki)",
+   "scope": "三頁殼、戰鬥VM/controller/presentation、可視區、按鈕/選部位/預覽/確認/快捷鍵/tooltip/演出skip/縮放/拖曳",
+   "target": "game/ui/battle/、game/ui/shared/、scenes/battle/、scenes/shared/",
+   "verification": "實例化真實Control場景、訊號/輸入轉命令、busy/skip/confirm/cancel、視圖不洩露未見敵、160方格可視區",
+   "evidence": "src/ui-adapter/vm/types.ts; controller.ts; dom/main.ts; e2e/battle.spec.ts; vm/boundary.test.ts",
+   "status": "planned"
+  },
+  {
+   "id": "ops_ui",
+   "source": "src/ui-adapter/ops/{vm,dom}/",
+   "scope": "船艙/世界圖/契約/人物機庫/修理科研/拘束/市場/事件/編成/戰果/存讀/命名/快捷鍵",
+   "target": "game/ui/ops/、scenes/ops/",
+   "verification": "真實三頁切換保留狀態、操作選單覆蓋、出戰返回一次性結算、存讀限制、地圖與touch輸入邊界",
+   "evidence": "src/ui-adapter/ops/vm/controller.ts; snapshot.ts; dom/main.ts; e2e/ops-campaign.spec.ts; e2e/ops-map.spec.ts",
+   "status": "planned"
+  },
+  {
+   "id": "wiki",
+   "source": "src/ui-adapter/vm/wiki/、src/ui-adapter/dom/wiki/、content/lore/",
+   "scope": "完整索引/分類/搜尋/卡片/引用/反向引用/年表/markdown/hidden與rumor/導航快捷鍵",
+   "target": "game/wiki/、game/ui/wiki/、scenes/wiki/",
+   "verification": "實際內容與各kind卡片、搜尋跳轉返回、hidden進索引前剔除、壞引用/循環處理、頁切換生命週期",
+   "evidence": "src/ui-adapter/vm/wiki/index.ts buildWikiIndex; visibility.ts publicFiles; dom/wiki/boot.ts; e2e/wiki.spec.ts",
+   "status": "planned"
+  },
+  {
+   "id": "tools_tests",
+   "source": "src/mcp/ (24 TS / 11 tests)、scripts/content/、test/fuzz/、content/lore/check.ts、content/worldgen.ts",
+   "scope": "遊戲MCP battle/campaign批次與觀察、CLI、內容驗證/index/worldgen、probe/health/fuzz及170個TS測試行為映射",
+   "target": "game/tools/、tests/godot/；既有wf Python工具保持獨立",
+   "verification": "真實process initialize/list/call及非法參數、CLI exits、全測試覆蓋映射、checker正反例、無Node遊戲依賴",
+   "evidence": "src/mcp/README/tools.md; protocol.ts; cli.ts; package.json scripts; test/README.md",
+   "status": "planned"
+  },
+  {
+   "id": "delivery",
+   "source": "package.json、vite/playwright/tsconfig、.github/workflows/pages.yml、README/PROJECT/SPEC/wf",
+   "scope": "Godot啟動/匯出/CI、內容打包、本機存檔、文件與舊棧退役；獨立art試作需明列支援範圍",
+   "target": "project.godot、export_presets.cfg、scripts/godot/、.github/workflows/及文件",
+   "verification": "無Node環境headless主流程、完整內容匯出、現行Web發行能力或使用者新裁示、tracked≤1MB與justty32提交",
+   "evidence": "pages.yml npm ci/build; src/ui-adapter/ops/dom/main.ts SAVE_KEY; art/README.md; user/working.md",
+   "status": "planned"
+  }
+ ]
+}
