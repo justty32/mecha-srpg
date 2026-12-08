@@ -1,0 +1,20 @@
+extends RefCounted
+const Verbs=preload("res://game/ops/text/verbs.gd")
+const Templates=preload("res://game/ops/text/templates.gd")
+const VERBS=Verbs.VERBS
+const OPS_LOG_FILTERS=Templates.OPS_LOG_FILTERS
+static func legal_verbs() -> String: return Verbs.legal_verbs()
+static func find_verb(word: String) -> Variant: return Verbs.find_verb(word)
+static func parse(line: String,s: Dictionary,world: Variant) -> Dictionary: return load("res://game/ops/text/parse.gd").parse(line,s,world)
+static func entity_name(id: String,s: Dictionary,world: Variant) -> String: return load("res://game/ops/text/names.gd").entity_name(id,s,world)
+static func format_command(cmd: Dictionary,s: Dictionary={},world: Variant=null) -> Dictionary: return load("res://game/ops/text/format.gd").format_command(cmd,s,world)
+static func render(s: Dictionary,events: Array,world: Variant,db: Variant,show_map: bool=false) -> Dictionary: return load("res://game/ops/text/render.gd").render(s,events,world,db,show_map)
+static func interpolate(template: String,values: Dictionary) -> String: return Templates.interpolate(template,values)
+static func template_entries(world: Variant) -> Dictionary: return Templates.template_entries(world)
+static func event_log(event: Dictionary,s: Dictionary,world: Variant) -> Dictionary: return Templates.event_log(event,s,world)
+static func events_log(events: Array,s: Dictionary,world: Variant,limit: float=INF) -> Array: return Templates.events_log(events,s,world,limit)
+static func filter_log_events(events: Array,s: Dictionary,filter: String,world: Variant) -> Array: return Templates.filter_log_events(events,s,filter,world)
+static func current_room(s: Dictionary) -> String: return load("res://game/ops/text/rooms.gd").current_room(s)
+static func room_definition(id: String,world: Variant) -> Variant: return load("res://game/ops/text/rooms.gd").room_definition(id,world)
+static func room_available(id: String,s: Dictionary,world: Variant,db: Variant) -> Dictionary: return load("res://game/ops/text/rooms.gd").room_available(id,s,world,db)
+static func describe_room(id: String,s: Dictionary,world: Variant,db: Variant) -> Dictionary: return load("res://game/ops/text/rooms.gd").describe_room(id,s,world,db)

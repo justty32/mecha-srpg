@@ -10,7 +10,7 @@ const POWERS_OF_FIVE := [
 
 # 傳入有限的 binary64。JS Number 的最短十進位必須落在相鄰 binary64 的中點內。
 static func format_number(number: float) -> Variant:
-	if absf(number) <= 9007199254740991.0 and number == floorf(number):
+	if absf(number) <= float(9007199254740991) and number == floorf(number):
 		return str(int(number))
 
 	var bytes := PackedByteArray()

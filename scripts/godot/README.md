@@ -8,7 +8,7 @@ python -IB scripts/godot/mcp-native.py smoke
 python -IB scripts/godot/mcp-native.py serve
 ```
 
-`prepare` 會向 GitHub 取得指定 commit 的來源壓縮檔，驗 SHA-256，並把完整 MIT addon 安裝到 `.godot-tools/mcp-project/addons/godot_mcp/`。已下載的壓縮檔會重用。`smoke` 會暫時啟動 headless editor、呼叫原生工具並驗證結果，之後 Godot 自行退出。煙測場景、資源和腳本留在隔離專案的 `mcp-smoke-*` 目錄，日誌、編輯器設定和 Godot 使用者資料都在 `.godot-tools/runtime/`。`serve` 在終端前景常駐，結束時按 Ctrl+C。兩種啟動均使用 Windows 無視窗與低於一般優先權，並限制 30 FPS。
+`prepare` 只使用已快取的`.godot-tools/mcp-source/upstream.zip`，強制驗證固定SHA-256，再把完整MIT addon安裝到選定project；不自動下載。缺cache時先告知項目、來源與用途，依當次已授範圍取得；本工具不自動下載。預設project仍為隔離`.godot-tools/mcp-project/`。預設`smoke`會啟headless editor、寫入隔離專案的`mcp-smoke-*`測試檔並驗證，之後Godot自行退出；日誌、編輯器設定與userdata均在`.godot-tools/runtime/`。`serve`前景常駐，Ctrl+C只回收本次自有程序樹。啟動皆無視窗、低priority、最多2個CPU及30 FPS。
 
 MCP 用戶端使用 Streamable HTTP，URL 為 `http://127.0.0.1:16505/mcp`。啟動 `serve` 後再載入用戶端設定。啟動器以 Windows 的 loopback 埠獨佔檢查避免與既有服務衝突。此服務給可信任的本機用戶端使用。
 
@@ -19,10 +19,18 @@ MCP 用戶端使用 Streamable HTTP，URL 為 `http://127.0.0.1:16505/mcp`。啟
 - GDScript 用 `list_project_scripts`、`create_script`、`read_script`、`modify_script`、`analyze_script`、`attach_script`。
 - 資源用 `list_project_resources`、`get_resource_dependencies`、`create_resource`。`create_resource` 可指定類型和屬性並寫出完整資源檔，已有同名檔時會覆寫，編輯同名檔前先核對原資料。
 
-本地修補將 HTTP 綁定 `127.0.0.1`，只提供 `/mcp` 並拒絕帶 `Origin` 的請求。headless 啟動略過編輯器面板與自動掛載 runtime probe，並驗證 Godot `user://` 位置。工具提供的明確檔案參數使用 `res://`，支援既有子目錄，會拒絕目錄跳轉、連結元件與 addon 自身路徑。另移除上游 `create_scene` 把根節點設為自己 owner 的動作。修補實體位於 [mcp-native.py](mcp-native.py)。
+本地修補將HTTP綁定`127.0.0.1`，只提供`/mcp`並拒絕`Origin`。addon只有明確`--mcp-server`才初始化及驗repo-local `user://`，普通editor/import維持inert；不掛runtime probe或建立editor面板，exit僅清自己的metadata與工具。明確檔案參數限`res://`，拒跳轉、連結元件及addon自身路徑；另移除上游create_scene self-owner。入口見[mcp-native.py](mcp-native.py)，adapter/provision/smoke按責任位於[mcp_native](mcp_native/)。本輪根project只讀smoke已實跑：initialize/list23、精確root project_path、列scene/scripts與讀遊戲腳本通過，PID4524自然exit0且listener釋放；證據`.godot-tools/runtime/mcp-console-1796714357236100100.json`。普通editor/export相容沿用無opt-in的export成功證據；沒有以prepare或sandbox冒根project成功。
 
 請使用可信任的本機用戶端、場景、GDScript 與資源。Godot 可以載入及執行資產內的程式碼，這套接入層沒有作業系統沙箱。開視窗、桌面輸入、螢幕擷取、程序啟動和執行任意編輯器腳本的原生工具留在 addon 來源中。
 
-正式 Godot 專案就位後，使用 `prepare --project <repo 內現有 Godot 專案路徑>` 安裝 addon，將 `res://addons/godot_mcp/plugin.cfg` 加入該專案 `project.godot` 中 `[editor_plugins]` 的 `enabled` 陣列，再用同一路徑執行 `serve --project <路徑>`。`prepare` 保留已有 `project.godot`，重建此工具管理的 addon 檔。煙測固定指向隔離專案。
+真專案使用`prepare --project .`安裝addon，由project owner將`res://addons/godot_mcp/plugin.cfg`加入`project.godot`的`[editor_plugins] enabled`，再`serve --project .`。prepare保留已有project.godot。`smoke --project . --read-only`只驗initialize/list、實際project_path、列場景/腳本及讀取遊戲腳本，不建立煙測資源；自訂project的smoke一律只讀。預設sandbox smoke與root只讀smoke為不同證據。
+
+遊玩MCP另用[game-mcp.py](game-mcp.py)，參見[遊玩API](../../game/mcp/README.md)。正式headless CLI用[game-tools.py](game-tools.py)：`python -IB scripts/godot/game-tools.py -- check-content content/base`；支援`--godot`、`--project`、`--timeout`與`--quiet`，validator資料根放verb後。stdout保原工具資料，actual exit/timeout/engine錯誤決定成功，證據與診斷走stderr；不用測試專用RESULT gate。完整verbs與仍待驗項見[tools README](../../game/tools/README.md)。
 
 來源固定在 `eef4807190e7765e69d59c9e707d0ba170f6770d`。 [Godot-MCP-Native 原始碼](https://github.com/yurineko73/Godot-MCP-Native/tree/eef4807190e7765e69d59c9e707d0ba170f6770d)
+
+cache SHA-256：`bf896c7c76445314b9baf8d91150f416aedf85cd7df134c3ca8dd0e6931b99b2`；保留上游MIT LICENSE。根addon由此固定來源及明確adapter重建。
+
+上游原文逐byte保留於reference：[README](../../reference/godot-mcp-native/README.md)、[中文README](../../reference/godot-mcp-native/README.zh.md)、[MIT LICENSE](../../reference/godot-mcp-native/LICENSE)，來源仍為上述固定revision／archive SHA；addon內原文也保留本地。reference副本未拆寫，屬外部vendor文件。
+
+平台驗證：game-mcp、mcp-native及fuzz的Python程序／Win32 Job gate目前限Windows實證。game-tools具有`--godot`及POSIX affinity／kill分支，可選repo內Linux binary，但Linux／WSL尚未實跑，fuzz supervision仍需Win32 Job。Linux pure-GDScript CI只能代表其實跑的GD項目，不能取代真stdio／loopback／Windows argv／Job deadline驗證；未支援或未驗項必須保留此狀態。必要入口與目前證據見[runtime gates](../../wf/workflows/dispatch/handoffs/godot-runtime-tools/runtime-gates.json)。

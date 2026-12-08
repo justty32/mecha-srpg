@@ -1,0 +1,1131 @@
+[
+  {
+    "edits": [
+      {
+        "path": [
+          "units",
+          "a",
+          "moveSpent"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "units",
+          "a",
+          "pos",
+          "y"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "units",
+          "a",
+          "motion",
+          "dy"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "log",
+          "events"
+        ],
+        "append": [
+          {
+            "seq": 8,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "a-pilot",
+              "pool": "ap",
+              "from": 9,
+              "to": 8,
+              "reason": "move"
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 9,
+            "round": 1,
+            "type": "Moved",
+            "payload": {
+              "unit": "a",
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                1,
+                2
+              ],
+              "cost": 1
+            },
+            "turn": "a"
+          }
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 1
+      }
+    ],
+    "reply": {
+      "ok": true,
+      "events": [
+        {
+          "seq": 8,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 8,
+            "reason": "move"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 9,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "a",
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "cost": 1
+          },
+          "turn": "a"
+        }
+      ]
+    },
+    "replyEventIndices": [
+      8,
+      9
+    ]
+  },
+  {
+    "edits": [
+      {
+        "path": [
+          "units",
+          "b",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "persons",
+          "b-pilot",
+          "will",
+          "resonance",
+          "rtest:frame/cb-lancer"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "log",
+          "events"
+        ],
+        "append": [
+          {
+            "seq": 10,
+            "round": 1,
+            "type": "TurnEnd",
+            "payload": {
+              "unit": "a"
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 11,
+            "round": 1,
+            "type": "TurnStart",
+            "payload": {
+              "unit": "b",
+              "resumed": false
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 12,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "b-pilot",
+              "pool": "ap",
+              "from": 9,
+              "to": 9,
+              "reason": "regen"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 13,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "b-pilot",
+              "pool": "burden",
+              "from": 0,
+              "to": 0,
+              "reason": "regen"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 14,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "b-pilot",
+              "pool": "fatigue",
+              "from": 0,
+              "to": 0,
+              "reason": "regen"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 15,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "b-pilot",
+              "pool": "hp",
+              "from": 60,
+              "to": 60,
+              "reason": "regen"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 16,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "b-pilot",
+              "pool": "burden",
+              "from": 0,
+              "to": 0,
+              "reason": "burden"
+            },
+            "turn": "b"
+          }
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "b"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "a"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "b"
+        ],
+        "value": "b-pilot"
+      }
+    ],
+    "reply": {
+      "ok": true,
+      "events": [
+        {
+          "seq": 10,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "a"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 11,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "b",
+            "resumed": false
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 12,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "b-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 13,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "b-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 14,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "b-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 15,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "b-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 16,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "b-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "burden"
+          },
+          "turn": "b"
+        }
+      ]
+    },
+    "replyEventIndices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  {
+    "edits": [
+      {
+        "path": [
+          "units",
+          "a",
+          "parts",
+          "core",
+          "layers",
+          0,
+          "hp"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "a",
+          "parts",
+          "core",
+          "layers",
+          0,
+          "broken"
+        ],
+        "value": true
+      },
+      {
+        "path": [
+          "units",
+          "a",
+          "parts",
+          "core",
+          "layers",
+          1,
+          "hp"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "a",
+          "parts",
+          "core",
+          "layers",
+          1,
+          "broken"
+        ],
+        "value": true
+      },
+      {
+        "path": [
+          "units",
+          "a",
+          "parts",
+          "core",
+          "broken"
+        ],
+        "value": true
+      },
+      {
+        "path": [
+          "units",
+          "b",
+          "cooldowns",
+          "rtest:ability/cb-shot"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "contribs"
+        ],
+        "append": [
+          {
+            "path": "self.attrs.accuracy",
+            "op": "add",
+            "value": -5,
+            "source": "fx:1",
+            "id": "c0"
+          },
+          {
+            "path": "self.attrs.accuracy",
+            "op": "add",
+            "value": -10,
+            "source": "fx:2",
+            "id": "c1"
+          },
+          {
+            "path": "self.pools.ap.max",
+            "op": "add",
+            "value": -1,
+            "source": "fx:2",
+            "id": "c2"
+          }
+        ]
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "pools",
+          "ap",
+          "max"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "pools",
+          "hp",
+          "cur"
+        ],
+        "value": {
+          "$opsValue": "binary64",
+          "bits": "0000000000204c40"
+        }
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "effects"
+        ],
+        "append": [
+          {
+            "uid": 0,
+            "effect": "rtest:effect/cb-shock",
+            "source": "a",
+            "scope": "person",
+            "owner": {
+              "person": "a-pilot"
+            },
+            "remaining": 1,
+            "magnitude": 1,
+            "stacks": 1,
+            "contribIds": []
+          },
+          {
+            "uid": 1,
+            "effect": "base:effect/injury-concussion",
+            "source": "injury:a-pilot",
+            "scope": "person",
+            "owner": {
+              "person": "a-pilot"
+            },
+            "remaining": 3,
+            "magnitude": 1,
+            "stacks": 1,
+            "contribIds": [
+              "c0"
+            ]
+          },
+          {
+            "uid": 2,
+            "effect": "base:effect/morale-shaken",
+            "source": "morale:a-pilot",
+            "scope": "person",
+            "owner": {
+              "person": "a-pilot"
+            },
+            "remaining": null,
+            "magnitude": 1,
+            "stacks": 1,
+            "contribIds": [
+              "c1",
+              "c2"
+            ]
+          }
+        ]
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "morale"
+        ],
+        "value": "shaken"
+      },
+      {
+        "path": [
+          "persons",
+          "b-pilot",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "map",
+          "objects"
+        ],
+        "value": [
+          {
+            "id": "remains:a",
+            "name": "機體殘骸",
+            "kind": "wreck",
+            "at": {
+              "x": 1,
+              "y": 2
+            },
+            "sourceUnit": "a",
+            "salvage": {
+              "stock:scrap": 5
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "f7079824c154bf23"
+      },
+      {
+        "path": [
+          "log",
+          "events"
+        ],
+        "append": [
+          {
+            "seq": 17,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "b-pilot",
+              "pool": "ap",
+              "from": 9,
+              "to": 8,
+              "reason": "ability"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 18,
+            "round": 1,
+            "type": "AbilityUsed",
+            "payload": {
+              "unit": "b",
+              "ability": "rtest:ability/cb-shot",
+              "target": "a",
+              "part": "core"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 19,
+            "round": 1,
+            "type": "Hit",
+            "payload": {
+              "unit": "b",
+              "target": "a",
+              "ability": "rtest:ability/cb-shot",
+              "chance": 100,
+              "roll": {
+                "$opsValue": "binary64",
+                "bits": "0000be87f8834f40"
+              },
+              "part": "core",
+              "originalPart": "core"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 20,
+            "round": 1,
+            "type": "LayerDamaged",
+            "payload": {
+              "unit": "a",
+              "part": "core",
+              "layer": 0,
+              "layerType": "armor",
+              "damageType": "kinetic",
+              "amount": 5,
+              "hp": 0
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 21,
+            "round": 1,
+            "type": "LayerBroken",
+            "payload": {
+              "unit": "a",
+              "part": "core",
+              "layer": 0,
+              "layerType": "armor"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 22,
+            "round": 1,
+            "type": "LayerDamaged",
+            "payload": {
+              "unit": "a",
+              "part": "core",
+              "layer": 1,
+              "layerType": "cockpit-shell",
+              "damageType": "kinetic",
+              "amount": 15,
+              "hp": 0
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 23,
+            "round": 1,
+            "type": "LayerBroken",
+            "payload": {
+              "unit": "a",
+              "part": "core",
+              "layer": 1,
+              "layerType": "cockpit-shell"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 24,
+            "round": 1,
+            "type": "EffectApplied",
+            "payload": {
+              "uid": 0,
+              "effect": "rtest:effect/cb-shock",
+              "owner": "a-pilot",
+              "part": null,
+              "source": "a"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 25,
+            "round": 1,
+            "type": "Conducted",
+            "payload": {
+              "unit": "a",
+              "part": "core",
+              "person": "a-pilot",
+              "when": "layerHit",
+              "layerType": "cockpit-shell"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 26,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "a-pilot",
+              "pool": "hp",
+              "from": 60,
+              "to": {
+                "$opsValue": "binary64",
+                "bits": "0000000000204c40"
+              },
+              "reason": "conduct"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 27,
+            "round": 1,
+            "type": "EffectApplied",
+            "payload": {
+              "uid": 1,
+              "effect": "base:effect/injury-concussion",
+              "owner": "a-pilot",
+              "part": null,
+              "source": "injury:a-pilot"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 28,
+            "round": 1,
+            "type": "PartBroken",
+            "payload": {
+              "unit": "a",
+              "part": "core"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 29,
+            "round": 1,
+            "type": "EffectApplied",
+            "payload": {
+              "uid": 2,
+              "effect": "base:effect/morale-shaken",
+              "owner": "a-pilot",
+              "part": null,
+              "source": "morale:a-pilot"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 30,
+            "round": 1,
+            "type": "MoraleChanged",
+            "payload": {
+              "person": "a-pilot",
+              "from": "steady",
+              "to": "shaken"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 31,
+            "round": 1,
+            "type": "UnitDied",
+            "payload": {
+              "unit": "a",
+              "killer": "b"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 32,
+            "round": 1,
+            "type": "PartHit",
+            "payload": {
+              "unit": "a",
+              "actor": "b",
+              "part": "core",
+              "amount": 100,
+              "remaining": 80,
+              "damageType": "kinetic"
+            },
+            "turn": "b"
+          },
+          {
+            "seq": 33,
+            "round": 1,
+            "type": "BattleEnd",
+            "payload": {
+              "winner": "enemy",
+              "reason": "eliminate"
+            },
+            "turn": "b"
+          }
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "nextUid"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "rt",
+          "nextContrib"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": null
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:b:rtest:ability/cb-shot"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "rt",
+          "unitStatus",
+          "a"
+        ],
+        "value": "dead"
+      },
+      {
+        "path": [
+          "rt",
+          "moraleStreak",
+          "a-pilot"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "outcome"
+        ],
+        "value": {
+          "winner": "enemy",
+          "reason": "eliminate"
+        }
+      }
+    ],
+    "reply": {
+      "ok": true,
+      "events": [
+        {
+          "seq": 17,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "b-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 8,
+            "reason": "ability"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 18,
+          "round": 1,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "b",
+            "ability": "rtest:ability/cb-shot",
+            "target": "a",
+            "part": "core"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 19,
+          "round": 1,
+          "type": "Hit",
+          "payload": {
+            "unit": "b",
+            "target": "a",
+            "ability": "rtest:ability/cb-shot",
+            "chance": 100,
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "0000be87f8834f40"
+            },
+            "part": "core",
+            "originalPart": "core"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 20,
+          "round": 1,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "a",
+            "part": "core",
+            "layer": 0,
+            "layerType": "armor",
+            "damageType": "kinetic",
+            "amount": 5,
+            "hp": 0
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 21,
+          "round": 1,
+          "type": "LayerBroken",
+          "payload": {
+            "unit": "a",
+            "part": "core",
+            "layer": 0,
+            "layerType": "armor"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 22,
+          "round": 1,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "a",
+            "part": "core",
+            "layer": 1,
+            "layerType": "cockpit-shell",
+            "damageType": "kinetic",
+            "amount": 15,
+            "hp": 0
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 23,
+          "round": 1,
+          "type": "LayerBroken",
+          "payload": {
+            "unit": "a",
+            "part": "core",
+            "layer": 1,
+            "layerType": "cockpit-shell"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 24,
+          "round": 1,
+          "type": "EffectApplied",
+          "payload": {
+            "uid": 0,
+            "effect": "rtest:effect/cb-shock",
+            "owner": "a-pilot",
+            "part": null,
+            "source": "a"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 25,
+          "round": 1,
+          "type": "Conducted",
+          "payload": {
+            "unit": "a",
+            "part": "core",
+            "person": "a-pilot",
+            "when": "layerHit",
+            "layerType": "cockpit-shell"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 26,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": {
+              "$opsValue": "binary64",
+              "bits": "0000000000204c40"
+            },
+            "reason": "conduct"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 27,
+          "round": 1,
+          "type": "EffectApplied",
+          "payload": {
+            "uid": 1,
+            "effect": "base:effect/injury-concussion",
+            "owner": "a-pilot",
+            "part": null,
+            "source": "injury:a-pilot"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 28,
+          "round": 1,
+          "type": "PartBroken",
+          "payload": {
+            "unit": "a",
+            "part": "core"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 29,
+          "round": 1,
+          "type": "EffectApplied",
+          "payload": {
+            "uid": 2,
+            "effect": "base:effect/morale-shaken",
+            "owner": "a-pilot",
+            "part": null,
+            "source": "morale:a-pilot"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 30,
+          "round": 1,
+          "type": "MoraleChanged",
+          "payload": {
+            "person": "a-pilot",
+            "from": "steady",
+            "to": "shaken"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 31,
+          "round": 1,
+          "type": "UnitDied",
+          "payload": {
+            "unit": "a",
+            "killer": "b"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 32,
+          "round": 1,
+          "type": "PartHit",
+          "payload": {
+            "unit": "a",
+            "actor": "b",
+            "part": "core",
+            "amount": 100,
+            "remaining": 80,
+            "damageType": "kinetic"
+          },
+          "turn": "b"
+        },
+        {
+          "seq": 33,
+          "round": 1,
+          "type": "BattleEnd",
+          "payload": {
+            "winner": "enemy",
+            "reason": "eliminate"
+          },
+          "turn": "b"
+        }
+      ]
+    },
+    "replyEventIndices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  }
+]

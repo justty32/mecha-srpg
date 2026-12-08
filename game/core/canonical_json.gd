@@ -9,7 +9,7 @@ const MASK32 := 0xffffffff
 # 字串輸入採 Godot String 的 Unicode 純量域；孤立 UTF-16 代理碼元須在讀入邊界處理。
 static func canonical_json(input: Variant, errors: Array = []) -> Dictionary:
 	var reason: Array[String] = []
-	var encoded: Variant = _encode(input, [], reason)
+	var encoded: Variant = _encode(input, [], reason, {})
 	if encoded == null:
 		return Result.failure(reason[0], errors)
 	return Result.success(encoded)
@@ -27,7 +27,7 @@ static func fnv1a64(input: String) -> String:
 	return "%08x%08x" % [high, low]
 
 
-static func _encode(input: Variant, ancestors: Array, reason: Array[String]) -> Variant:
+static func _encode(input: Variant, ancestors: Array, reason: Array[String], numbers: Dictionary) -> Variant:
 	match typeof(input):
 		TYPE_NIL:
 			return "null"
@@ -38,9 +38,13 @@ static func _encode(input: Variant, ancestors: Array, reason: Array[String]) -> 
 			if not is_finite(number):
 				reason.append("JSON 不接受非有限數字")
 				return null
+			if numbers.has(number):
+				return numbers[number]
 			var text: Variant = JsNumber.format_number(number)
 			if text == null:
 				reason.append("無法編碼 JSON 數字")
+			else:
+				numbers[number] = text
 			return text
 		TYPE_STRING:
 			return _quote(input)
@@ -52,9 +56,9 @@ static func _encode(input: Variant, ancestors: Array, reason: Array[String]) -> 
 			ancestors.append(input)
 			var encoded: Variant
 			if input is Array:
-				encoded = _encode_array(input, ancestors, reason)
+				encoded = _encode_array(input, ancestors, reason, numbers)
 			else:
-				encoded = _encode_dictionary(input, ancestors, reason)
+				encoded = _encode_dictionary(input, ancestors, reason, numbers)
 			ancestors.pop_back()
 			return encoded
 	# SPEC-GAP：未定義值僅在物件欄位或陣列元素有對應行為。
@@ -62,17 +66,17 @@ static func _encode(input: Variant, ancestors: Array, reason: Array[String]) -> 
 	return null
 
 
-static func _encode_array(input: Array, ancestors: Array, reason: Array[String]) -> Variant:
+static func _encode_array(input: Array, ancestors: Array, reason: Array[String], numbers: Dictionary) -> Variant:
 	var entries := PackedStringArray()
 	for value: Variant in input:
-		var encoded: Variant = "null" if Undefined.is_undefined(value) else _encode(value, ancestors, reason)
+		var encoded: Variant = "null" if Undefined.is_undefined(value) else _encode(value, ancestors, reason, numbers)
 		if encoded == null:
 			return null
 		entries.append(encoded)
 	return "[" + ",".join(entries) + "]"
 
 
-static func _encode_dictionary(input: Dictionary, ancestors: Array, reason: Array[String]) -> Variant:
+static func _encode_dictionary(input: Dictionary, ancestors: Array, reason: Array[String], numbers: Dictionary) -> Variant:
 	var entries := PackedStringArray()
 	var keys: Array[String] = []
 	for key: Variant in input:
@@ -83,7 +87,7 @@ static func _encode_dictionary(input: Dictionary, ancestors: Array, reason: Arra
 			keys.append(key)
 	keys.sort_custom(_utf16_less)
 	for key: String in keys:
-		var encoded: Variant = _encode(input[key], ancestors, reason)
+		var encoded: Variant = _encode(input[key], ancestors, reason, numbers)
 		if encoded == null:
 			return null
 		entries.append(_quote(key) + ":" + encoded)

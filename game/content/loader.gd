@@ -4,6 +4,7 @@ const Definitions = preload("res://game/core/definitions.gd")
 const Ids = preload("res://game/core/ids.gd")
 const ContentDB = preload("res://game/content/content_db.gd")
 const Registry = preload("res://game/content/registry.gd")
+const Result = preload("res://game/core/result.gd")
 const Schema = preload("res://game/content/schema.gd")
 const Values = preload("res://game/content/value.gd")
 const Merged = preload("res://game/content/merged_checks.gd")
@@ -114,7 +115,10 @@ static func load_packs(packs: Array, schema_defs: Dictionary) -> Dictionary:
 				if value.kind != name:
 					Values.issue(errors, file, "$.kind", "registry kind differs from filename")
 					continue
-				Registry.merge_registry(registries, value)
+				var merged := Registry.merge_registry(registries, value)
+				if not Result.is_ok(merged):
+					Values.issue(errors, file, "$.entries", merged.error)
+					return {"db": null, "errors": errors, "warnings": warnings}
 			elif folder == "rules":
 				if name not in Definitions.RULE_FILES:
 					Values.issue(errors, file, "$", "unknown rules file")
@@ -138,7 +142,11 @@ static func load_packs(packs: Array, schema_defs: Dictionary) -> Dictionary:
 					Values.issue(warnings, file, "$.id", "overrides " + normalized.id)
 				table[normalized.id] = normalized
 				definitions[normalized.id] = {"file": file, "path": "$", "value": normalized}
-	var db := ContentDB.new(pack_defs, registries, rules, defs)
+	var created := ContentDB.create_content_db(pack_defs, registries, rules, defs)
+	if not Result.is_ok(created):
+		Values.issue(errors, "<content-db>", "$", created.error)
+		return {"db": null, "errors": errors, "warnings": warnings}
+	var db: ContentDB = created.value
 	Merged.check(db, definitions, rule_sources, errors, warnings)
 	return {"db": db, "errors": errors, "warnings": warnings}
 

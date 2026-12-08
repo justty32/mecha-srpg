@@ -12,11 +12,13 @@
 ## Done when
 
 - 新檔都在 `content/base/<kind>/` 或 `content/lore/<kind>/`，一檔一筆、檔名＝id name 段。
-- `npm run check` 末行 `OK 0 errors`；動到 `content/base/world/` 另跑 `node src/ops/content/check.ts content/base` 末行 OK；動到 lore 跑 `node content/lore/check.ts` 0 錯。
-- `npm test` 無新 fail；`test/golden/` 與 `src/ops/sim/fixtures/campaign-hash.json` **不變**（變了＝你改到既有數值或情境，回頭看範圍）。若改勢力營運或世界內容而黃金必然變，須在同一個 commit 重錄並在訊息寫明原因。
-- 自動對戰煙霧：每個新單位至少進一場 `runBattle`（5 seed）0 例外、每個新能力至少被 AI 用過 1 次（見 [acceptance-playtest](acceptance-playtest.md)）。
+- check-content／check-world exit 0 且摘要 `OK 0 errors`；lore 的 check-lore exit 0 且 `errors=0`。
+- 適用原生套件無新 fail；原生黃金資料**不變**（變了＝你改到既有數值或情境，回頭看範圍）。若改勢力營運或世界內容而黃金必然變，須在同一個 commit 重錄並在訊息寫明原因。
+- 自動對戰煙霧：每個新單位至少進一場 `run_battle`（5 seed）0 例外、每個新能力至少被 AI 用過 1 次（見 [acceptance-playtest](acceptance-playtest.md)）。
 - MCP 試玩一輪，量測數字落在 [playtest-baselines.json](playtest-baselines.json) 門檻內，或 REPORT 寫明為何例外。
 - `bash wf/tools/wf-lint.sh --strict .` 對你碰過的 wf 檔 0 違規；commit 只 add 明確路徑。
+
+原生 CLI 命令見 [tools](../../../game/tools/README.md)。黃金資料為 `tests/godot/fixtures/golden/` 與 `tests/godot/oracles/ops/integration/sim/goldens.json`；不可為通過遷移任意重錄。驗收鏈仍在整合，未實跑不得宣稱已綠。
 
 ## 流程
 
@@ -24,12 +26,12 @@
 0. **開 batch**（agent 批量產出必做）：照 [batch](batch.md)。
 1. **選題**：從任務書或 catalog 缺口選；一批 ≤ 20 檔、一個類別，先小後大。
 2. **讀範本**：查 templates.json 的範本檔、必配套、常見錯誤，整檔讀過再動筆；再讀該類原則檔。
-3. **查數值帶與引擎事實**：numeric-bands.json 建議區間（超出寫理由；觀察值由 `scripts/content/stats.ts` 重算）；engine-facts.json 21 條（標「待引擎缺口線」的照其落地前寫法）。
-4. **寫**：id 英文 kebab、文字照 style.md；每檔寫完 `npm run check`。
+3. **查數值帶與引擎事實**：numeric-bands.json 建議區間（超出寫理由；觀察值由 原生 `stats` CLI 重算）；engine-facts.json 21 條（標「待引擎缺口線」的照其落地前寫法）。
+4. **寫**：id 英文 kebab、文字照 style.md；每檔寫完依 [batch](batch.md) 跑原生內容檢查。
 5. **自動對戰煙霧**：scratch pack、5 seed 0 THROW、能力有被用（見 acceptance-playtest）。
-6. **MCP 試玩**：自己起 socket server，打基準對手、量勝率／輪數／能力使用；失衡照「怎麼調」改再跑。
+6. **MCP 試玩**：自己起原生 MCP loopback server，打基準對手、量勝率／輪數／能力使用；失衡照「怎麼調」改再跑。
 7. **驗收與 commit**：Done when 逐條、REPORT 寫件數／平衡／超帶理由／新發現；`git add <明確路徑>`、`git diff --cached --stat`、`git commit -- <路徑>`，不 push。
-8. **更新索引**：`git add` 後 `npm run content:index` 一起 commit；查索引帶條件查分片，**禁止整份讀**。
+8. **更新索引**：`git add` 後 `python3 -I wf/tools/content_index.py` 一起 commit；查索引帶條件查分片，**禁止整份讀**。
 
 ## 內容
 
@@ -51,15 +53,15 @@
 | [playtest.md](playtest.md) | codex 在 worktree 自測：MCP socket 試玩、`content:probe`、`playtest.json` 格式 |
 | [acceptance-playtest.md](acceptance-playtest.md)＋[playtest-baselines.json](playtest-baselines.json) | 每批驗收清單、MCP 試玩規程、基準對手、失衡門檻、調整順序 |
 | [codex-batches.json](codex-batches.json) | 可直接開的內容批次與待派支線（只放未完成列）|
-| `scripts/content/` | 零依賴量測：`stats.ts --json <out>` 重算數值帶觀察值；`sweep.ts`、`scenario-measure.ts` 跑情境 × seed 量測（見 acceptance-playtest）|
+| [原生工具](../../../game/tools/README.md) | stats 重算數值帶；sweep／scenario-measure 跑情境 × seed（見 acceptance-playtest）|
 
 ## 禁區
 
-- **不改 `src/`、不改 `schemas/`、不改 `wf/workflows/planning/specs/`**；發現引擎缺口寫進 REPORT「需要決定」，不自己補程式。
+- **不改 `game/`、`scenes/` 或專案程式設定、不改 `schemas/`、不改 `wf/workflows/planning/specs/`**；發現引擎缺口寫進 REPORT「需要決定」，不自己補程式。
 - **不改既有 id 檔的結構與數值**，除非任務書明列該檔；潤飾只改 `name`／`summary`／`body`／`text`／`lines`／`ui.badge`／`phrase` 這類**文字欄位**，不碰 id、數字、引用、tags。
 - 不新增 registries 值（layer-types／damage-types／part-functions／slot-types／locomotion／tactics）；需要就提缺口。
-- 不動 `test/golden/`、`src/ops/sim/fixtures/`、既有 `names/nick-*`、`markets/{chittagong,dhaka}`、`rules/*.json`。
-- 不刪檔、不裝依賴、不 push、不碰鍵鼠螢幕、不開 GUI；MCP 只用自己起的 socket。
+- 不動 `tests/godot/fixtures/golden/`、`tests/godot/oracles/ops/integration/sim/goldens.json`、既有 `names/nick-*`、`markets/{chittagong,dhaka}`、`rules/*.json`。
+- 不刪檔、不裝依賴、不 push、不碰鍵鼠螢幕、不開 GUI；MCP 只用自己起的 stdio／loopback 服務。
 - codex 設定檔（`~/.codex/`）不碰。
 
 ## 交接

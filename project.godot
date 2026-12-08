@@ -1,9 +1,17 @@
-; Native GDScript migration. Foundation has no game main scene yet.
+; Native GDScript application with persistent battle, campaign and wiki pages.
 config_version=5
 
 [application]
 config/name="Mecha SRPG"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/stretch/mode="disabled"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
@@ -11,3 +19,6 @@ renderer/rendering_method.mobile="gl_compatibility"
 
 [threading]
 worker_pool/max_threads=2
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")

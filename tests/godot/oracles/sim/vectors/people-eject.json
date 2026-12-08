@@ -1,0 +1,440 @@
+{
+  "codec": "ops-oracle-value/2",
+  "initial": {
+    "round": 1,
+    "order": [
+      "pilot",
+      "enemy"
+    ],
+    "units": {
+      "pilot": {
+        "id": "pilot",
+        "moveSpent": 0,
+        "frame": "rtest:frame/pp-capture-rig",
+        "core": true,
+        "owner": "player",
+        "pos": {
+          "x": 1,
+          "y": 1
+        },
+        "parts": {
+          "core": {
+            "layers": [
+              {
+                "hp": 80,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {
+              "cockpit": null,
+              "restraint": null
+            }
+          },
+          "front-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "front-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": "pilot-pilot"
+        },
+        "controlMode": "pilot",
+        "cooldowns": {},
+        "sustained": [],
+        "motion": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "enemy": {
+        "id": "enemy",
+        "moveSpent": 0,
+        "frame": "base:frame/infantry",
+        "core": true,
+        "owner": "enemy",
+        "pos": {
+          "x": 4,
+          "y": 4
+        },
+        "parts": {
+          "body": {
+            "layers": [
+              {
+                "hp": 60,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": "enemy-pilot",
+          "soul": null
+        },
+        "controlMode": "pilot",
+        "cooldowns": {},
+        "sustained": []
+      }
+    },
+    "persons": {
+      "pilot-pilot": {
+        "id": "pilot-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 5,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 5,
+          "resonance": {
+            "rtest:frame/pp-capture-rig": 0
+          }
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "pilot",
+          "role": "pilot"
+        }
+      },
+      "enemy-pilot": {
+        "id": "enemy-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 0,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 0,
+          "resonance": {}
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "enemy",
+          "role": "pilot"
+        }
+      }
+    },
+    "map": {
+      "def": "people-eject",
+      "width": 5,
+      "height": 5,
+      "terrain": [
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain"
+      ],
+      "featureHp": {}
+    },
+    "factions": {
+      "enemy": {
+        "faction": "enemy",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      },
+      "player": {
+        "faction": "player",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      }
+    },
+    "knowledge": {
+      "enemy": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      },
+      "player": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      }
+    },
+    "rng": {
+      "state": "185706b82c2e03f8",
+      "inc": "000000000000006d"
+    },
+    "pending": [],
+    "log": {
+      "events": [
+        {
+          "seq": 0,
+          "round": 0,
+          "type": "BattleStart",
+          "payload": {
+            "units": [
+              "enemy",
+              "pilot"
+            ]
+          }
+        },
+        {
+          "seq": 1,
+          "round": 1,
+          "type": "RoundStart",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 2,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "pilot",
+            "resumed": false
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 3,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "pilot-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 4,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "pilot-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 5,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "pilot-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 6,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "pilot-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 7,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "pilot-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 5,
+            "reason": "burden"
+          },
+          "turn": "pilot"
+        }
+      ]
+    },
+    "rt": {
+      "allies": {},
+      "globals": {},
+      "nextUid": 0,
+      "nextContrib": 0,
+      "actionSeq": 0,
+      "active": "pilot",
+      "acted": [],
+      "waited": [],
+      "waitUsed": [],
+      "reactUsed": {},
+      "commander": {
+        "pilot": "pilot-pilot"
+      },
+      "unitStatus": {
+        "pilot": "active",
+        "enemy": "active"
+      },
+      "monsters": {},
+      "moraleStreak": {},
+      "berserkFrom": {},
+      "xpGained": {},
+      "fieldEffects": [],
+      "objectives": [],
+      "maxRounds": 10,
+      "exits": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "noRetreat": false,
+      "outcome": null
+    }
+  },
+  "hash": "c86ec6aa436d1dfa",
+  "aliasAudit": {
+    "snapshots": 2,
+    "totalAliases": 0,
+    "maxAliases": 0
+  },
+  "replyAliasAudit": {
+    "snapshots": 1,
+    "totalAliases": 11,
+    "maxAliases": 11
+  },
+  "shards": [
+    "people-eject-steps-1"
+  ]
+}

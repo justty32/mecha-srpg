@@ -19,7 +19,7 @@
    "target": "game/core/",
    "verification": "已知PCG序列、UTF-8與特殊數值、clone獨立性、NumExpr及事件seq正反例",
    "evidence": "src/core/rng.ts createRng/nextU32; eventlog.ts canonicalJson/fnv1a64; src/core/*.test.ts",
-   "status": "planned"
+   "status": "verified-3b07a37a"
   },
   {
    "id": "content",
@@ -28,7 +28,7 @@
    "target": "game/content/、game/ops/content/；content/維持來源",
    "verification": "真實全包counts/ids/hash等價、壞schema/引用拒絕、查詢不污染DB",
    "evidence": "src/content/loader.ts loadPacks/checkMerged; contentdb.ts createContentDB; src/ops/content/load.ts loadWorldPacks",
-   "status": "planned"
+   "status": "combat-loader-verified-world-in-progress"
   },
   {
    "id": "rules",
@@ -37,7 +37,7 @@
    "target": "game/rules/",
    "verification": "原規則單元/黃金/回歸逐事件與狀態對照；合法/非法命令與preview不改狀態",
    "evidence": "src/rules/index.ts; command.ts; flow.ts; test/golden.test.ts; test/rules/",
-   "status": "planned"
+   "status": "in-progress-godot-rules"
   },
   {
    "id": "ai",
@@ -46,7 +46,7 @@
    "target": "game/ai/",
    "verification": "同seed同命令、RNG次序、敵我情報與離場殘影、拒絕不提交記憶、既有AI覆蓋與平衡基準",
    "evidence": "src/ai/agent.ts; knowledge.ts; search.ts; intent.ts; adapters/rules-adapter.ts; test/ai/",
-   "status": "planned"
+   "status": "in-progress-godot-ai"
   },
   {
    "id": "battle_sim",
@@ -55,7 +55,7 @@
    "target": "game/sim/、game/tools/",
    "verification": "6戰鬥黃金、同輸入逐事件/hash、save重播/快照/內容不符、手動/AI/觀戰共用路徑",
    "evidence": "src/sim/session.ts BattleSession; run.ts scenarioToSetup/runBattle; save.ts; exits.ts; test/golden/",
-   "status": "planned"
+   "status": "in-progress-godot-sim"
   },
   {
    "id": "operations",
@@ -64,7 +64,7 @@
    "target": "game/ops/ 按原子目錄",
    "verification": "各模組既有單元與長期不變量、6戰役hash及campaign fixture；八段中斷/續跑與帳本守恆",
    "evidence": "src/ops/time/tick.ts tickDaily; time/commands.ts; sim/invariants.ts; sim/save.ts; test/campaigns/",
-   "status": "planned"
+   "status": "in-progress-godot-ops"
   },
   {
    "id": "sortie_save",
@@ -78,7 +78,7 @@
   {
    "id": "battle_ui",
    "source": "src/ui-adapter/vm/ (不含wiki)、src/ui-adapter/dom/ (不含wiki)",
-   "scope": "三頁殼、戰鬥VM/controller/presentation、可視區、按鈕/選部位/預覽/確認/快捷鍵/tooltip/演出skip/縮放/拖曳",
+   "scope": "三頁殼、戰鬥VM/controller/presentation、可視區、按鈕/選部位/預覽/確認/快捷鍵/tooltip/演出skip/縮放/拖曳；使用者追加三頁統一精緻視覺，見godot-ui交接",
    "target": "game/ui/battle/、game/ui/shared/、scenes/battle/、scenes/shared/",
    "verification": "實例化真實Control場景、訊號/輸入轉命令、busy/skip/confirm/cancel、視圖不洩露未見敵、160方格可視區",
    "evidence": "src/ui-adapter/vm/types.ts; controller.ts; dom/main.ts; e2e/battle.spec.ts; vm/boundary.test.ts",

@@ -1,0 +1,265 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "source",
+  "case",
+  "target",
+  "status"
+ ],
+ "rows": [
+  {
+   "source": "src/mcp/batch.test.ts",
+   "case": "批次拒絕即停保留前步；stopOnReject=false 繼續下一步",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/batch.test.ts",
+   "case": "批次 observe 與 battle_observe 相同，情境 name／brief 有則顯示、無則省略",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/batch.test.ts",
+   "case": "all 列本輪玩家單位、限制輸出且不推進狀態；已結束及觀戰單位排除",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/batch.test.ts",
+   "case": "批次到 AI／戰鬥結束即停；until=player 推進到人類且遵守 max",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "三情境的執行期目標：hold 區域與進度、killTarget 剩餘、escort 對象與出口",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "盟軍永遠可見；失聯敵方即使 knowledge 移除仍保留快照，目標不洩漏位置",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "ASCII 單位與地形符號不相交，出口穿透迷霧，地形與全域效果有現況",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "nearestEnemy 只選敵對，非當前敵方不洩漏能力；conventional-arms 對蟲的估算 ×0.1",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "顯示小數不改 state；事件／單位中文與工具錯誤、游標",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "cli call／list 的靜態相依只含 node，serve 才載入遊戲",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "陣營出口：MCP目標取for，ASCII只取玩家明列出口，空slot不補四邊",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle-info.test.ts",
+   "case": "MCP BattleEnd覆寫保留擊退說明，勝負視角與平局不誤稱敵軍",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle.test.ts",
+   "case": "所有戰鬥工具：動作、AI、觀察、事件、檔案與字串重播、關閉",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/battle.test.ts",
+   "case": "不可見敵人只提供最後所見快照；大地圖窗口最多 40 格",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign-info.test.ts",
+   "case": "首日空契約板提示既有等待指令；有進行中或歷史契約時不提示空板",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign-info.test.ts",
+   "case": "營運資訊：每台機庫部位百分比、駕駛名、look 詳情與 pending 選項",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign-info.test.ts",
+   "case": "出戰資訊：actions／唯讀 preview 與自動戰果報告",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaign_new：開場劇情在第 0 天就擋在出擊之前",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaign_new / view：獨立 session、精簡畫面與 log 游標",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaign_actions / act：原樣 cmd、中文解析、錯誤與 candidates",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaign_advance：待選事件提前停、事件截斷與 choose 接續",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaign_auto：seed 7 greedy 一蝕月 hash 等於直接 runCampaign",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "new → actions.cmd → act → save → load：日期與 cash 相同；close 隔離 session",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaign_act sortie：真實 AI 戰果與記錄可存檔重播",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaignView：與網頁共用訊號合併，顯示行數決定省略量",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/campaign.test.ts",
+   "case": "campaignView：附近情報、勢力動向與契約摘要仍保留警報",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/cli.test.ts",
+   "case": "socket CLI：serve、call 共用 session；list 與錯誤 exit 1",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/e2e.test.ts",
+   "case": "stdio 端對端：agent 玩三輪，玩家成功指令重播 hash 等於 runBattle",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/e2e.test.ts",
+   "case": "stdio 端對端：battle_auto hash 等於直接 runBattle",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/playtest-1105.test.ts",
+   "case": "親眼看到陣亡的敵方不再以 stale 殘影留在 units，改列 departed；知識也不留 lastSeen",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/playtest-1105.test.ts",
+   "case": "怪獸形態顯示名：敵方鹽針・倒鉤等形態名出現在 MCP 單位名",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/playtest-1105.test.ts",
+   "case": "武器招架在 legal_actions 的 does 不是空字串，說明招架的承傷方式",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/protocol.test.ts",
+   "case": "協定：版本、工具、錯誤、通知與 ping",
+   "target": "tests/godot/mcp/protocol_runner.gd",
+   "status": "native-unit-pass-source-baseline-pending"
+  },
+  {
+   "source": "src/mcp/protocol.test.ts",
+   "case": "schema 子集：正反例與中文欄位路徑",
+   "target": "tests/godot/mcp/protocol_runner.gd",
+   "status": "native-unit-pass-source-baseline-pending"
+  },
+  {
+   "source": "src/mcp/sortie.test.ts",
+   "case": "互動觀戰與 campaign_act 自動出戰的 campaignHash、勝負及輪數相同",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/sortie.test.ts",
+   "case": "玩家 battle_act 親手出戰後 campaign_save → campaign_load 重播 hash 相同",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/sortie.test.ts",
+   "case": "pending 鎖住 act／advance、拒絕未完戰鬥 finish，cancel 後 campaignHash 不變",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "src/mcp/ui.test.ts",
+   "case": "ui_screenshot：預設戰場回 PNG 與回合資訊",
+   "target": "pending",
+   "status": "environment-unverified"
+  },
+  {
+   "source": "src/mcp/ui.test.ts",
+   "case": "ui_screenshot：?spectate=1 全 AI 觀戰，steps 後仍有回合資訊",
+   "target": "pending",
+   "status": "environment-unverified"
+  },
+  {
+   "source": "test/fuzz/fuzz.test.ts",
+   "case": "fuzz 工具自我測試：正常前綴通過，竄改池／層／貢獻／事件／重播會變紅",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "test/fuzz/fuzz.test.ts",
+   "case": "fuzz 工具自我測試：其餘具名檢查能拒絕對應壞輸入",
+   "target": "pending",
+   "status": "implementation-pending"
+  },
+  {
+   "source": "test/fuzz/fuzz.test.ts",
+   "case": "fuzz 快速版：random／ai 各 15 場零硬違規（jobs=2）",
+   "target": "pending",
+   "status": "implementation-pending"
+  }
+ ]
+}

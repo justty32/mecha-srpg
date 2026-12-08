@@ -2,7 +2,7 @@
 
 [開發環境](../dev-env.md)
 
-本機使用 repo 根的 `Godot_v4.7.2-stable_win64_console.exe`，所有命令加 `--headless`。引擎二進位、`.godot/` 匯入資料與 `.godot-tools/` 工具暫存不進版控。工具準備與完整遊戲遷移分開驗收；目前 MCP 操作隔離工具專案。
+本機使用 repo 根的 `Godot_v4.7.2-stable_win64_console.exe`，所有命令加 `--headless`。引擎二進位、`.godot/` 匯入資料與 `.godot-tools/` 工具暫存不進版控。工具準備與完整遊戲遷移分開驗收；原生 gameplay MCP 已有真傳輸測試，Godot 編輯器 MCP 的真根專案只讀接入亦已通過，兩者不代表完整玩法行為已驗。
 
 ## Skills
 
@@ -12,23 +12,31 @@
 
 ## MCP Native
 
-[上游 Godot-MCP-Native](https://github.com/yurineko73/Godot-MCP-Native/tree/eef4807190e7765e69d59c9e707d0ba170f6770d) 固定於 `eef4807190e7765e69d59c9e707d0ba170f6770d`。使用原生 addon 的 HTTP transport；完整 addon 留在隔離工具專案，啟動與本地適配由 [mcp-native.py](../../../scripts/godot/mcp-native.py) 重現。
+[上游 Godot-MCP-Native](https://github.com/yurineko73/Godot-MCP-Native/tree/eef4807190e7765e69d59c9e707d0ba170f6770d) 固定於 `eef4807190e7765e69d59c9e707d0ba170f6770d`。使用原生 addon 的 HTTP transport；真根專案已有 opt-in 啟動，一般 import/editor 維持 inert，啟動與本地適配由 [mcp-native.py](../../../scripts/godot/mcp-native.py) 重現。
 
 在 PowerShell 的 repo 根執行：
 
 ```powershell
-python -IB scripts/godot/mcp-native.py prepare
-python -IB scripts/godot/mcp-native.py smoke
-python -IB scripts/godot/mcp-native.py serve
+python -IB scripts/godot/mcp-native.py prepare --project .
+python -IB scripts/godot/mcp-native.py smoke --project . --read-only
+python -IB scripts/godot/mcp-native.py serve --project .
 ```
 
-`prepare` 第一次需要從指定 GitHub commit 取得固定 SHA-256 的原始碼包；之後使用本機快取。`smoke` 驗初始化、工具列舉、工具呼叫與正常退出；`serve` 是前景常駐入口。輸出、暫存與 Godot 使用者資料放在 `.godot-tools/runtime/`。同時只運行一支 Godot，保留使用者已啟動的服務。
+`prepare` 只使用本機快取並核固定 SHA-256，不自動下載；缺少快取先回報。根專案只讀 `smoke` 已驗 initialize／list 23、精確 root project_path、讀取遊戲腳本及 exit 0／listener 釋放；`serve` 是前景常駐入口。輸出、暫存與 Godot 使用者資料放在 `.godot-tools/runtime/`。同時只運行一支 Godot，保留使用者已啟動的服務。
 
-專案 [Codex 設定](../../../.codex/config.toml) 與 [.mcp.json](../../../.mcp.json) 指向 `http://127.0.0.1:16505/mcp`。先啟動服務再由 MCP client 讀取設定；`.mcp.json` 中原有 TypeScript 遊戲 MCP 仍保留。獨立 HTTP client 冒煙成功，不表示目前聊天工具清單已重新載入；實際可用工具以 client 列舉結果為準。
+專案 [Codex 設定](../../../.codex/config.toml) 與 [.mcp.json](../../../.mcp.json) 指向 `http://127.0.0.1:16505/mcp`。先啟動服務再由 MCP client 讀取設定；根 `.mcp.json` 與 `.codex/config.toml` 的遊戲 MCP 已切換 `python -IB scripts/godot/game-mcp.py`；Codex startup/tool timeout 為 60／180 秒，原 native HTTP 保留。獨立 HTTP client 冒煙成功，不表示目前聊天工具清單已重新載入；實際可用工具以 client 列舉結果為準。
 
 原生工具涵蓋場景／節點建讀修改、GDScript 建讀修改與掛載，以及 Resource 建立與讀取。完整清單與限制見 [MCP 使用說明](../../../scripts/godot/README.md)。副本只監聽 loopback，停用瀏覽器來源請求、CLI 路由與面板安裝器；保留完整 addon。工具操作仍須符合本次任務授權，不能把接入層當成任意 GDScript 的安全沙箱。
 
-未來 repo 內正式 Godot 專案有 `project.godot` 後，可執行 `python -IB scripts/godot/mcp-native.py prepare --project 路徑` 安裝，再用同樣 `--project` 的 `serve` 啟動；請按 MCP 使用說明啟用 addon。`smoke` 固定使用隔離工具專案，避免冒煙案例改動正式遊戲。
+根專案已有 `project.godot`；`prepare --project 路徑` 保留該檔，addon 啟用由 project owner 管理。未給 `--project` 仍預設隔離工具專案；自訂專案 smoke 一律只讀，兩種證據分開記錄。根專案本次證據為 `.godot-tools/runtime/mcp-console-1796714357236100100.json`，詳見 MCP 使用說明。
+
+## 遊戲 MCP 與 CLI
+
+[原生遊戲 MCP](../../../game/mcp/README.md) 使用 `python -IB scripts/godot/game-mcp.py`（stdio），loopback也由同入口管理。它維持battle／campaign sessions，與上面的場景／節點開發工具不同。協定與實際工具行為分開驗證；根設定已由 root 合入並通過 JSON／TOML 語法檢查；client 工具是否重載仍以列舉為準，完整 26 工具行為未全驗。
+
+`game-mcp.py --project PATH` 已提供 repo 內專案選擇，runtime 隨選定專案；唯一內容 marker 的真 fixture gate 尚未跑。stdio 12 邊界與共享 battle loopback 已過，不代表 26 個玩法工具內容全通。正式 `check-lore` CLI 仍待動態驗證。
+
+[正式CLI](../../../game/tools/README.md) 使用 `scripts/godot/game-tools.py` 管理repo-local環境、timeout、實際exit與引擎錯誤，保留原CLI stdout。測試用 `headless.py` 強制 RESULT，不能拿它直接跑沒有 RESULT 的遊戲CLI。
 
 ## 提交前
 

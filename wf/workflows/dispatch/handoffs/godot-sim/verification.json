@@ -1,0 +1,127 @@
+{
+ "contract": "wf-table/1",
+ "source": "wf/workflows/dispatch/handoffs/godot-sim/REPORT.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "stage",
+  "command",
+  "state",
+  "evidence"
+ ],
+ "rows": [
+  {
+   "stage": "TypeScript 基準與六原黃金",
+   "command": "python -IB tests/godot/battle_baseline.py --group all",
+   "state": "已通過",
+   "evidence": "58 檔 361/361、exit 0、source unchanged，all-20261208-093449.log；舊 CLI 暫存路徑由 wrapper 轉 repo-local"
+  },
+  {
+   "stage": "共用數字與 sim 最大安全整數",
+   "command": "python -IB scripts/godot/headless.py --timeout 100 -- res://tests/godot/core/number_text.gd res://tests/godot/content/number_parsing_suite.gd res://tests/godot/sim/oracle_number_probe.gd res://tests/godot/core/basic/suite.gd res://tests/godot/core/canonical/suite.gd res://tests/godot/core/js_json/suite.gd",
+   "state": "已通過",
+   "evidence": "4,958/0，headless-20261208-121617-176794700.log"
+  },
+  {
+   "stage": "共同 RunResult 兩端聯合圖",
+   "command": "python -IB tests/godot/battle_baseline.py --group sim --oracle tests/godot/oracles/sim/generate.ts --timeout 120",
+   "state": "來源聯合圖稽核綠，原生待驗",
+   "evidence": "oracle-sim-20261208-130145 actualexit0/sourceunchanged；18分片1809030bytes。306 state、6 golden reply、AI66/mixed38/formal182 session combined graph、2 RunResult identity audits 全部來源通過；native新joint consumer待跑。"
+  },
+  {
+   "stage": "六新黃金、存讀重播、動態情境、常見session",
+   "command": "python -IB scripts/godot/headless.py --timeout 240 -- res://tests/godot/sim/suite.gd golden trace-ai-save scenario-dynamic session-edges session-queries",
+   "state": "六黃金/查詢與修後存讀回歸綠",
+   "evidence": "原131237 actual/effective1，280/2：六golden聯合圖各完整END、scenario-dynamic36/0、session-edges46/0、session-queries32/0；save唯一實質首差字元23023為frame/components插入序。scenario_spawn按原TS改components後frame，精準135041-014615600 actual/effective0、40/0、49.272秒，trace-ai-save 23assert完整END：legacy逐字codec/native逐字重建、特殊值、完整state重播、snapshot與壞hash/command診斷通過。"
+  },
+  {
+   "stage": "原context AI前綴診斷",
+   "command": "python -IB tests/godot/sim/profile_project.py --steps 40 --timeout 160",
+   "state": "隔離正式adapter前40步診斷已通過；整場未完成",
+   "evidence": "124254前31步240/0；124737前40步303/0，兩次actual exit0/source unchanged。慢actor34/37/40是15.446/9.916/6.692s，clone約44–47%，未做產品優化；前40command63.28s，需正式完整trace終局。"
+  },
+  {
+   "stage": "session資源生命週期",
+   "command": "python -IB scripts/godot/headless.py --timeout 90 -- res://tests/godot/sim/session_lifecycle_probe.gd",
+   "state": "已通過",
+   "evidence": "headless-20261208-142654-302242800 actual/effective0，18/0；12手動session全部session/query/observers/ContentDB WeakRef scope結束後釋放，半數unsubscribe、半數隨session釋放；無SCRIPT ERROR/未釋放資源。"
+  },
+  {
+   "stage": "兩條工人及真failure傳遞",
+   "command": "python -IB scripts/godot/headless.py --timeout 120 -- res://tests/godot/sim/probe_threads_spec.gd",
+   "state": "已通過",
+   "evidence": "headless-20261208-144128-877327900 actual/effective0，16/0。兩個真Thread各自ContentDB完成combat-tenth/conduct腳本戰鬥，完整RunResult values/topology/events/hash對serial相同且真outcome/AbilityUsed；production Probe._work兩工非法snapshot失敗全部join並傳registries.bad首錯，無SCRIPT ERROR/leak/未join。"
+  },
+  {
+   "stage": "其他情境",
+   "command": "python -IB scripts/godot/headless.py --timeout 180 -- res://tests/godot/sim/suite.gd scenario-allies scenario-loadout scenario-terrain",
+   "state": "現有片段69/0；原案例精確assert與獨立setup仍待補齊",
+   "evidence": "headless-20261208-153433-849298100 engine/effective0、95.810s、69/0、output_failures[]；三分支完整返回。但親核seams原測發現allied與terrain合併state/改setup並漏q.hostileSlots、evaluateObjectives、BattleEnd payload、逐目標死亡、globals fallback、FeatureDamaged等assert，不能算原11case全覆蓋；loadout亦待逐block復核。原綠只代表當時片段。"
+  },
+  {
+   "stage": "session腳本與嘗試邊界",
+   "command": "python -IB scripts/godot/headless.py --timeout 180 -- res://tests/godot/sim/suite.gd session-tail session-scripted",
+   "state": "待驗",
+   "evidence": "AI拒絕佇列尾、maxSteps、手動及scripted控制"
+  },
+  {
+   "stage": "session固定種子",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd session-seeds",
+   "state": "待驗",
+   "evidence": "同seed重跑與不同seed分歧"
+  },
+  {
+   "stage": "session知識",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd session-knowledge",
+   "state": "待驗",
+   "evidence": "訂閱開關及兩場知識軌跡"
+  },
+  {
+   "stage": "存檔與rift邊界",
+   "command": "python -IB scripts/godot/headless.py --timeout 240 -- res://tests/godot/sim/suite.gd tools-save tools-defense",
+   "state": "待驗",
+   "evidence": "特殊值、map槽形狀、內容雜湊、原rift完整replay"
+  },
+  {
+   "stage": "Probe、measure、CLI逐字輸出",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd tools-probe",
+   "state": "待驗",
+   "evidence": "原Node向量已產出；真production jobs1/2、trials、文本/JSON bytes、out/save/load"
+  },
+  {
+   "stage": "20 seeds池、層、事件、重播與效能",
+   "command": "python -IB scripts/godot/headless.py --timeout 240 -- res://tests/godot/sim/suite.gd invariants",
+   "state": "待驗",
+   "evidence": "每步命令對源、全20 seeds；生成與重播各保留原30秒斷言"
+  },
+  {
+   "stage": "全AI逐步session",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd trace-ai",
+   "state": "原逐步完整終局綠，新增聯合圖待驗",
+   "evidence": "headless-20261208-125255-741082400 actual/effective0，489/0，66/66 state/events/RNG與雙向state identity及真終局通過；235.521s wall。新增state/step/notification跨物件identity尚未native重驗；外部arena_cheater負載曾同機，非受控單機效能證據。"
+  },
+  {
+   "stage": "手動與AI逐步session",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd trace-mixed",
+   "state": "待全驗",
+   "evidence": "以prefix實測設定外層預算；完整原步數與終局。"
+  },
+  {
+   "stage": "原正式情境逐步session",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd trace-formal",
+   "state": "待全驗",
+   "evidence": "以prefix實測設定外層預算；完整原步數與終局。"
+  },
+  {
+   "stage": "短AI獨立RunResult",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd trace-ai-run",
+   "state": "待全驗",
+   "evidence": "oracle-sim-130145已重錄runAliasAudit且來源未變；原生完整RunResult共同圖與原步數/終局待驗。"
+  },
+  {
+   "stage": "正式情境獨立RunResult",
+   "command": "python -IB scripts/godot/headless.py --timeout $simTraceBudget -- res://tests/godot/sim/suite.gd trace-formal-run",
+   "state": "待全驗",
+   "evidence": "oracle-sim-130145已重錄runAliasAudit且來源未變；原生完整RunResult共同圖與原步數/終局待驗。"
+  }
+ ]
+}

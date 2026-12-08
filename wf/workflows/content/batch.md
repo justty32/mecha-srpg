@@ -10,7 +10,7 @@
 ## Done when
 
 - `content/batches/<YYYY-MM>/<batch>.json` 存在，`status` 為 `accepted`（或 `rejected` 並寫明原因），`files`／`ids`／`acceptance`／`rounds`／`gateRejections` 已填。
-- `bash wf/tools/content_accept.sh <worktree> <manifest>` 末行 `ACCEPT`；帶回後主 repo `npm test`（含索引一致性）與 `npm run check` 綠。
+- `bash wf/tools/content_accept.sh <worktree> <manifest>` 末行 `ACCEPT`；帶回後主 repo 適用原生套件、內容檢查與 `python3 -I wf/tools/content_index.py --check` 綠。
 - 該批的 commit 只含 manifest `files`、該 manifest、重產的 `content/index/` 分片。
 
 ## manifest（`content-batch/1`）
@@ -29,16 +29,16 @@
 
 <!-- wf-nav -->
 1. **開 manifest**：照上節寫 `content/batches/<YYYY-MM>/<batch>.json`（`status:"draft"`），`base` 填當下 HEAD。一批 ≤ 20 檔、一個類別。
-2. **開隔離 worktree**：`git worktree add --detach <scratchpad>/codex-pilot/wt-<batch> <base>`，再 `ln -s <repo>/node_modules <wt>/node_modules`（閘門認得這個 symlink）。
-3. **寫交接書**：照 [dispatch/content-batch](../dispatch/content-batch.md)——「先讀」列完整路徑（AGENTS.md、`wf/workflows/content/` 全部、`content/lore/style.md`）並要求 REPORT 開頭「已讀清單」；可寫範圍只有 worktree 的允許目錄＋報告目錄；socket／scratch 一律放 `/tmp/<線名>/`；子代理可派、模型隨意、上限寫死，同受閘門約束。`brief_lint --strict` 0 違規。
+2. **開隔離 worktree**：使用已完成 Godot 遷移的 base，在 repo ignored 暫存內執行 `git worktree add --detach <repo內scratchpad>/codex-pilot/wt-<batch> <base>`；原生遊戲不需要 node_modules 連結。不要把舊 TS worktree 靜默覆蓋成新引擎。
+3. **寫交接書**：照 [dispatch/content-batch](../dispatch/content-batch.md)——「先讀」列完整路徑（AGENTS.md、`wf/workflows/content/` 全部、`content/lore/style.md`）並要求 REPORT 開頭「已讀清單」；可寫範圍只有 worktree 的允許目錄＋報告目錄；endpoint／scratch 一律放主 repo ignored `.godot-tools/content-batches/<線名>/`，不污染受閘門保護的 worktree；子代理可派、模型隨意、上限寫死，同受閘門約束。`brief_lint --strict` 0 違規。
 4. **派 codex**（填內容走上節兩段式，計劃段用 astra）：`gpt-6.1-sol`＋`-c model_reasoning_effort='"high"'`，`-C <wt>`，`--add-dir` 只給 `wf/inbox` 與報告目錄（配方在 dispatch 頁）。
 5. **等**：原生子 agent 用工具等待回傳；以下外部 `codex exec` 線用 inbox，通訊不依模型區分：前景 `inbox_poll.sh <領導> --wait --timeout 540` 或 `kill -0 <pid>` 輪詢；三訊號（行程結束、log 尾 `tokens used`、inbox 終局）都看。
-6. **閘門＋驗收**：`bash wf/tools/content_accept.sh <wt> <manifest> --record`。它先跑 `content_gate.py`（不過就停），再依 `checks` 跑 check（列新警告）、lore check、typecheck、`npm test`、黃金不變、`content:probe`（失衡門檻見 [playtest](playtest.md)）、試玩紀錄、已讀清單；產物在 `<reportDir>/accept/verdict-<輪>.json`。
+6. **閘門＋驗收**：`bash wf/tools/content_accept.sh <wt> <manifest> --record`。它先跑 `content_gate.py`（不過就停），依 `checks` 跑原生 check（同 validator 比 BASE／WT 新警告）、lore check、typecheck（headless import/parse）、預設 release 原生 suite、黃金不變、probe（失衡門檻見 [playtest](playtest.md)）、試玩紀錄、已讀清單；產物在 `<reportDir>/accept/verdict-<輪>.json`，全部 log 留於 `accept/runs/`。Windows 可直接 `python -IB wf/tools/content_accept_native.py <wt> <manifest> --record`；Linux/WSL 明給 repo 內 Linux Godot 的 `--godot`。CLI／lore／suite 真鏈仍未驗。
    **可選：命名審查**——把新名字交給 `agy`（gemini-4-argon-high）純文字審查翻譯腔，用法見 [polish](polish.md)「首要標準」第 5 條；結果摘要記 manifest `namingReview`，明顯翻譯腔退回。
 7. **退回重做**（最多 2 輪）：開新的 `codex exec`（不用 `resume`——它不吃沙箱旗標），prompt 帶 `VIOLATION` 行、失敗步驟原文與上一輪 REPORT 路徑；越界的檔原文抄進 manifest `gateRejections`（這是「codex 有沒有亂改」的證據）。第 2 輪仍不過 → `status:"rejected"`，REPORT 記錄，不帶回。
 8. **帶回 main**：`python3 -I wf/tools/content_gate.py <wt> <manifest> --carry <repo>`——只複製通過的檔；add 模式目的地已有同名檔、polish 模式目的地已被別線改過（≠ base）都拒絕。
-9. **更新帳本與索引**：manifest 填 `files`（相對 repo 根）、`ids`、`status:"accepted"`；`git add <files> <manifest>` 之後 `npm run content:index`（只重寫有變動的分片；索引讀 git 索引版本），再 `git add content/index`。
-10. **commit 與收線**：主 repo 跑 `npm test`、`npm run check`；`git diff --cached --stat`；`git commit -- <files> <manifest> content/index`；移除自己建的 worktree（`git worktree remove`），kill 殘留 socket 行程。
+9. **更新帳本與索引**：manifest 填 `files`（相對 repo 根）、`ids`、`status:"accepted"`；`git add <files> <manifest>` 之後 `python3 -I wf/tools/content_index.py`（只重寫有變動的分片；索引讀 git 索引版本），再 `git add content/index`。
+10. **commit 與收線**：主 repo 依 [testing](../testing.md) 跑適用原生套件與內容檢查；`git diff --cached --stat`；`git commit -- <files> <manifest> content/index`；自己建的 worktree 亦須按刪除授權處理；結束自己啟動且可核對 PID 的 MCP 服務。
 
 ## 查帳本與索引
 
@@ -48,3 +48,5 @@
 
 - 潤飾模式細則 → [polish](polish.md)；試玩與 probe → [playtest](playtest.md)；派 codex 的旗標 → [dispatch/content-batch](../dispatch/content-batch.md)。
 - 閘門要放寬（新模式、新欄位）→ 改 `wf/tools/content_gate.py` 並補 `wf/tools/test_content_gate.py` 的陽性／陰性案例。
+
+驗收沿用 CI release 13 項；完整來源回歸須另排 `--profile full` 66 項，共用單一表。

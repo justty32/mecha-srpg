@@ -66,8 +66,20 @@
   {
    "領域": "godot-foundation",
    "檔案": "project.godot、game/core/、game/content/、game/platform/content_files.gd",
-   "職責": "Godot 4.7.2 phase 1：原生 PCG32、canonical JSON/FNV、NumExpr、事件、clone、ID/年齡；Result 錯誤契約；完整戰鬥內容 ContentDB、pack/schema/ref/registry/lint 與 JSON 邊界。API/資料接縫在 game/core/README.md、data-contract.md；未含 rules/AI/sim/ops/UI，舊 TypeScript 主入口仍保留。",
+   "職責": "Godot 4.7.2 原生core/content；PCG32、canonical JSON/FNV、NumExpr、事件、ID/年齡、Result；ContentDB工廠與registry保原clone邊界、alias及失敗前綴。NumberText精確JS Number字串/binary64；JsValue SameValueZero/includes保數字等價與容器identity；JSON讀寫、clone_value純資料圖、U+0000明確拒絕。API見game/core/README.md與data-contract.md。 Collation純GD解離線ICU資料，提供zh-TW/zh-Hant/en-numeric與穩定排序。",
    "測試在哪": "tests/godot/runner.gd、core/{basic,canonical}/、content/；scripts/godot/headless.py 集中 headless 執行；tests/godot/source_baseline.py 及 oracles/ 僅作遷移對照，source-manifest.json 記原來源，普通測試無 Node 依賴。"
+  },
+  {
+   "領域": "godot-battle",
+   "檔案": "game/rules/、game/ai/、game/sim/",
+   "職責": "Godot phase 2 原生戰鬥第一版，行為驗證中：rules index/command/query；AI rules_adapter 與全部 policy；sim run/session/save/replay/cli/probe。snake_case 與 Result 接縫見各 README 及 godot-battle/contract.md；原 TS 入口仍保留，不代表整體替換完成。 async session採主線ticket/worker私有圖與AI policy、rules hook per-thread快照，完整async gate驗證中。",
+   "測試在哪": "tests/godot/{rules,ai,sim}/、oracles/{rules,ai,sim}/；battle_compile.gd 每次現掃 production；battle_baseline.py 保留原 58 檔 361 案來源證據，battle-source-manifest.json 記 hash/exit；共同 runner.gd headless 執行。"
+  },
+  {
+   "領域": "godot-ui",
+   "檔案": "game/ui/、scenes/main.tscn、scenes/{battle,ops,wiki}/、assets/ui/",
+   "職責": "原生三頁建置與驗證中；shell/theme/widgets/grid/zoom/preferences共用，109片內附字型關system fallback；保留既有樣式，使用者要求美化延後。各頁controller接正式session，非阻塞AI/reaper保輸入與工作生命週期。見game/ui/README.md。",
+   "測試在哪": "tests/godot/ui/shared_suite.gd及{battle,ops,wiki}/自有SceneTree runner；原31檔source_baseline.py分片，headless實際場景/輸入與原行為對照尚未全完。"
   }
  ]
 }

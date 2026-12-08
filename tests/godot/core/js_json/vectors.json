@@ -1,0 +1,671 @@
+[
+  {
+    "label": "root undefined",
+    "spec": {
+      "kind": "undefined"
+    },
+    "ok": true,
+    "undefinedRoot": true,
+    "text": null
+  },
+  {
+    "label": "scalar 0",
+    "spec": {
+      "kind": "literal",
+      "value": null
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "null"
+  },
+  {
+    "label": "scalar 1",
+    "spec": {
+      "kind": "literal",
+      "value": true
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "true"
+  },
+  {
+    "label": "scalar 2",
+    "spec": {
+      "kind": "literal",
+      "value": false
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "false"
+  },
+  {
+    "label": "scalar 3",
+    "spec": {
+      "kind": "literal",
+      "value": ""
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "\"\""
+  },
+  {
+    "label": "scalar 4 unrepresentable NUL",
+    "spec": {
+      "kind": "nul_string",
+      "points": [
+        32321,
+        39636,
+        128512,
+        0,
+        8,
+        12,
+        10,
+        13,
+        9,
+        34,
+        92,
+        8232,
+        8233
+      ]
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "\"繁體😀\\u0000\\b\\f\\n\\r\\t\\\"\\\\  \""
+  },
+  {
+    "label": "number 0",
+    "spec": {
+      "kind": "number",
+      "bits": "0000000000000000"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "0"
+  },
+  {
+    "label": "number 1",
+    "spec": {
+      "kind": "number",
+      "bits": "0000000000000080"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "0"
+  },
+  {
+    "label": "number 2",
+    "spec": {
+      "kind": "number",
+      "bits": "000000000000f03f"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "1"
+  },
+  {
+    "label": "number 3",
+    "spec": {
+      "kind": "number",
+      "bits": "000000000000f0bf"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "-1"
+  },
+  {
+    "label": "number 4",
+    "spec": {
+      "kind": "number",
+      "bits": "0100000000000000"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "5e-324"
+  },
+  {
+    "label": "number 5",
+    "spec": {
+      "kind": "number",
+      "bits": "48afbc9af2d77a3e"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "1e-7"
+  },
+  {
+    "label": "number 6",
+    "spec": {
+      "kind": "number",
+      "bits": "8dedb5a0f7c6b03e"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "0.000001"
+  },
+  {
+    "label": "number 7",
+    "spec": {
+      "kind": "number",
+      "bits": "408cb5781daf1544"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "100000000000000000000"
+  },
+  {
+    "label": "number 8",
+    "spec": {
+      "kind": "number",
+      "bits": "50efe2d6e41a4b44"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "1e+21"
+  },
+  {
+    "label": "number 9",
+    "spec": {
+      "kind": "number",
+      "bits": "0000000000004043"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "9007199254740992"
+  },
+  {
+    "label": "number 10",
+    "spec": {
+      "kind": "number",
+      "bits": "010000000000f03f"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "1.0000000000000002"
+  },
+  {
+    "label": "number 11",
+    "spec": {
+      "kind": "number",
+      "bits": "000000000000f07f"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "null"
+  },
+  {
+    "label": "number 12",
+    "spec": {
+      "kind": "number",
+      "bits": "000000000000f0ff"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "null"
+  },
+  {
+    "label": "number 13",
+    "spec": {
+      "kind": "number",
+      "bits": "000000000000f87f"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "null"
+  },
+  {
+    "label": "array undefined and special numbers",
+    "spec": {
+      "kind": "array",
+      "items": [
+        {
+          "kind": "undefined"
+        },
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "number",
+          "bits": "000000000000f07f"
+        },
+        {
+          "kind": "number",
+          "bits": "000000000000f87f"
+        }
+      ]
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[null,null,null,null]"
+  },
+  {
+    "label": "object undefined omitted",
+    "spec": {
+      "kind": "object",
+      "entries": [
+        [
+          "keep",
+          {
+            "kind": "literal",
+            "value": null
+          }
+        ],
+        [
+          "omit",
+          {
+            "kind": "undefined"
+          }
+        ],
+        [
+          "finite",
+          {
+            "kind": "number",
+            "bits": "000000000000f03f"
+          }
+        ]
+      ]
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "{\"keep\":null,\"finite\":1}"
+  },
+  {
+    "label": "array index keys and insertion order",
+    "spec": {
+      "kind": "object",
+      "entries": [
+        [
+          "z",
+          {
+            "kind": "literal",
+            "value": "z"
+          }
+        ],
+        [
+          "10",
+          {
+            "kind": "literal",
+            "value": "10"
+          }
+        ],
+        [
+          "2",
+          {
+            "kind": "literal",
+            "value": "2"
+          }
+        ],
+        [
+          "00",
+          {
+            "kind": "literal",
+            "value": "00"
+          }
+        ],
+        [
+          "4294967294",
+          {
+            "kind": "literal",
+            "value": "4294967294"
+          }
+        ],
+        [
+          "a",
+          {
+            "kind": "literal",
+            "value": "a"
+          }
+        ],
+        [
+          "4294967295",
+          {
+            "kind": "literal",
+            "value": "4294967295"
+          }
+        ],
+        [
+          "-0",
+          {
+            "kind": "literal",
+            "value": "-0"
+          }
+        ],
+        [
+          "0",
+          {
+            "kind": "literal",
+            "value": "0"
+          }
+        ],
+        [
+          "01",
+          {
+            "kind": "literal",
+            "value": "01"
+          }
+        ],
+        [
+          "+1",
+          {
+            "kind": "literal",
+            "value": "+1"
+          }
+        ],
+        [
+          "1.0",
+          {
+            "kind": "literal",
+            "value": "1.0"
+          }
+        ],
+        [
+          "1e0",
+          {
+            "kind": "literal",
+            "value": "1e0"
+          }
+        ],
+        [
+          "😀",
+          {
+            "kind": "literal",
+            "value": "😀"
+          }
+        ]
+      ]
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "{\"0\":\"0\",\"2\":\"2\",\"10\":\"10\",\"4294967294\":\"4294967294\",\"z\":\"z\",\"00\":\"00\",\"a\":\"a\",\"4294967295\":\"4294967295\",\"-0\":\"-0\",\"01\":\"01\",\"+1\":\"+1\",\"1.0\":\"1.0\",\"1e0\":\"1e0\",\"😀\":\"😀\"}"
+  },
+  {
+    "label": "shared alias is not a cycle",
+    "spec": {
+      "kind": "shared"
+    },
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[{\"value\":7},{\"value\":7}]"
+  },
+  {
+    "label": "cycle rejected",
+    "spec": {
+      "kind": "cycle"
+    },
+    "ok": false
+  },
+  {
+    "label": "empty pretty object",
+    "spec": {
+      "kind": "object",
+      "entries": []
+    },
+    "indent": 2,
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "{}"
+  },
+  {
+    "label": "empty pretty array",
+    "spec": {
+      "kind": "array",
+      "items": []
+    },
+    "indent": 2,
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[]"
+  },
+  {
+    "label": "command spacing 0",
+    "spec": {
+      "kind": "array",
+      "items": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "object",
+          "entries": [
+            [
+              "kind",
+              {
+                "kind": "literal",
+                "value": "useAbility"
+              }
+            ],
+            [
+              "actor",
+              {
+                "kind": "literal",
+                "value": "player-0"
+              }
+            ],
+            [
+              "ability",
+              {
+                "kind": "literal",
+                "value": "base:ability/slash"
+              }
+            ],
+            [
+              "target",
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "unit",
+                    {
+                      "kind": "literal",
+                      "value": "enemy-0"
+                    }
+                  ],
+                  [
+                    "part",
+                    {
+                      "kind": "undefined"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "indent": 0,
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[null,{\"kind\":\"useAbility\",\"actor\":\"player-0\",\"ability\":\"base:ability/slash\",\"target\":{\"unit\":\"enemy-0\"}}]"
+  },
+  {
+    "label": "command spacing 2",
+    "spec": {
+      "kind": "array",
+      "items": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "object",
+          "entries": [
+            [
+              "kind",
+              {
+                "kind": "literal",
+                "value": "useAbility"
+              }
+            ],
+            [
+              "actor",
+              {
+                "kind": "literal",
+                "value": "player-0"
+              }
+            ],
+            [
+              "ability",
+              {
+                "kind": "literal",
+                "value": "base:ability/slash"
+              }
+            ],
+            [
+              "target",
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "unit",
+                    {
+                      "kind": "literal",
+                      "value": "enemy-0"
+                    }
+                  ],
+                  [
+                    "part",
+                    {
+                      "kind": "undefined"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "indent": 2,
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[\n  null,\n  {\n    \"kind\": \"useAbility\",\n    \"actor\": \"player-0\",\n    \"ability\": \"base:ability/slash\",\n    \"target\": {\n      \"unit\": \"enemy-0\"\n    }\n  }\n]"
+  },
+  {
+    "label": "command spacing 12",
+    "spec": {
+      "kind": "array",
+      "items": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "object",
+          "entries": [
+            [
+              "kind",
+              {
+                "kind": "literal",
+                "value": "useAbility"
+              }
+            ],
+            [
+              "actor",
+              {
+                "kind": "literal",
+                "value": "player-0"
+              }
+            ],
+            [
+              "ability",
+              {
+                "kind": "literal",
+                "value": "base:ability/slash"
+              }
+            ],
+            [
+              "target",
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "unit",
+                    {
+                      "kind": "literal",
+                      "value": "enemy-0"
+                    }
+                  ],
+                  [
+                    "part",
+                    {
+                      "kind": "undefined"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "indent": 12,
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[\n          null,\n          {\n                    \"kind\": \"useAbility\",\n                    \"actor\": \"player-0\",\n                    \"ability\": \"base:ability/slash\",\n                    \"target\": {\n                              \"unit\": \"enemy-0\"\n                    }\n          }\n]"
+  },
+  {
+    "label": "command spacing -2",
+    "spec": {
+      "kind": "array",
+      "items": [
+        {
+          "kind": "literal",
+          "value": null
+        },
+        {
+          "kind": "object",
+          "entries": [
+            [
+              "kind",
+              {
+                "kind": "literal",
+                "value": "useAbility"
+              }
+            ],
+            [
+              "actor",
+              {
+                "kind": "literal",
+                "value": "player-0"
+              }
+            ],
+            [
+              "ability",
+              {
+                "kind": "literal",
+                "value": "base:ability/slash"
+              }
+            ],
+            [
+              "target",
+              {
+                "kind": "object",
+                "entries": [
+                  [
+                    "unit",
+                    {
+                      "kind": "literal",
+                      "value": "enemy-0"
+                    }
+                  ],
+                  [
+                    "part",
+                    {
+                      "kind": "undefined"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "indent": -2,
+    "ok": true,
+    "undefinedRoot": false,
+    "text": "[null,{\"kind\":\"useAbility\",\"actor\":\"player-0\",\"ability\":\"base:ability/slash\",\"target\":{\"unit\":\"enemy-0\"}}]"
+  }
+]

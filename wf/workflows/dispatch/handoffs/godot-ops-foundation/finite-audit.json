@@ -1,0 +1,198 @@
+{
+ "contract": "wf-table/1",
+ "source": "godot-ops-foundation/REPORT.md",
+ "extracted": "2026-12-08",
+ "link_columns": [
+  "native_path"
+ ],
+ "line_snapshot": "pre-finite audit; source lines unchanged, native line numbers are historical before NumberText binding",
+ "columns": [
+  "native_path",
+  "line",
+  "status",
+  "rationale",
+  "planned_vectors"
+ ],
+ "rows": [
+  {
+   "native_path": "game/ops/state/clock.gd",
+   "line": 18,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/state/events.gd",
+   "line": 10,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/state/events.gd",
+   "line": 19,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/state/ids.gd",
+   "line": 10,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/state/ledger.gd",
+   "line": 19,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/state/ledger.gd",
+   "line": 56,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/state/ledger.gd",
+   "line": 65,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/check.gd",
+   "line": 24,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/check.gd",
+   "line": 27,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/check_context.gd",
+   "line": 19,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/check_context.gd",
+   "line": 31,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/check_rules.gd",
+   "line": 60,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/instantiate.gd",
+   "line": 40,
+   "status": "derived",
+   "rationale": "pool cur/max/regen由Num.eval_num已驗number及Math/max/min/sum建立；final欄位必number，這裡只擋overflow。d.min本來經Math.max數值化。",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/content/worldgen.gd",
+   "line": 73,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/fog.gd",
+   "line": 88,
+   "status": "implemented-native-pending",
+   "rationale": "RevealInput.radius缺numeric型別guard；days只floor比較漏Infinity；公開Dict不能依賴schema。 本輪已修，57 source/native尚未執行。",
+   "planned_vectors": [
+    "radius string/bool/null/missing/Infinity rejected without mutation",
+    "days Infinity rejected",
+    "days/radius valid numbers accepted"
+   ]
+  },
+  {
+   "native_path": "game/ops/world/grid.gd",
+   "line": 29,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/grid.gd",
+   "line": 53,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/grid.gd",
+   "line": 177,
+   "status": "implemented-native-pending",
+   "rationale": "callback回值缺numeric guard；plain terrain base預先float亦會把String/bool洗成數字。raw null目前為nullable blocked接縫，須明定Result.success(null)/Undefined與explicit null區別。 本輪已修，57 source/native尚未執行。",
+   "planned_vectors": [
+    "callback 1/1.5 valid",
+    "callback string/bool invalid",
+    "blocked sentinel valid vs explicit null policy",
+    "air terrain String rejected at entry"
+   ]
+  },
+  {
+   "native_path": "game/ops/world/grid.gd",
+   "line": 193,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/grid.gd",
+   "line": 238,
+   "status": "guarded",
+   "rationale": "同一predicate先檢int/float，短路後才cast；不改合法cast",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/grid_path.gd",
+   "line": 36,
+   "status": "implemented-native-pending",
+   "rationale": "公開mover Dictionary裸mp在比較前無numeric/缺鍵guard；source Number.isFinite拒String/bool/null。 本輪已修，57 source/native尚未執行。",
+   "planned_vectors": [
+    "mp 1/1.5 valid",
+    "mp string/bool/null/missing/Infinity invalid"
+   ]
+  },
+  {
+   "native_path": "game/ops/world/grid_path.gd",
+   "line": 47,
+   "status": "derived",
+   "rationale": "costs元素只來自entry_cost numeric或INF；上游guard修好即保持數值不變量，不需重複改。",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/market_trade.gd",
+   "line": 53,
+   "status": "derived",
+   "rationale": "price僅固定Market.market_price返回，其source Math乘法/max與native float保證number（可能INF），不是裸輸入；cast不會接受外部String/bool/null。",
+   "planned_vectors": []
+  },
+  {
+   "native_path": "game/ops/world/resupply.gd",
+   "line": 30,
+   "status": "derived",
+   "rationale": "price僅固定Market.market_price返回，其source Math乘法/max與native float保證number（可能INF），不是裸輸入；cast不會接受外部String/bool/null。",
+   "planned_vectors": []
+  }
+ ]
+}

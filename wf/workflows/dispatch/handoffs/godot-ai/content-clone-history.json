@@ -1,0 +1,23 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "link_columns": [],
+ "columns": [
+  "original_row",
+  "archived_reason"
+ ],
+ "rows": [
+  {
+   "original_row": {
+    "kind": "constructor",
+    "source_path": "../../../../../tests/godot/oracles/ops/integration/replay.gd",
+    "line": 27,
+    "call": "if data.kind == \"db\": _databases[key] = ContentDB.new(data.packs, data.registries, data.rules, data.tables)",
+    "consumer": "ops integration oracle",
+    "result_contract": "檢成功才把 value 登進 _databases；既有 _database Result 傳遞原 error"
+   },
+   "archived_reason": "本輪未追蹤integration prototype已依root裁定搬移ignored保留；此原row只作歷史，source_path為純文字，不是現役caller或fresh clone依賴。原檔與前後SHA保存於ops relocation證據。"
+  }
+ ]
+}

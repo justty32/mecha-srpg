@@ -1,0 +1,6413 @@
+[
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-2"
+      },
+      "actor": "player-2",
+      "events": [
+        {
+          "seq": 8,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-2"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 9,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-0",
+            "resumed": false
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 10,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 11,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 12,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 13,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 14,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 15,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-soul",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 16,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-soul",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-2",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-2"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/0/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "player-0",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "persons",
+          "player-0-pilot",
+          "will",
+          "resonance",
+          "base:frame/moji-tern"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-0"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-2"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "player-0"
+        ],
+        "value": "player-0-pilot"
+      }
+    ],
+    "eventCount": 17
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-0"
+      },
+      "actor": "player-0",
+      "events": [
+        {
+          "seq": 17,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-0"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 18,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-3",
+            "resumed": false
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 19,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 20,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 21,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-0"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/1/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "player-3",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "persons",
+          "player-3-pilot",
+          "will",
+          "resonance",
+          "base:frame/ancient-rearguard"
+        ],
+        "value": {
+          "$opsValue": "binary64",
+          "bits": "555555555555e53f"
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-3"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-0"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "player-3"
+        ],
+        "value": "player-3-pilot"
+      }
+    ],
+    "eventCount": 22
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-3"
+      },
+      "actor": "player-3",
+      "events": [
+        {
+          "seq": 22,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-3"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 23,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-1",
+            "resumed": false
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 24,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1",
+            "pool": "bind-spike",
+            "from": 3,
+            "to": 3,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 25,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 26,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 27,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 28,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-3",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-3"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/2/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "player-1",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "persons",
+          "player-1-pilot",
+          "will",
+          "resonance",
+          "base:frame/hound-mk2"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-1"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-3"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "player-1"
+        ],
+        "value": "player-1-pilot"
+      }
+    ],
+    "eventCount": 29
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-1"
+      },
+      "actor": "player-1",
+      "events": [
+        {
+          "seq": 29,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-1"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 30,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-0",
+            "resumed": false
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 31,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 7,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 32,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 33,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 34,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-1",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-1"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/3/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-0"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-1"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "enemy-0"
+        ],
+        "value": null
+      }
+    ],
+    "eventCount": 35
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-0",
+        "path": [
+          {
+            "x": 16,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 6
+          },
+          {
+            "x": 14,
+            "y": 5
+          },
+          {
+            "x": 13,
+            "y": 4
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 35,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 36,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              17,
+              8
+            ],
+            "to": [
+              16,
+              7
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 37,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 38,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              16,
+              7
+            ],
+            "to": [
+              15,
+              6
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 39,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 40,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              15,
+              6
+            ],
+            "to": [
+              14,
+              5
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 41,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 42,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              14,
+              5
+            ],
+            "to": [
+              13,
+              4
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/4/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pos",
+          "x"
+        ],
+        "value": 13
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pos",
+          "y"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dx"
+        ],
+        "value": -4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dy"
+        ],
+        "value": -4
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "visible"
+        ],
+        "append": [
+          "enemy-0"
+        ]
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-0"
+        ],
+        "value": {
+          "cell": {
+            "x": 13,
+            "y": 4
+          },
+          "round": 1
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 5
+      }
+    ],
+    "eventCount": 43
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-0"
+      },
+      "events": [
+        {
+          "seq": 43,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-0"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 44,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-1",
+            "resumed": false
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 45,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 7,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 46,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 47,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 48,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/5/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 6
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-1"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-0"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "enemy-1"
+        ],
+        "value": null
+      }
+    ],
+    "eventCount": 49
+  },
+  {
+    "step": {
+      "actor": "enemy-1",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-1",
+        "path": [
+          {
+            "x": 16,
+            "y": 9
+          },
+          {
+            "x": 15,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 6
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 49,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 50,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              17,
+              10
+            ],
+            "to": [
+              16,
+              9
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 51,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 52,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              16,
+              9
+            ],
+            "to": [
+              15,
+              8
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 53,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 54,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              15,
+              8
+            ],
+            "to": [
+              14,
+              7
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 55,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 56,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              14,
+              7
+            ],
+            "to": [
+              13,
+              6
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/6/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pos",
+          "x"
+        ],
+        "value": 13
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pos",
+          "y"
+        ],
+        "value": 6
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dx"
+        ],
+        "value": -4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dy"
+        ],
+        "value": -4
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "visible"
+        ],
+        "append": [
+          "enemy-1"
+        ]
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1"
+        ],
+        "value": {
+          "cell": {
+            "x": 13,
+            "y": 6
+          },
+          "round": 1
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 7
+      }
+    ],
+    "eventCount": 57
+  },
+  {
+    "step": {
+      "actor": "enemy-1",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-1"
+      },
+      "events": [
+        {
+          "seq": 57,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-1"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 58,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-2",
+            "resumed": false
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 59,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 7,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 60,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 61,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 62,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/7/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-2"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-1"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "enemy-2"
+        ],
+        "value": null
+      }
+    ],
+    "eventCount": 63
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-2",
+        "path": [
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 63,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 7,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 64,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              17,
+              12
+            ],
+            "to": [
+              16,
+              11
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 65,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 66,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              16,
+              11
+            ],
+            "to": [
+              15,
+              10
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 67,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 68,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              15,
+              10
+            ],
+            "to": [
+              14,
+              10
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/8/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pos",
+          "x"
+        ],
+        "value": 14
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pos",
+          "y"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dy"
+        ],
+        "value": -2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "visible"
+        ],
+        "append": [
+          "enemy-2"
+        ]
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2"
+        ],
+        "value": {
+          "cell": {
+            "x": 14,
+            "y": 10
+          },
+          "round": 1
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 9
+      }
+    ],
+    "eventCount": 69
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-2"
+      },
+      "events": [
+        {
+          "seq": 69,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-2"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 70,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-3",
+            "resumed": false
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 71,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 7,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 72,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 73,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 74,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/9/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-3"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-2"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "enemy-3"
+        ],
+        "value": null
+      }
+    ],
+    "eventCount": 75
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-3",
+        "path": [
+          {
+            "x": 16,
+            "y": 5
+          },
+          {
+            "x": 15,
+            "y": 4
+          },
+          {
+            "x": 14,
+            "y": 3
+          },
+          {
+            "x": 13,
+            "y": 2
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 75,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 76,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              17,
+              6
+            ],
+            "to": [
+              16,
+              5
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 77,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 78,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              16,
+              5
+            ],
+            "to": [
+              15,
+              4
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 79,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 80,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              15,
+              4
+            ],
+            "to": [
+              14,
+              3
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 81,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 82,
+          "round": 1,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              14,
+              3
+            ],
+            "to": [
+              13,
+              2
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/10/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pos",
+          "x"
+        ],
+        "value": 13
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pos",
+          "y"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dx"
+        ],
+        "value": -4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dy"
+        ],
+        "value": -4
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "visible"
+        ],
+        "append": [
+          "enemy-3"
+        ]
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3"
+        ],
+        "value": {
+          "cell": {
+            "x": 13,
+            "y": 2
+          },
+          "round": 1
+        }
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 11
+      }
+    ],
+    "eventCount": 83
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-3"
+      },
+      "events": [
+        {
+          "seq": 83,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-3"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 84,
+          "round": 1,
+          "type": "RoundEnd",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 85,
+          "round": 2,
+          "type": "RoundStart",
+          "payload": {
+            "round": 2
+          }
+        },
+        {
+          "seq": 86,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-2",
+            "resumed": false
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 87,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2",
+            "pool": "blood",
+            "from": 100,
+            "to": 100,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 88,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2",
+            "pool": "instinct",
+            "from": 25,
+            "to": 30,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 89,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 90,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 91,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/11/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "round"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "units",
+          "player-2",
+          "pools",
+          "instinct",
+          "cur"
+        ],
+        "value": 30
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-0",
+          "round"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1",
+          "round"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2",
+          "round"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3",
+          "round"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 12
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-2"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "value": []
+      }
+    ],
+    "eventCount": 92
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-2"
+      },
+      "actor": "player-2",
+      "events": [
+        {
+          "seq": 92,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-2"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 93,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-0",
+            "resumed": false
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 94,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 95,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 96,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 97,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 98,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 99,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-soul",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 100,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-soul",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-2",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-2"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/12/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 13
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-0"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-2"
+        ]
+      }
+    ],
+    "eventCount": 101
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-0"
+      },
+      "actor": "player-0",
+      "events": [
+        {
+          "seq": 101,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-0"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 102,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-3",
+            "resumed": false
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 103,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 104,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 105,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-0"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/13/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 14
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-3"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-0"
+        ]
+      }
+    ],
+    "eventCount": 106
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-3"
+      },
+      "actor": "player-3",
+      "events": [
+        {
+          "seq": 106,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-3"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 107,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-1",
+            "resumed": false
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 108,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1",
+            "pool": "bind-spike",
+            "from": 3,
+            "to": 3,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 109,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 110,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 111,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 112,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-3",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-3"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/14/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 15
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-1"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-3"
+        ]
+      }
+    ],
+    "eventCount": 113
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-1"
+      },
+      "actor": "player-1",
+      "events": [
+        {
+          "seq": 113,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-1"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 114,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-0",
+            "resumed": false
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 115,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 116,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 117,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 118,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-1",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-1"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/15/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 16
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-0"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-1"
+        ]
+      }
+    ],
+    "eventCount": 119
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-0",
+        "path": [
+          {
+            "x": 12,
+            "y": 3
+          },
+          {
+            "x": 11,
+            "y": 2
+          },
+          {
+            "x": 10,
+            "y": 1
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 119,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 120,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              13,
+              4
+            ],
+            "to": [
+              12,
+              3
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 121,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 122,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              12,
+              3
+            ],
+            "to": [
+              11,
+              2
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 123,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 5,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 124,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              11,
+              2
+            ],
+            "to": [
+              10,
+              1
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/16/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pos",
+          "x"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pos",
+          "y"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dy"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-0",
+          "cell",
+          "x"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-0",
+          "cell",
+          "y"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 17
+      }
+    ],
+    "eventCount": 125
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-0"
+      },
+      "events": [
+        {
+          "seq": 125,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-0"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 126,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-1",
+            "resumed": false
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 127,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 128,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 129,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 130,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/17/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 18
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-1"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-0"
+        ]
+      }
+    ],
+    "eventCount": 131
+  },
+  {
+    "step": {
+      "actor": "enemy-1",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-1",
+        "path": [
+          {
+            "x": 12,
+            "y": 5
+          },
+          {
+            "x": 11,
+            "y": 4
+          },
+          {
+            "x": 10,
+            "y": 3
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 131,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 132,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              13,
+              6
+            ],
+            "to": [
+              12,
+              5
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 133,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 134,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              12,
+              5
+            ],
+            "to": [
+              11,
+              4
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 135,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 5,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 136,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              11,
+              4
+            ],
+            "to": [
+              10,
+              3
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-1"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/18/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pos",
+          "x"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pos",
+          "y"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dy"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1",
+          "cell",
+          "x"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1",
+          "cell",
+          "y"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 19
+      }
+    ],
+    "eventCount": 137
+  },
+  {
+    "step": {
+      "actor": "enemy-1",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-1"
+      },
+      "events": [
+        {
+          "seq": 137,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-1"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 138,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-2",
+            "resumed": false
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 139,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 140,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 141,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 142,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/19/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 20
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-2"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-1"
+        ]
+      }
+    ],
+    "eventCount": 143
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-2",
+        "path": [
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 12,
+            "y": 11
+          },
+          {
+            "x": 11,
+            "y": 12
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 143,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 144,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              14,
+              10
+            ],
+            "to": [
+              13,
+              10
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 145,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 6,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 146,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              13,
+              10
+            ],
+            "to": [
+              12,
+              11
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 147,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 148,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              12,
+              11
+            ],
+            "to": [
+              11,
+              12
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/20/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pos",
+          "x"
+        ],
+        "value": 11
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pos",
+          "y"
+        ],
+        "value": 12
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dy"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2",
+          "cell",
+          "x"
+        ],
+        "value": 11
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2",
+          "cell",
+          "y"
+        ],
+        "value": 12
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 21
+      }
+    ],
+    "eventCount": 149
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-2"
+      },
+      "events": [
+        {
+          "seq": 149,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-2"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 150,
+          "round": 2,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-3",
+            "resumed": false
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 151,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 152,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 153,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 154,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/21/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 22
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-3"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-2"
+        ]
+      }
+    ],
+    "eventCount": 155
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-3",
+        "path": [
+          {
+            "x": 12,
+            "y": 2
+          },
+          {
+            "x": 11,
+            "y": 3
+          },
+          {
+            "x": 10,
+            "y": 4
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 155,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 156,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              13,
+              2
+            ],
+            "to": [
+              12,
+              2
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 157,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 158,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              12,
+              2
+            ],
+            "to": [
+              11,
+              3
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 159,
+          "round": 2,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 5,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 160,
+          "round": 2,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              11,
+              3
+            ],
+            "to": [
+              10,
+              4
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/22/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pos",
+          "x"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pos",
+          "y"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dy"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3",
+          "cell",
+          "x"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3",
+          "cell",
+          "y"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 23
+      }
+    ],
+    "eventCount": 161
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-3"
+      },
+      "events": [
+        {
+          "seq": 161,
+          "round": 2,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-3"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 162,
+          "round": 2,
+          "type": "RoundEnd",
+          "payload": {
+            "round": 2
+          }
+        },
+        {
+          "seq": 163,
+          "round": 3,
+          "type": "RoundStart",
+          "payload": {
+            "round": 3
+          }
+        },
+        {
+          "seq": 164,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-2",
+            "resumed": false
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 165,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2",
+            "pool": "blood",
+            "from": 100,
+            "to": 100,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 166,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2",
+            "pool": "instinct",
+            "from": 30,
+            "to": 35,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 167,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 168,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 169,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/23/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "round"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "player-2",
+          "pools",
+          "instinct",
+          "cur"
+        ],
+        "value": 35
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-0",
+          "round"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1",
+          "round"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2",
+          "round"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3",
+          "round"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 24
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-2"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "value": []
+      }
+    ],
+    "eventCount": 170
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-2"
+      },
+      "actor": "player-2",
+      "events": [
+        {
+          "seq": 170,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-2"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 171,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-0",
+            "resumed": false
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 172,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 173,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 174,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 175,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 176,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 177,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-soul",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 178,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-0-soul",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-0"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-2",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-2"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/24/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 25
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-0"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-2"
+        ]
+      }
+    ],
+    "eventCount": 179
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-0"
+      },
+      "actor": "player-0",
+      "events": [
+        {
+          "seq": 179,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-0"
+          },
+          "turn": "player-0"
+        },
+        {
+          "seq": 180,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-3",
+            "resumed": false
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 181,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 182,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 183,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-3-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-3"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-0"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/25/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 26
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-3"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-0"
+        ]
+      }
+    ],
+    "eventCount": 184
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-3"
+      },
+      "actor": "player-3",
+      "events": [
+        {
+          "seq": 184,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-3"
+          },
+          "turn": "player-3"
+        },
+        {
+          "seq": 185,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-1",
+            "resumed": false
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 186,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1",
+            "pool": "bind-spike",
+            "from": 3,
+            "to": 3,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 187,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 188,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 189,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 190,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-1-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-1"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-3",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-3"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/26/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 27
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-1"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-3"
+        ]
+      }
+    ],
+    "eventCount": 191
+  },
+  {
+    "step": {
+      "cmd": {
+        "kind": "end",
+        "actor": "player-1"
+      },
+      "actor": "player-1",
+      "events": [
+        {
+          "seq": 191,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "player-1"
+          },
+          "turn": "player-1"
+        },
+        {
+          "seq": 192,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-0",
+            "resumed": false
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 193,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 194,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 195,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 196,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "actor": "player-1",
+      "cmd": {
+        "kind": "end",
+        "actor": "player-1"
+      },
+      "events": {
+        "$opsValue": "reference",
+        "path": "/27/step/events"
+      }
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 28
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-0"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "player-1"
+        ]
+      }
+    ],
+    "eventCount": 197
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-0",
+        "path": [
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 1
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 197,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 7,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 198,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              10,
+              1
+            ],
+            "to": [
+              9,
+              0
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 199,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 200,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              9,
+              0
+            ],
+            "to": [
+              8,
+              0
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 201,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 202,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-0",
+            "from": [
+              8,
+              0
+            ],
+            "to": [
+              7,
+              1
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/28/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pos",
+          "x"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-0",
+          "cell",
+          "x"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 29
+      }
+    ],
+    "eventCount": 203
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-0"
+      },
+      "events": [
+        {
+          "seq": 203,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-0"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 204,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-1",
+            "resumed": false
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 205,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 206,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 207,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 208,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-1"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/29/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 30
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-1"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-0"
+        ]
+      }
+    ],
+    "eventCount": 209
+  },
+  {
+    "step": {
+      "actor": "enemy-1",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-1",
+        "path": [
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 2
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 209,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 7,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 210,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              10,
+              3
+            ],
+            "to": [
+              9,
+              2
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 211,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 212,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              9,
+              2
+            ],
+            "to": [
+              8,
+              1
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 213,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-1",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 214,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-1",
+            "from": [
+              8,
+              1
+            ],
+            "to": [
+              7,
+              2
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-1"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/30/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pos",
+          "x"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pos",
+          "y"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dx"
+        ],
+        "value": -3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-1",
+          "motion",
+          "dy"
+        ],
+        "value": -1
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1",
+          "cell",
+          "x"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-1",
+          "cell",
+          "y"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 31
+      }
+    ],
+    "eventCount": 215
+  },
+  {
+    "step": {
+      "actor": "enemy-1",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-1"
+      },
+      "events": [
+        {
+          "seq": 215,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-1"
+          },
+          "turn": "enemy-1"
+        },
+        {
+          "seq": 216,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-2",
+            "resumed": false
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 217,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 218,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 219,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 220,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/31/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 32
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-2"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-1"
+        ]
+      }
+    ],
+    "eventCount": 221
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-2",
+        "path": [
+          {
+            "x": 10,
+            "y": 11
+          },
+          {
+            "x": 9,
+            "y": 10
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 221,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 7,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 222,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              11,
+              12
+            ],
+            "to": [
+              10,
+              11
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 223,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 5,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 224,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-2",
+            "from": [
+              10,
+              11
+            ],
+            "to": [
+              9,
+              10
+            ],
+            "cost": 2
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/32/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pos",
+          "x"
+        ],
+        "value": 9
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pos",
+          "y"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dx"
+        ],
+        "value": -2
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "motion",
+          "dy"
+        ],
+        "value": -2
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2",
+          "cell",
+          "x"
+        ],
+        "value": 9
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-2",
+          "cell",
+          "y"
+        ],
+        "value": 10
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 33
+      }
+    ],
+    "eventCount": 225
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "useAbility",
+        "actor": "enemy-2",
+        "ability": "base:ability/mx-radiant-shot",
+        "target": {
+          "unit": "player-1",
+          "part": "torso"
+        }
+      },
+      "events": [
+        {
+          "seq": 225,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "ap",
+            "from": 3,
+            "to": 0,
+            "reason": "ability"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 226,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "charge",
+            "from": 60,
+            "to": 45,
+            "reason": "ability"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 227,
+          "round": 3,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "enemy-2",
+            "ability": "base:ability/mx-radiant-shot",
+            "target": "player-1",
+            "part": "torso"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 228,
+          "round": 3,
+          "type": "Miss",
+          "payload": {
+            "unit": "enemy-2",
+            "target": "player-1",
+            "ability": "base:ability/mx-radiant-shot",
+            "chance": {
+              "$opsValue": "binary64",
+              "bits": "ab2dae0eccc24b40"
+            },
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "0000024b115b4e40"
+            },
+            "part": null,
+            "originalPart": null
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 229,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-2",
+            "pool": "heat",
+            "from": 0,
+            "to": 15,
+            "reason": "produces"
+          },
+          "turn": "enemy-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/33/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "charge",
+          "cur"
+        ],
+        "value": 45
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "pools",
+          "heat",
+          "cur"
+        ],
+        "value": 15
+      },
+      {
+        "path": [
+          "units",
+          "enemy-2",
+          "cooldowns",
+          "base:ability/mx-radiant-shot"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "73f88ce64763e0b4"
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 34
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:enemy-2:base:ability/mx-radiant-shot"
+        ],
+        "value": 1
+      }
+    ],
+    "eventCount": 230
+  },
+  {
+    "step": {
+      "actor": "enemy-2",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-2"
+      },
+      "events": [
+        {
+          "seq": 230,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-2"
+          },
+          "turn": "enemy-2"
+        },
+        {
+          "seq": 231,
+          "round": 3,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy-3",
+            "resumed": false
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 232,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 3,
+            "to": 7,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 233,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "charge",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 234,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 235,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "heat",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/34/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "moveSpent"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 7
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dx"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dy"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 35
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy-3"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-2"
+        ]
+      }
+    ],
+    "eventCount": 236
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "move",
+        "actor": "enemy-3",
+        "path": [
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 8
+          }
+        ]
+      },
+      "events": [
+        {
+          "seq": 236,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 7,
+            "to": 6,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 237,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              10,
+              4
+            ],
+            "to": [
+              9,
+              5
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 238,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 6,
+            "to": 5,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 239,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              9,
+              5
+            ],
+            "to": [
+              9,
+              6
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 240,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 5,
+            "to": 4,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 241,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              9,
+              6
+            ],
+            "to": [
+              9,
+              7
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 242,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 4,
+            "to": 3,
+            "reason": "move"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 243,
+          "round": 3,
+          "type": "Moved",
+          "payload": {
+            "unit": "enemy-3",
+            "from": [
+              9,
+              7
+            ],
+            "to": [
+              9,
+              8
+            ],
+            "cost": 1
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/35/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "moveSpent"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pos",
+          "x"
+        ],
+        "value": 9
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pos",
+          "y"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dx"
+        ],
+        "value": -1
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "motion",
+          "dy"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3",
+          "cell",
+          "x"
+        ],
+        "value": 9
+      },
+      {
+        "path": [
+          "knowledge",
+          "player",
+          "lastSeen",
+          "enemy-3",
+          "cell",
+          "y"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 36
+      }
+    ],
+    "eventCount": 244
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "useAbility",
+        "actor": "enemy-3",
+        "ability": "base:ability/mx-radiant-shot",
+        "target": {
+          "unit": "player-1",
+          "part": "torso"
+        }
+      },
+      "events": [
+        {
+          "seq": 244,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "ap",
+            "from": 3,
+            "to": 0,
+            "reason": "ability"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 245,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "charge",
+            "from": 60,
+            "to": 45,
+            "reason": "ability"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 246,
+          "round": 3,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "enemy-3",
+            "ability": "base:ability/mx-radiant-shot",
+            "target": "player-1",
+            "part": "torso"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 247,
+          "round": 3,
+          "type": "Hit",
+          "payload": {
+            "unit": "enemy-3",
+            "target": "player-1",
+            "ability": "base:ability/mx-radiant-shot",
+            "chance": {
+              "$opsValue": "binary64",
+              "bits": "ab2dae0eccc24b40"
+            },
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "000080301a0e1340"
+            },
+            "part": "torso",
+            "originalPart": "torso"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 248,
+          "round": 3,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "player-1",
+            "part": "torso",
+            "layer": 0,
+            "layerType": "cockpit-shell",
+            "damageType": "energy",
+            "amount": 22,
+            "hp": 38
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 249,
+          "round": 3,
+          "type": "PartHit",
+          "payload": {
+            "unit": "player-1",
+            "actor": "enemy-3",
+            "part": "torso",
+            "amount": 22,
+            "remaining": 0,
+            "damageType": "energy"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 250,
+          "round": 3,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-3",
+            "pool": "heat",
+            "from": 0,
+            "to": 15,
+            "reason": "produces"
+          },
+          "turn": "enemy-3"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/36/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "charge",
+          "cur"
+        ],
+        "value": 45
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "pools",
+          "heat",
+          "cur"
+        ],
+        "value": 15
+      },
+      {
+        "path": [
+          "units",
+          "enemy-3",
+          "cooldowns",
+          "base:ability/mx-radiant-shot"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "player-1",
+          "parts",
+          "torso",
+          "layers",
+          0,
+          "hp"
+        ],
+        "value": 38
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "c77e456051cbcc11"
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 37
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:enemy-3:base:ability/mx-radiant-shot"
+        ],
+        "value": 1
+      }
+    ],
+    "eventCount": 251
+  },
+  {
+    "step": {
+      "actor": "enemy-3",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-3"
+      },
+      "events": [
+        {
+          "seq": 251,
+          "round": 3,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-3"
+          },
+          "turn": "enemy-3"
+        },
+        {
+          "seq": 252,
+          "round": 3,
+          "type": "RoundEnd",
+          "payload": {
+            "round": 3
+          }
+        },
+        {
+          "seq": 253,
+          "round": 3,
+          "type": "BattleEnd",
+          "payload": {
+            "winner": null,
+            "reason": "timeout"
+          }
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/37/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 38
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": null
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "enemy-3"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "outcome"
+        ],
+        "value": {
+          "winner": null,
+          "reason": "timeout"
+        }
+      }
+    ],
+    "eventCount": 254
+  }
+]

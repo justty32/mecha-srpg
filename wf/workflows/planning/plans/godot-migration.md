@@ -2,7 +2,7 @@
 
 [planning](../../planning.md)｜[遷移契約](../specs/godot-migration.md)
 
-狀態：2026-12-08 靜態盤點完成，產品移植未開始。先完成使用者指定的 skill/MCP 工具準備並收驗，再依此計畫動工。各階段是通往完整替換的中間站，不能把任一階段當全目標完成。
+狀態：2026-12-08 工具準備20d9ba2與地基3b07a37a已提交（當時原基準62/62、Godot5377/0）。戰鬥／營運／UI／工具已落地並持續對照；Windows首次入口與兩平台匯出/PCK核對已過，完整產品驗收尚未完成。任一階段都不能代替全目標。
 
 ## 步驟 / 驗證
 
@@ -32,6 +32,8 @@
 
 ### 4．原生 UI 與百科
 
+2026-12-08 使用者先追加畫面美觀需求，後明確調整為「UI美化可以晚一點，先做遷移」。保留已建立的共用樣式與字型，停止追加裝飾；先收完整操作、存讀、原生工具與發行。三頁與主場景已落地，依[UI交接書](../../dispatch/handoffs/godot-ui.md)驗證正式場景；AI 非阻塞規劃屬可操作功能，仍須完成。重負載由battle序列排程，禁GUI不變；人工美觀評閱不是本次遷移完成門檻。
+
 資料層具備可用 session/controller 後，並行戰鬥 UI、營運 UI、百科；共用 shell/grid/input/theme 只歸 UI 整合者。UI 邏輯保留 VM 純函式；Godot 場景以訊號送 action，headless 測試實例化真正場景並觸發 Button/InputEvent 路由，驗輸出狀態與生命週期。不是只呼叫 controller 的替身測試。
 
 原 19 個 Playwright 案例逐一映射到 Godot headless 場景／輸入案例；URL hash/history 的平台特有行為改成同等導航狀態，若保持 Web 匯出則補 URL 相容 adapter。必須涵蓋切頁保留戰役、三頁快捷鍵、選部位、busy／skip、確認／取消、地圖縮放與拖曳界限、戰鬥返回只結算一次、百科 hidden 資料無法搜尋到。視覺感受另記未驗，不能推翻僅 headless 限制。
@@ -42,16 +44,20 @@
 
 保留既有 Web 發行能力作預設相容目標，同時提供原生 Windows 啟動；若使用者另定桌面唯一才變更。先檢查本機 Godot export templates，缺少時提出具體所需版本與大小再作必要下載；不因缺模板宣稱 build 成功。改 CI 從 Vite build 為 Godot headless 驗證／匯出，保留既有發布授權邊界；上傳／推送是否觸發部署由主線控管。
 
+早前Windows/Web真 `RELEASE_READY` 通過：正式quarry seed1背景job/accept一命令且hash相同；Web COI/SAB、8workers成立，外層148.969秒、job84.200秒低於內AI120。最後刷新Windows強READY再過；最新Web匯出/PCK核對過，但CDP握手逾時未進App，最新Web READY未驗，不套用舊包綠燈。所有自有程序已回收，完整驗收仍未完成。
+
+fuzz已驗zero與2000ms初始化硬deadline，以及seed2218/random/jobs1真trial終局0、6步/BattleEnd/findings空；未驗場中中止或同seed來源等價。root核准caller＋Python supervisor＋最多2 workers共用2CPU/低優先權/repo環境；deadline含初始化，所有自有程序join/wait清退。
+
 最後在無 Node 遊戲依賴環境執行完整主入口與套件，確認沒有 `.ts` load/exec、node child process 或舊 localhost 請求。更新 README/PROJECT/SPEC、architecture/constraints、code-map、testing/dev-env、WORKFLOWS 導航；列舊 src/test/e2e/Vite/package 與美術工具的逐項保留／退役處置，取得刪除授權後再清理。新完成證據寫到報告與提交；舊黃金不得盲目重錄。
 
 ## 並行路徑與接縫
 
-派線路徑、前提、驗收已抽到 [godot-migration.json](godot-migration.json)（11 列）。欄位為 `id`、`write_scope`、`dependency`、`contract`、`gate`、`status`。此表是之後派線的建議領地，尚未授權任何 agent 寫產品。主線要先建立交接書與 CLAIMS，再啟動；共享檔永遠單一擁有者。
+派線路徑、前提、驗收已抽到 [godot-migration.json](godot-migration.json)（11 列）。欄位為 `id`、`write_scope`、`dependency`、`contract`、`gate`、`status`。此表是之後派線的建議領地，實際授權以現役交接書與CLAIMS為準，phase 2與營運已各開三線。主線要先建立交接書與 CLAIMS，再啟動；共享檔永遠單一擁有者。
 
 同時建議 3–4 條靜態實作線、1 個測試程序；Godot/node 重負載序列執行且低優先權。每線做對應單元，領導收件才跑跨模組與完整 suite。未完成依賴時可寫受凍結型別約束的程式，但不得以 stub 通過當真實整合驗收。
 
 ## 完成判定與未決事項
 
-全遷移 gate 要對照完整 12 領域，不是累積幾個已過 smoke。每個新 validator 都需一次正反驗證；每個舊測試的行為覆蓋都要對映並說明合併，不追求機械複製測試檔數。基準只凍結一次，變更實作後跑受影響檢查；新失敗才擴大，避免為安心反覆跑全套。
+12/08 15:39使用者更新：只做必要測試、17:00關機。停止追全舊案例、新audit與效能擴測；16:25產品freeze、16:35所有重負載結束，保留root lint／commit／清理時間。只續必要功能首驗、修後確認及最終成品；未驗案例與已知測試缺口明列，不把部分綠燈寫成完整舊行為等價。
 
-現在無阻止地基移植的設計問題。晚期需具體確認的是舊檔刪除清單；本機 export templates 是否存在屬工具查證，不先丟給使用者。瀏覽器舊存檔若要帶入桌面需使用者匯出文字，但 fixture 互通與新存檔功能可先完成。玩法、美術與手機手感的既有待評事項保持未驗，不混成技術棧選擇的再次批准。
+正式12領域完整功能仍依契約，測試覆蓋不以累積assert數代替。舊檔刪除清單由root收口；使用者實際瀏覽器存檔需自行匯出文字。玩法、美術與手機手感保持未驗，追加美化延後。

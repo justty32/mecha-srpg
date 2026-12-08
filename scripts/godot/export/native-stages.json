@@ -1,0 +1,1221 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "link_columns": [],
+ "execution": "One manifest; release selects delivered bounded gates, full retains original 59 strict regressions plus new gates. No missing-fixture skip; platform-specific Windows launcher tests remain separate pending CI integration.",
+ "columns": [
+  "stage",
+  "phase",
+  "kind",
+  "script",
+  "arguments",
+  "command",
+  "timeout_seconds",
+  "timeout_basis",
+  "coverage",
+  "status",
+  "profiles"
+ ],
+ "rows": [
+  {
+   "stage": "release-boundary",
+   "phase": "boundary",
+   "kind": "python",
+   "script": "",
+   "arguments": [],
+   "command": [
+    "python",
+    "-IB",
+    "tests/godot/export/test_release.py"
+   ],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "browser-boundary",
+   "phase": "boundary",
+   "kind": "python",
+   "script": "",
+   "arguments": [],
+   "command": [
+    "python",
+    "-IB",
+    "tests/godot/export/test_browser.py"
+   ],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "native-cli-boundary",
+   "phase": "boundary",
+   "kind": "python",
+   "script": "",
+   "arguments": [],
+   "command": [
+    "python",
+    "-IB",
+    "tests/godot/export/test_native.py"
+   ],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "foundation",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 240,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ai-snapshot",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ai/policy_snapshot.gd"
+   ],
+   "command": [],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "rules-snapshot",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/rules/hooks_snapshot.gd",
+    "res://tests/godot/rules/threaded_cache.gd"
+   ],
+   "command": [],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "rules",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/rules/suite.gd"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ai",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ai/suite.gd",
+    "res://tests/godot/ai/coordination_spec.gd",
+    "res://tests/godot/ai/intent_edges.gd",
+    "res://tests/godot/ai/objective_edges.gd",
+    "res://tests/godot/ai/tactical_edges.gd",
+    "res://tests/godot/ai/regression_cases.gd",
+    "res://tests/godot/ai/edge_assertions.gd",
+    "res://tests/godot/ai/integration_spec.gd",
+    "res://tests/godot/ai/effects_spec.gd",
+    "res://tests/godot/ai/formal_cases.gd"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "sim",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/sim/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-state",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=state"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "state default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-content",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=content"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "content default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-world",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=world"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "world default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-time",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=time"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "time default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "sortie default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sim",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "sim default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-text",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=text"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "text default suite; source fixtures required, absence must fail",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-services",
+   "kind": "godot",
+   "script": "res://tests/godot/ops/crew/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full oracle",
+   "coverage": "crew/contracts/war normal suites, all 146 source cases required; do not use --native-only or --allow-partial-oracle",
+   "status": "required; full source artifacts pending",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-cache-owner",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-cache-ownership"
+   ],
+   "command": [],
+   "timeout_seconds": 120,
+   "timeout_basis": "prior owner235/0 in23.246s; private-probe revision pending",
+   "coverage": "owner bounds, retained graph/hash, callback isolation, Start/replay/load failures",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-policy-cases",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-policy-cases"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "opt-in integration assertions; policy-cases",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-replay-integration",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-replay-integration"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "opt-in integration assertions; replay-integration",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-lord-gate",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-lord-gate"
+   ],
+   "command": [],
+   "timeout_seconds": 600,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "opt-in integration assertions; lord-gate",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-lord-replay",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-lord-replay"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full stage",
+   "coverage": "opt-in integration assertions; lord-replay",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-initial",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=initial"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: initial",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-idle",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=idle"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: idle",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-continue",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=continue"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: continue",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-war",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=war"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: war",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-batch",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=batch"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: batch",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-replay",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=replay"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: replay",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-health",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=health"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: health",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-campaign-cli",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-campaign-case=cli"
+   ],
+   "command": [],
+   "timeout_seconds": 1800,
+   "timeout_basis": "provisional unmeasured full campaign case",
+   "coverage": "original campaign/health/CLI assertions: cli",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-grid-actors",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=grid-actors"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden grid-actors",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-ops-war-assault",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=ops-war-assault"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden ops-war-assault",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-ops-relic",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=ops-relic"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden ops-relic",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-ops-merc-join",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=ops-merc-join"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden ops-merc-join",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-ops-betrayal",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=ops-betrayal"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden ops-betrayal",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-ops-leak",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=ops-leak"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden ops-leak",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-golden-campaign",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sim",
+    "--ops-golden=campaign"
+   ],
+   "command": [],
+   "timeout_seconds": 3600,
+   "timeout_basis": "provisional unmeasured native golden; preserve original days/commands",
+   "coverage": "original immutable golden campaign",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-retreat",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=retreat"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in retreat",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-apply",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=apply"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in apply",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-entry",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=entry"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in entry",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-run",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=run"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in run",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-recorded",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=recorded"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in recorded",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-intent",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=intent"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in intent",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-scenario",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=scenario"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in scenario",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-encounter",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=encounter"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in encounter",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-sortie-human-battles",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/ops/suite.gd",
+    "--ops-domain=sortie",
+    "--ops-sortie-case=human-battles"
+   ],
+   "command": [],
+   "timeout_seconds": 1200,
+   "timeout_basis": "provisional unmeasured true-battle stage",
+   "coverage": "source sortie assertions including opt-in human-battles",
+   "status": "required; native acceptance pending unless separately evidenced",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-js-includes",
+   "kind": "godot",
+   "script": "res://tests/godot/ops/state/includes_probe.gd",
+   "arguments": [
+    "--verify-fix"
+   ],
+   "command": [],
+   "timeout_seconds": 30,
+   "timeout_basis": "54/0 actual0 in7.916s at131823",
+   "coverage": "raw calendar four dates/candidates, true lane departure, health Number args and shared value membership",
+   "status": "verified54/0; later changes require affected recheck",
+   "phase": "native",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-content-cli-worldgen",
+   "kind": "python",
+   "script": "",
+   "arguments": [],
+   "command": [
+    "python",
+    "-IB",
+    "tests/godot/ops/content_cli_regression.py",
+    "--case",
+    "worldgen",
+    "--timeout",
+    "180"
+   ],
+   "timeout_seconds": 180,
+   "timeout_basis": "provisional; per engine maximum30s; portable CI sets MECHA_GODOT_EXE or --godot",
+   "coverage": "14 original CLI subprocess positive/negative cases through formal GDScript main; expected child exit1 must be verified, supervisor exit0 only if all cases pass",
+   "status": "required; AST/static only, native acceptance pending",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-content-cli-check",
+   "kind": "python",
+   "script": "",
+   "arguments": [],
+   "command": [
+    "python",
+    "-IB",
+    "tests/godot/ops/content_cli_regression.py",
+    "--case",
+    "check",
+    "--timeout",
+    "120"
+   ],
+   "timeout_seconds": 120,
+   "timeout_basis": "provisional; per engine maximum30s; portable CI sets MECHA_GODOT_EXE or --godot",
+   "coverage": "2 original CLI subprocess positive/negative cases through formal GDScript main; expected child exit1 must be verified, supervisor exit0 only if all cases pass",
+   "status": "required; AST/static only, native acceptance pending",
+   "phase": "native",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ops-collation-consumers",
+   "kind": "godot",
+   "script": "res://tests/godot/ops/collation/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 90,
+   "timeout_basis": "measured native8.297s; budget90 retained for CI platform variance",
+   "coverage": "39 original localeCompare points; 156 codec-v2 source vectors; 28 actual consumer scripts/36 native comparators; exact order/stability/input identity",
+   "status": "native2528/0 actual/effective0 headless-20261208-134325-344298200; source actual0 oracle-validation-20261208-134310",
+   "phase": "native",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-shared_suite",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/shared_suite.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 60,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-font_probe",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/font_probe.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-app_suite",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/app_suite.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 120,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-async_runner",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/async_runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 60,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-wiki-runner",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/wiki/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 120,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-wiki-cards_runner",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/wiki/cards_runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 30,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-wiki-external_runner",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/wiki/external_runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 45,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-battle-runner",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/battle/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 120,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "ui-ops-run",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/ops/run.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 120,
+   "timeout_basis": "existing bounded CI cap; not a runtime estimate",
+   "coverage": "required native suite",
+   "status": "required; acceptance evidence remains domain-owned",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "stage": "release-core",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/core/basic/suite.gd",
+    "res://tests/godot/core/canonical/suite.gd",
+    "res://tests/godot/core/js_json/suite.gd",
+    "res://tests/godot/core/number_text.gd",
+    "res://tests/godot/content/number_parsing_suite.gd",
+    "res://tests/godot/core/js_value.gd",
+    "res://tests/godot/core/collation/suite.gd"
+   ],
+   "command": [],
+   "timeout_seconds": 120,
+   "timeout_basis": "battle owner measured native gates",
+   "coverage": "Bounded delivered release gate; not full migration regression",
+   "status": "owner evidenced; CI Linux not run",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "release-sim-save",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/runner.gd",
+   "arguments": [
+    "res://tests/godot/sim/suite.gd",
+    "trace-ai-save"
+   ],
+   "command": [],
+   "timeout_seconds": 180,
+   "timeout_basis": "battle 40/0 log135041-014615600",
+   "coverage": "Bounded delivered release gate; not full migration regression",
+   "status": "owner evidenced; CI Linux not run",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "release-mcp-protocol",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/mcp/protocol_runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 30,
+   "timeout_basis": "owner passed pure GDScript; Windows launch/process tests excluded explicitly",
+   "coverage": "Bounded delivered release gate; not full migration regression",
+   "status": "owner evidenced; CI Linux not run",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "release-mcp-compile",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/mcp/compile_runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 60,
+   "timeout_basis": "owner passed pure GDScript; Windows launch/process tests excluded explicitly",
+   "coverage": "Bounded delivered release gate; not full migration regression",
+   "status": "owner evidenced; CI Linux not run",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "release-tools-helper",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/tools/runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 60,
+   "timeout_basis": "owner passed pure GDScript; Windows launch/process tests excluded explicitly",
+   "coverage": "Bounded delivered release gate; not full migration regression",
+   "status": "owner evidenced; CI Linux not run",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "release-ui-routes",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ui/routes_runner.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 60,
+   "timeout_basis": "owner passed pure GDScript; Windows launch/process tests excluded explicitly",
+   "coverage": "Bounded delivered release gate; not full migration regression",
+   "status": "owner evidenced; CI Linux not run",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  },
+  {
+   "stage": "release-ops-short-roundtrip",
+   "phase": "native",
+   "kind": "godot",
+   "script": "res://tests/godot/ops/sim/short_roundtrip.gd",
+   "arguments": [],
+   "command": [],
+   "timeout_seconds": 240,
+   "timeout_basis": "actual 153.569s 17/0 log154609-507753500",
+   "coverage": "Scripted end-turn roundtrip/state/hash; not full AI",
+   "status": "owner actual/effective0",
+   "profiles": [
+    "release",
+    "full"
+   ]
+  }
+ ]
+}

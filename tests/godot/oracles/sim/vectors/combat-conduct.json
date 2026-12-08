@@ -1,0 +1,390 @@
+{
+  "codec": "ops-oracle-value/2",
+  "initial": {
+    "round": 1,
+    "order": [
+      "a",
+      "b"
+    ],
+    "units": {
+      "a": {
+        "id": "a",
+        "moveSpent": 0,
+        "frame": "rtest:frame/cb-lancer",
+        "core": true,
+        "owner": "player",
+        "pos": {
+          "x": 1,
+          "y": 1
+        },
+        "parts": {
+          "core": {
+            "layers": [
+              {
+                "hp": 5,
+                "broken": false
+              },
+              {
+                "hp": 15,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": "a-pilot"
+        },
+        "controlMode": "pilot",
+        "cooldowns": {},
+        "sustained": [],
+        "motion": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "b": {
+        "id": "b",
+        "moveSpent": 0,
+        "frame": "rtest:frame/cb-lancer",
+        "core": true,
+        "owner": "enemy",
+        "pos": {
+          "x": 2,
+          "y": 1
+        },
+        "parts": {
+          "core": {
+            "layers": [
+              {
+                "hp": 5,
+                "broken": false
+              },
+              {
+                "hp": 15,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": "b-pilot"
+        },
+        "controlMode": "pilot",
+        "cooldowns": {},
+        "sustained": []
+      }
+    },
+    "persons": {
+      "a-pilot": {
+        "id": "a-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 0,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 0,
+          "resonance": {
+            "rtest:frame/cb-lancer": 0
+          }
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "a",
+          "role": "pilot"
+        }
+      },
+      "b-pilot": {
+        "id": "b-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 0,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 0,
+          "resonance": {}
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "b",
+          "role": "pilot"
+        }
+      }
+    },
+    "map": {
+      "def": "combat-conduct",
+      "width": 4,
+      "height": 4,
+      "terrain": [
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain"
+      ],
+      "featureHp": {}
+    },
+    "factions": {
+      "enemy": {
+        "faction": "enemy",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      },
+      "player": {
+        "faction": "player",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      }
+    },
+    "knowledge": {
+      "enemy": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      },
+      "player": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      }
+    },
+    "rng": {
+      "state": "185706b82c2e03f8",
+      "inc": "000000000000006d"
+    },
+    "pending": [],
+    "log": {
+      "events": [
+        {
+          "seq": 0,
+          "round": 0,
+          "type": "BattleStart",
+          "payload": {
+            "units": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "seq": 1,
+          "round": 1,
+          "type": "RoundStart",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 2,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "a",
+            "resumed": false
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 3,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 4,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 5,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 6,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 7,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "burden"
+          },
+          "turn": "a"
+        }
+      ]
+    },
+    "rt": {
+      "allies": {},
+      "globals": {},
+      "nextUid": 0,
+      "nextContrib": 0,
+      "actionSeq": 0,
+      "active": "a",
+      "acted": [],
+      "waited": [],
+      "waitUsed": [],
+      "reactUsed": {},
+      "commander": {
+        "a": "a-pilot"
+      },
+      "unitStatus": {
+        "a": "active",
+        "b": "active"
+      },
+      "monsters": {},
+      "moraleStreak": {},
+      "berserkFrom": {},
+      "xpGained": {},
+      "fieldEffects": [],
+      "objectives": [],
+      "maxRounds": 5,
+      "exits": [],
+      "noRetreat": false,
+      "outcome": null
+    }
+  },
+  "hash": "c298f4c39b370c05",
+  "aliasAudit": {
+    "snapshots": 2,
+    "totalAliases": 0,
+    "maxAliases": 0
+  },
+  "replyAliasAudit": {
+    "snapshots": 1,
+    "totalAliases": 17,
+    "maxAliases": 17
+  },
+  "shards": [
+    "combat-conduct-steps-1"
+  ]
+}

@@ -2,7 +2,7 @@ extends RefCounted
 
 const Ids = preload("res://game/core/ids.gd")
 const Result = preload("res://game/core/result.gd")
-const Values = preload("res://game/content/value.gd")
+const Graph = preload("res://game/content/content_graph.gd")
 
 var packs: Array:
 	get:
@@ -18,9 +18,16 @@ var _data: Dictionary
 var _cache: Dictionary = {}
 
 
-func _init(pack_defs: Array, registry_tables: Dictionary, rule_tables: Dictionary, defs: Dictionary) -> void:
-	_data = {"packs": pack_defs, "registries": registry_tables, "rules": rule_tables, "defs": defs}.duplicate(true)
-	Values.freeze(_data)
+static func create_content_db(pack_defs: Array, registry_tables: Dictionary, rule_tables: Dictionary, defs: Dictionary) -> Dictionary:
+	# 一次複製合併資料，保留不同表之間對同一物件的引用。
+	var copied := Graph.clone_and_freeze({"packs": pack_defs, "registries": registry_tables, "rules": rule_tables, "defs": defs})
+	if not Result.is_ok(copied):
+		return copied
+	return Result.success(new(copied.value))
+
+
+func _init(frozen_data: Dictionary) -> void:
+	_data = frozen_data
 
 
 func get_def(kind: String, id: String) -> Variant:

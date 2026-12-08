@@ -1,0 +1,63 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "check",
+  "command",
+  "actual_exit",
+  "result",
+  "limits"
+ ],
+ "rows": [
+  {
+   "check": "python-unit",
+   "command": "python -IB wf/tools/test_content_accept_native.py",
+   "actual_exit": 0,
+   "result": "20 tests passed; final run 0.513 seconds",
+   "limits": "Mocked process/validator boundary tests, no Godot or Node."
+  },
+  {
+   "check": "brief",
+   "command": "python -B wf/tools/brief_lint.py wf/workflows/dispatch/handoffs/godot-cutover.md --strict",
+   "actual_exit": 0,
+   "result": "0 violations / 1 file",
+   "limits": "No whole-repository wf-lint."
+  },
+  {
+   "check": "bash-syntax",
+   "command": "bash -n wf/tools/content_accept.sh",
+   "actual_exit": 0,
+   "result": "Final syntax check passed after converting wrapper to LF. First CRLF version returned syntax error; fixed, not hidden.",
+   "limits": "Syntax only, no workload started."
+  },
+  {
+   "check": "diff-whitespace",
+   "command": "git diff --check -- explicit owner tracked paths",
+   "actual_exit": 0,
+   "result": "No whitespace errors; Git reports normal CRLF conversion notices",
+   "limits": "Only owned paths; no staging/commit."
+  },
+  {
+   "check": "native-integration",
+   "command": "game-tools.py / ci.py project CLI",
+   "actual_exit": "not-run",
+   "result": "Formal launcher/import/test APIs exist and Python wrapper routing passed; lore, selected-project content marker and real native batch acceptance remain unrun.",
+   "limits": "Does not certify full native batch acceptance or migration."
+  },
+  {
+   "check": "local-links-capacity-ast",
+   "command": "python -B wf/workflows/dispatch/handoffs/godot-cutover/verify_local.py",
+   "actual_exit": 0,
+   "result": "Owned-file local links/anchors, tabledb links, Python AST, code/doc lengths and capacity passed; no full lint",
+   "limits": "Scope-only structural evidence, not product/engine execution."
+  },
+  {
+   "check": "real-ci-offline-contract",
+   "command": "python -IB wf/tools/test_content_accept_native.py AcceptTests.test_real_offline_cli_contract_matches_wrapper",
+   "actual_exit": 0,
+   "result": "1 test passed in 0.130 seconds; actual ci.main parsing/markers with mocked Runner: import success, test success/failure; acquisition forbidden.",
+   "limits": "Separate from prior 20-test run; this result predates profile API. Mock constructor/profile/stages aligned afterward without rerun as instructed. No engine/network/full stages/new large snapshot."
+  }
+ ]
+}

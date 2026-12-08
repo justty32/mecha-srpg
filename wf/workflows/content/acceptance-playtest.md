@@ -1,12 +1,12 @@
 # acceptance-playtest — 每批內容的驗收清單與 MCP 試玩規程
 
-[content README](README.md)｜MCP 工具 [src/mcp/README.md](../../../src/mcp/README.md)｜試玩說明範本 lead-playtest playtest-brief（原文見 git `3fad8aea`）｜基準表 [playtest-baselines.json](playtest-baselines.json)（6 列：D／C／B／A／S／營運）
+[content README](README.md)｜MCP 工具 [原生 MCP](../../../game/mcp/README.md)｜試玩說明範本 lead-playtest playtest-brief（原文見 git `3fad8aea`）｜基準表 [playtest-baselines.json](playtest-baselines.json)（6 列：D／C／B／A／S／營運）
 
 ## 一、每批驗收清單（REPORT 逐條附證據）
 
-1. `npm run check | tail -1` → `OK 0 errors`；碰 world 另 `node src/ops/content/check.ts content/base | tail -1`；碰 lore `node content/lore/check.ts` 0 錯。
-2. `npm test 2>&1 | tail -3` 無新 fail；`git status --short test/golden src/ops/sim/fixtures` 空（黃金不變）。
-3. `npm run typecheck` 過（schema 由型別產生，內容不該讓它變；變了＝改到 src）。
+1. 原生 check-content／check-world exit 0、摘要 `OK 0 errors`；lore 的 check-lore exit 0 且 `errors=0`。
+2. 適用原生套件無新 fail；原生黃金資料無 git 變動且前後 SHA 相等。
+3. content_accept 的 typecheck 過（Godot headless import/parse）；schema 與引擎不因填內容改變。
 4. 數值帶：每個新單位／能力列一行「指標＝值（帶內／帶外＋理由）」。
 5. 風格：禁用詞 grep 0 命中（`grep -rn '電磁\|口徑\|毫米\|電池\|雷達\|衛星\|飛彈\|坦克\|戰鬥機' <你的檔>`）；每個效果有 `ui.badge`。
 6. 自動對戰煙霧（下節）0 THROW、能力覆蓋 ≥ 2/3、無永不結束局。
@@ -14,19 +14,21 @@
 8. 件數與容量：一批 ≤ 20 檔、每檔 ≤ 16 KB（bodyplan 可到 24 KB）。
 9. commit 只含你的路徑；`git show --stat HEAD` 貼進 REPORT。
 
+保留全部原始 log，不只取末行。原生黃金位於 `tests/godot/fixtures/golden/` 與 `tests/godot/oracles/ops/integration/sim/goldens.json`；typecheck 名稱為相容舊 manifest 保留，不等同 TS 型別系統。命令見 [原生工具](../../../game/tools/README.md) 與 [batch](batch.md)，未實跑的接縫明列未驗。
+
 ## 二、自動對戰煙霧（不改 repo 的 scratch pack 作法）
 
-**建包**：在 scratchpad 建 `pack/pack.json`＝`{"id":"smoke","version":"0.0.1","depends":["base"]}` 與 `pack/scenarios/*.json`；跨包引用寫全 `base:` 前綴（`"map":"base:map/rift-edge-60"`、`"monster":"base:monster/reaper-c"`）。
+**建包**：在 repo ignored scratchpad 建 `pack/pack.json`＝`{"id":"smoke","version":"0.0.1","depends":["base"]}` 與 `pack/scenarios/*.json`；跨包引用寫全 `base:` 前綴（`"map":"base:map/rift-edge-60"`、`"monster":"base:monster/reaper-c"`）。
 
 **兩種情境**：野怪場——敵方放你每個新 monster 至少一隻，玩家抄 `scenario/rift-edge-nest` 四台＋駕駛員並用 `components` 配好武器；我方場——玩家放每台新 frame／bio frame 各一、`person/chen-xiaohai` 座 pilot，敵方 `base:monster/reaper-c` ×3。古代機用 skirmish-whitegloves 把玩家一台換掉。
 
-**跑法**：在放了新內容的那棵工作樹根跑 `node scripts/content/sweep.ts --seeds 1,2,3,4,5 <scenario id…>`（`--content` 只吃**單一**目錄、預設 `content/base`，不支援逗號串多包；新內容照批次流程寫進 worktree 的 `content/base/` 就會一起載入），每情境一行 JSON（勝方分布、輪數、死亡、hash）。看能力有沒被用：`node scripts/content/scenario-measure.ts <scenario> 1 2 3`，或自寫 runner 統計 `AbilityUsed` 事件的 ability id；單步查評分用 `getPolicy("tactical").propose/score`。
+**跑法**：在放了新內容的那棵工作樹根跑 原生 `sweep --seeds 1,2,3,4,5 <scenario id…>`（透過 [tools launcher](../../../game/tools/README.md)，並明指該 worktree 的內容根）（`--content` 只吃**單一**目錄、預設 `content/base`，不支援逗號串多包；新內容照批次流程寫進 worktree 的 `content/base/` 就會一起載入），每情境一行 JSON（勝方分布、輪數、死亡、hash）。看能力有沒被用：原生 `scenario-measure <scenario> 1 2 3`，或自寫 runner 統計 `AbilityUsed` 事件的 ability id；單步查評分用 原生 policy 的 propose／score 接縫。
 
 **判準**：5 seed 0 例外（任一 `error` 即不過）；每個新能力至少 1 次 AbilityUsed（反應技例外）；不得出現 5/5 timeout 且雙方 0 死亡（＝打不到，查配裝／部署／射程）。
 
 ## 三、MCP 試玩規程
 
-**連線**：走 stdio——`node <repo>/src/mcp/server.ts`（`npm run mcp`）一行一個 JSON-RPC 請求；driver 照 `src/mcp/e2e.test.ts` 的 `withServer` 寫，要逐步手打就 `mkfifo` 讓背景 server 常駐、逐行寫請求（細節同 [playtest](playtest.md)）。暫存放 `/tmp/<線名>/`，收工結束自己的行程；輸出長用 `| head -c 4000`。codex 沙箱禁止 Unix socket listen（`cli.ts serve --socket` 回 EPERM），socket CLI 只給沙箱外的 agent 用。
+**連線**：走原生 `python -IB scripts/godot/game-mcp.py` 的 stdio，一行一則 JSON-RPC；也可用其 loopback serve/list/call/stop，同一服務保留 session。精確參數與能力見 [MCP 說明](../../../game/mcp/README.md)，正式行為 gate 未完成前明列未驗。服務須讀該批 worktree／原生快照內容，暫存與 logs 限主 repo ignored `.godot-tools/content-batches/<線名>/`；收工只結束自己的 PID。
 
 **工具**：`battle_new {scenario, seed, rounds?}` → `battle_observe {id, map:true}`（看 objectives／單位／地形圖例）→ `battle_legal_actions {id}`（每項附 `action`、命中率、`damageIfHit`）→ `battle_act {id, action}`；全 AI 對照 `battle_auto {scenario, seed}`；`battle_events` 查能力使用。營運：`campaign_new {seed}` → `campaign_actions` → `campaign_sortie_preview`／`campaign_sortie_begin` → 戰鬥 → `campaign_sortie_finish`；長程 `campaign_auto {seed, months:6, policy:"greedy"}`。
 

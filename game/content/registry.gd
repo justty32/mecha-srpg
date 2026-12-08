@@ -1,6 +1,8 @@
 extends RefCounted
 
 const Definitions = preload("res://game/core/definitions.gd")
+const Clone = preload("res://game/core/clone_state.gd")
+const Result = preload("res://game/core/result.gd")
 const Values = preload("res://game/content/value.gd")
 
 static func empty_registries() -> Dictionary:
@@ -10,9 +12,13 @@ static func empty_registries() -> Dictionary:
 	return result
 
 
-static func merge_registry(registries: Dictionary, file: Dictionary) -> void:
+static func merge_registry(registries: Dictionary, file: Dictionary) -> Dictionary:
 	for entry in file.entries:
-		registries[file.kind][entry.id] = entry.duplicate(true)
+		var copied := Clone.clone_value(entry)
+		if not Result.is_ok(copied):
+			return copied
+		registries[file.kind][entry.id] = copied.value
+	return Result.success(null)
 
 
 static func has_entry(registries: Dictionary, kind: String, id: String) -> bool:

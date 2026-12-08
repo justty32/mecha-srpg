@@ -6,13 +6,13 @@
 
 ## 完整範圍
 
-來源、規模、目標與驗收對應已抽到 [godot-migration.json](godot-migration.json)（12 列）。欄位為 `id`、`source`、`scope`、`target`、`verification`、`evidence`、`status`；全部狀態仍是 planned。
+來源、規模、目標與驗收對應已抽到 [godot-migration.json](godot-migration.json)（12 列）。欄位為 `id`、`source`、`scope`、`target`、`verification`、`evidence`、`status`；表中逐域狀態依現有證據更新，完整替換尚未完成。
 
-本次靜態盤點：`src/` 有 409 檔，其中 371 個 TS 檔約 39,856 行，129 個同目錄測試；`test/` 另有 41 個 TS 測試，`e2e/` 4 檔。上述 TS 非 `*.test.ts` 部分約 26,139 行，包含型別、fixture 與工具，並非純執行碼估時。`content/` 3,181 檔共 6,234,188 bytes。`git ls-files '*.gd' '*.tscn' 'project.godot' '*.godot'` 無輸出，現有 Godot exe 是工具，不能算遊戲移植。
+2026-12-08 動工前靜態盤點：`src/` 有 409 檔，其中 371 個 TS 檔約 39,856 行，129 個同目錄測試；`test/` 另有 41 個 TS 測試，`e2e/` 4 檔。上述 TS 非 `*.test.ts` 部分約 26,139 行，包含型別、fixture 與工具，並非純執行碼估時。`content/` 3,181 檔共 6,234,188 bytes。`git ls-files '*.gd' '*.tscn' 'project.godot' '*.godot'` 無輸出，當時 Godot exe 是工具，不能算遊戲移植。其後3b07a37a已落地game/core、game/content、game/platform與headless套件；目前rules／AI／sim及營運已落地並進行完整對照；三頁原生UI與主場景已建立，工具及匯出／CI線驗證中，尚無完整產品驗收。
 
 ## 方案 / 取捨
 
-使用 Godot 4 與 GDScript，根目錄 `project.godot`；純遊戲程式位於 `game/`，場景位於 `scenes/`，原始 JSON 繼續由 `content/` 與 `schemas/` 提供，測試位於 `tests/godot/`。執行期不呼叫 Node、TypeScript、瀏覽器伺服器或外部遊戲後端。MCP 開發外掛與遊戲自身的 headless 遊玩介面是兩件事，前者就緒不等於後者已移植。
+使用 Godot 4 與 GDScript，根目錄 `project.godot`；純遊戲程式位於 `game/`，場景位於 `scenes/`，原始 JSON 繼續由 `content/` 與 `schemas/` 提供，測試位於 `tests/godot/`。執行期不呼叫 Node、TypeScript、舊 Vite 伺服器或外部遊戲後端。MCP 開發外掛與遊戲自身的 headless 遊玩介面是兩件事，前者就緒不等於後者已移植。
 
 領域邏輯用 `RefCounted`／純資料與明確參數；畫面用 Godot `Control` 場景。保留 core → content → rules → ai → sim 分層及營運的既有內部分工。UI 透過 session/controller 送指令，不直接修改戰鬥或戰役狀態；純邏輯不依賴 SceneTree、視窗、輸入裝置或檔案 I/O。載入與存檔的檔案操作集中在 adapter。狀態維持 Dictionary/Array/基本值，API 參數與回傳盡量明示型別；資料鍵、id、事件名及指令名保留原值，方法與檔名按 GDScript 慣例轉 snake_case。
 
@@ -37,6 +37,10 @@ canonical JSON 與 FNV-1a64 必須對齊 UTF-8、鍵排序、數字格式、負�
 存檔 adapter 在驗證時限定 repo 內測試目錄；正式使用存檔位置由啟動設定決定。既有瀏覽器 localStorage 不能由桌面 Godot 自動取得；提供 JSON 匯入／匯出入口後，先驗 fixture 互通。若實際舊存檔不符，明列版本與錯誤，不靜默開新局。
 
 ## 畫面與內容
+
+2026-12-08 使用者追加「UI、畫面能好看一些」：保留玩法與操作能力，原生介面可重新設計。戰鬥、營運、百科共用深藍灰底、青／琥珀狀態色、清楚繁中文字階與一致theme；以真正Control場景呈現。執行領地與視覺驗收見[UI交接書](../../dispatch/handoffs/godot-ui.md)，目前三頁原生場景已落地，正驗證正式controller與互動；字型109片、2917個CJK字與實際shaping已headless通過，仍不開GUI或宣稱視覺已驗。
+
+同日使用者再指定「UI美化可以晚一點，先做遷移」：保留既有樣式與字型，暫停新增裝飾，先完成行為等價、可操作 UI、原生工具與 Windows／Web 發行；人工視覺評閱不阻塞遷移驗收。AI 規劃不能阻塞主執行緒輸入，仍屬必要功能。
 
 戰鬥、營運、百科三頁都必須可操作；保留按鈕、面板、快捷鍵、選部位、預覽、確認／取消、觀戰、跳演出、縮放及地圖拖曳。戰場與世界圖共用可視區元件，但 ViewModel 各自持有資料；大地圖不能建立全圖全部 UI 節點。百科須保留搜尋、分類、卡片、引用／反向引用、年表與 hidden/rumor 規則。
 

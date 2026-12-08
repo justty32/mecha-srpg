@@ -38,7 +38,7 @@ static func append_event(log: Dictionary, entry: Dictionary, errors: Array = [])
 		seq += float(offset)
 	# JS 先以 binary64 相加；安全整數可直接保留遊戲使用的 int 形狀。
 	var sequence: Variant = seq
-	if absf(seq) <= 9007199254740991.0 and seq == floorf(seq):
+	if absf(seq) <= float(9007199254740991) and seq == floorf(seq):
 		sequence = int(seq)
 	var turn: Variant = entry.get("turn", Undefined.value())
 	var event := {

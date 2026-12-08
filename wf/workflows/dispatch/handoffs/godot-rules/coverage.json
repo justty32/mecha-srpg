@@ -1,0 +1,2791 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "link_columns": [
+  "original_path",
+  "oracle_path"
+ ],
+ "columns": [
+  "id",
+  "name",
+  "original_path",
+  "oracle_path",
+  "expected_shard",
+  "calls",
+  "supplement",
+  "source_error_or_exclusion",
+  "verification",
+  "status"
+ ],
+ "rows": [
+  {
+   "id": "1",
+   "name": "圓形目標幾何：誤差落體內必100%，指定小部位降低，無5/95夾限",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/aim.test.ts#L45"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/aim.json.gz"
+   },
+   "expected_shard": "aim.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "2",
+   "name": "靜止/沿射線移動同命中，真橫向移動與主動maneuver才擴誤差",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/aim.test.ts#L56"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/aim.json.gz"
+   },
+   "expected_shard": "aim.json.gz",
+   "calls": "17",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "3",
+   "name": "掩體縮小有效半徑，完全遮蔽拒射；r=R=0不算必中",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/aim.test.ts#L74"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/aim.json.gz"
+   },
+   "expected_shard": "aim.json.gz",
+   "calls": "19",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "4",
+   "name": "rooted/immobilized共用移動資格，付費閃身拒絕且已付maneuver不再生效",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/aim.test.ts#L86"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/aim.json.gz"
+   },
+   "expected_shard": "aim.json.gz",
+   "calls": "18",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "5",
+   "name": "非整數chance保留浮點，同一nextFloat實骰不偷偷取整或加第二骰",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/aim.test.ts#L104"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/aim.json.gz"
+   },
+   "expected_shard": "aim.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "6",
+   "name": "近距大目標：橫移後的近戰仍能必中，且打小部位不比遠射難（playtest-1105 命中不對稱）",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/aim.test.ts#L116"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/aim.json.gz"
+   },
+   "expected_shard": "aim.json.gz",
+   "calls": "18",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "7",
+   "name": "self 能力必中且不消耗命中 RNG，無單位目標也不擲命中骰",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L41"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "8",
+   "name": "近距靜止目標與指定部位可達100，不再保留舊5/95夾限",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L54"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "9",
+   "name": "未指定依 exposure 抽、忽略已毀部位、指定不耗 RNG",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L62"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "10",
+   "name": "DN-W-14 conventional-arms 對 kaiju 抵抗性外甲倍率 0.1，修正後才暴擊",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L70"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "11",
+   "name": "命中多 packet 立即跳過擊穿層，死亡事件一次且可重播",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L76"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "12",
+   "name": "無核心凡鐵對 kaiju 傷害 ×0.1，有核心遙控保留武器傷害",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L88"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "13",
+   "name": "新幾何不疊舊attackAccuracyBonus，命中預覽不耗RNG",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L100"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "14",
+   "name": "預覽與實際結算使用相同命中機率且不先消耗RNG",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/attack.test.ts#L108"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/attack.json.gz"
+   },
+   "expected_shard": "attack.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "15",
+   "name": "拾取預覽隔離，成功扣1AP套效果，重複拾取原子拒絕",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L46"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "16",
+   "name": "遠距、缺效果、AP不足皆不改狀態或RNG",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L62"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "19",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "17",
+   "name": "破壞地物換地形清hp，不覆寫物件，非破壞格不變",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L73"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "18",
+   "name": "一般攻擊選地物、ball周邊破壞不靠命中骰",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L83"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "19",
+   "name": "死亡物件獨立、可複製，重複死亡不重複產生",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L95"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "20",
+   "name": "三種回收有實益：碎石投擲傷層、殘骸材料不重複",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L106"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "21",
+   "name": "投石不足彈藥、AP、遠距和LOS拒絕不變更狀態",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L126"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "28",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "22",
+   "name": "真補給增加charge並封頂，滿池及缺池原子拒絕",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L139"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "19",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "23",
+   "name": "怪獸死亡產corpse且回收戰果保留真實來源與owner",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L160"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "24",
+   "name": "掩體崩塌後命中與preview即時同步新cover",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L182"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": " | 3 calls replay source lookup overrides",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "25",
+   "name": "投石沿用凡鐵外甲倍率與內核零傷害，機甲保留物理精粹語意",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L198"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "21",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "26",
+   "name": "斷肢才流血，vital耗盡真死且死亡事件只有一次；機械無血跳過",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L239"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "21",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "27",
+   "name": "止血移除part傷勢與負regen，不回血或長回肢體",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L255"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "28",
+   "name": "器官映射真的禁技能，無手拒碎石但可收材料",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/battlefield.test.ts#L266"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/battlefield.json.gz"
+   },
+   "expected_shard": "battlefield.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "29",
+   "name": "① require 與 actor 拒絕完全不扣費、不耗 RNG",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/command.test.ts#L42"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/command.json.gz"
+   },
+   "expected_shard": "command.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "30",
+   "name": "② 範圍、部位、LOS 拒絕不扣任何東西",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/command.test.ts#L49"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/command.json.gz"
+   },
+   "expected_shard": "command.json.gz",
+   "calls": "16",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "31",
+   "name": "③ 所有成本一起判斷，缺池／不足拒絕且查詢無副作用",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/command.test.ts#L59"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/command.json.gz"
+   },
+   "expected_shard": "command.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "32",
+   "name": "④ 未命中不退費、冷卻與次數入帳，preview 不改原狀態",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/command.test.ts#L68"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/command.json.gz"
+   },
+   "expected_shard": "command.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "33",
+   "name": "未登記的 eject 回 unsupported，非法路徑不動狀態",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/command.test.ts#L82"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/command.json.gz"
+   },
+   "expected_shard": "command.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: commandHandler",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "34",
+   "name": "DC-C04 傳導依 when／layer 匹配且只給 pilot",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/conduct.test.ts#L43"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/conduct.json.gz"
+   },
+   "expected_shard": "conduct.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "35",
+   "name": "PW-11 conducted 信號包含 amount，機體效果追加傳導規則",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/conduct.test.ts#L53"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/conduct.json.gz"
+   },
+   "expected_shard": "conduct.json.gz",
+   "calls": "7",
+   "supplement": "_signal_metadata verifies conducted amount reaching callback",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: onSignal",
+   "verification": "headless-20261208-134641-496446000.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "36",
+   "name": "chance 與 conductBonus；不存在的座位不觸發",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/conduct.test.ts#L62"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/conduct.json.gz"
+   },
+   "expected_shard": "conduct.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "37",
+   "name": "DC-T09 statValue 依 set→add→mul→min/max，表格涵蓋每種運算",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L22"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "38",
+   "name": "貢獻 NumExpr 在加入時求值並配置獨立遞增 id",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L37"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "39",
+   "name": "DC-T09 按 id 精確撤回、不影響同來源另一筆",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L48"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "40",
+   "name": "來源撤除重算池 max/regen，hard 夾限而 soft 保留超載",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L58"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "41",
+   "name": "roleAttr 合併人物與機體，缺屬性與無人單位採零與機體值",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L70"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "42",
+   "name": "scripted命中底值只補未宣告accuracy的無人物單位，再套contrib",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L79"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "14",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "43",
+   "name": "scripted顯式accuracy含0不套底值，缺常數保留舊0",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L95"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": " | 2 calls replay source lookup overrides",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "44",
+   "name": "情境無人準度覆寫常數但不洩漏到其他戰場，負面contrib照扣",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/contribs.test.ts#L111"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/contribs.json.gz"
+   },
+   "expected_shard": "contribs.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-134641-496446000.log",
+   "status": "verified"
+  },
+  {
+   "id": "45",
+   "name": "人物能力：驅動時合併天生與後天能力，普通開與死亡人物不併入",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L36"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "46",
+   "name": "DC-C02 contested 依雙方骰與控制值選指令權者",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L50"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "47",
+   "name": "DC-C05 DC-C06 shared、soul、disabled 與 setControl 動詞",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L57"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "48",
+   "name": "DC-C08 autonomy 只計已解鎖且 research 有該鍵的節點",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L66"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "49",
+   "name": "駕駛員死亡後無自主節點則停機，所有座位清空則 none",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L77"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "50",
+   "name": "無座位人物的怪獸以 instinct 控制，交接後仍無人物指令權者",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L83"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "51",
+   "name": "instinct 怪獸可移動與使用能力，扣機體 AP 並於下一回合恢復",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L96"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "52",
+   "name": "棄機後 derelict 保持 none，beginTurn 自動結束其回合",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L130"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "53",
+   "name": "座艙五態：human、soul 優先於 ai／remote，死亡人物不驅動核心",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L144"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "19",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "54",
+   "name": "普通開只留基本動作與武器，擋機體招式、actorRole 與 drivenOnlyTags",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L159"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "55",
+   "name": "駕駛死亡或棄機後 crew 接手 scripted；自主機魂仍優先",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L183"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "17",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "56",
+   "name": "scripted 用機體 AP 移動與基本動作，下一回合回復 crewPools",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/control.test.ts#L201"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/control.json.gz"
+   },
+   "expected_shard": "control.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "57",
+   "name": "預付真盾兩次：Hit送盾臂、盾hp減，耗完後原軀幹才受傷",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/defense.test.ts#L25"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/defense.json.gz"
+   },
+   "expected_shard": "defense.json.gz",
+   "calls": "16",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "58",
+   "name": "破盾超額傷進臂甲，盾破立刻清準備，斷盾臂無資格不扣費",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/defense.test.ts#L42"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/defense.json.gz"
+   },
+   "expected_shard": "defense.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "59",
+   "name": "有限招架只攔近戰實體並真傷武器臂，光束不耗招架",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/defense.test.ts#L56"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/defense.json.gz"
+   },
+   "expected_shard": "defense.json.gz",
+   "calls": "14",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "60",
+   "name": "過載照傷原部位、清準備並失衡；新自身回合準備失效",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/defense.test.ts#L70"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/defense.json.gz"
+   },
+   "expected_shard": "defense.json.gz",
+   "calls": "15",
+   "supplement": "",
+   "source_error_or_exclusion": " | 1 calls replay source lookup overrides",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "61",
+   "name": "spread只攔主片，旁波真傷頭，整招多packet只耗一次準備",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/defense.test.ts#L81"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/defense.json.gz"
+   },
+   "expected_shard": "defense.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": " | 1 calls replay source lookup overrides",
+   "verification": "headless-20261208-120332-879251900.log",
+   "status": "verified"
+  },
+  {
+   "id": "62",
+   "name": "DC-T05 五種疊加政策表格，merge 三運算與 perPartSeparate",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L25"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "44",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "63",
+   "name": "part scope 未給 part 時 owner 省略該鍵，事件仍記 null",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L53"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "64",
+   "name": "layer scope 未給 layer 時 owner 省略該鍵並保留 part",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L64"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "65",
+   "name": "DC-T04 ownerTurns 只遞減目標時鐘、到零撤除並回復貢獻",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L75"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "66",
+   "name": "DC-T05 whileSource 不隨時間消失，來源撤除只退自己的 contribIds",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L90"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "67",
+   "name": "immuneTags、chance 與 save 抵抗不安裝效果",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L102"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "68",
+   "name": "field scope 統一 rounds，cell/faction 查詢及 layer 容器",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L114"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "34",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "69",
+   "name": "params 求值、uses 消費及 tags 清除永久效果",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/effects.test.ts#L132"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/effects.json.gz"
+   },
+   "expected_shard": "effects.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "70",
+   "name": "PW-07 createBattle 複製部署、零回合零事件、初始化陣營",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/flow.test.ts#L39"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/flow.json.gz"
+   },
+   "expected_shard": "flow.json.gz",
+   "calls": "5",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "71",
+   "name": "DC-T07 棄機拒絕不改狀態，成功搬人物保留池並排隊尾",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/flow.test.ts#L47"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/flow.json.gz"
+   },
+   "expected_shard": "flow.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: commandHandler",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "72",
+   "name": "PW-15 撤離限制與戰後狀態保留，不補血也不修改 live 狀態",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/flow.test.ts#L58"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/flow.json.gz"
+   },
+   "expected_shard": "flow.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: commandHandler",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "73",
+   "name": "捕捉需核完整與全行動部位毀損，命中 capture 後保留 HP，spawn 入隊",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/flow.test.ts#L73"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/flow.json.gz"
+   },
+   "expected_shard": "flow.json.gz",
+   "calls": "22",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "74",
+   "name": "鉤子依 order→id→uid 排序，onHit/onBeingHit 消費 uses",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/hooks.test.ts#L28"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/hooks.json.gz"
+   },
+   "expected_shard": "hooks.json.gz",
+   "calls": "7",
+   "supplement": "_hooks verifies order/id/UID, uses and delayed duplicate suppression",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: registerVerb",
+   "verification": "headless-20261208-140831-752904100.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "75",
+   "name": "鉤子新增效果進 pending、同鍵忽略且本次不補跑",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/hooks.test.ts#L46"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/hooks.json.gz"
+   },
+   "expected_shard": "hooks.json.gz",
+   "calls": "2",
+   "supplement": "_hooks verifies order/id/UID, uses and delayed duplicate suppression",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: registerVerb",
+   "verification": "headless-20261208-140831-752904100.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "76",
+   "name": "未登記動詞寫 HookSkipped；內建 pool/apply/remove/emit 與指令覆寫",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/hooks.test.ts#L70"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/hooks.json.gz"
+   },
+   "expected_shard": "hooks.json.gz",
+   "calls": "8",
+   "supplement": "_hooks verifies command replacement; builtin verbs replay source oracle",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: commandHandler, registerCommand",
+   "verification": "headless-20261208-140831-752904100.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "77",
+   "name": "signal 依 order/key 呼叫，同 key 重登記覆蓋",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/hooks.test.ts#L90"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/hooks.json.gz"
+   },
+   "expected_shard": "hooks.json.gz",
+   "calls": "2",
+   "supplement": "_signal_metadata verifies order/key, replacement and callbacks",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: onSignal",
+   "verification": "headless-20261208-140831-752904100.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "78",
+   "name": "傷勢候選依傷害、層、永久旗標過濾",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/injury.test.ts#L34"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/injury.json.gz"
+   },
+   "expected_shard": "injury.json.gz",
+   "calls": "5",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "79",
+   "name": "conducted 扣人物 HP 並安裝暫時傷，沒有 HP 仍可受效果",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/injury.test.ts#L41"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/injury.json.gz"
+   },
+   "expected_shard": "injury.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "80",
+   "name": "重傷成功改抽永久列，缺永久列則保留暫時傷",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/injury.test.ts#L49"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/injury.json.gz"
+   },
+   "expected_shard": "injury.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "81",
+   "name": "DC-C10 HP 見底清座位、PersonDied 與接手且死亡冪等",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/injury.test.ts#L63"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/injury.json.gz"
+   },
+   "expected_shard": "injury.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "82",
+   "name": "DN-M-07 ablative 磨損與純函式",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L52"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "83",
+   "name": "DN-M-09 非消耗 flat／pct 減傷",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L56"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "84",
+   "name": "DC-C03 passThrough 與 armorPen 先分流",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L60"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "85",
+   "name": "resist 與 resistPen",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L65"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "86",
+   "name": "layerFilter 與擊穿後同擊後續 packet 跳過",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L69"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "87",
+   "name": "DN-M-10 溢出丟棄、層與部位事件、核心死亡",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L75"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "88",
+   "name": "detailed保留真餘量與舊steps相容，不用D減hp猜穿透",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/layers.test.ts#L85"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/layers.json.gz"
+   },
+   "expected_shard": "layers.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "89",
+   "name": "DN-M-02 士氣階段只替換自己來源的效果",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/morale.test.ts#L32"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/morale.json.gz"
+   },
+   "expected_shard": "morale.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "90",
+   "name": "DN-M-04 失敗逐階下降，逃跑不再越界",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/morale.test.ts#L41"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/morale.json.gz"
+   },
+   "expected_shard": "morale.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "91",
+   "name": "連續成功回穩且失敗清除 streak",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/morale.test.ts#L47"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/morale.json.gz"
+   },
+   "expected_shard": "morale.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "92",
+   "name": "士氣表按 tags、immuneTags、when 過濾並支援 moraleCheck 動詞",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/morale.test.ts#L54"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/morale.json.gz"
+   },
+   "expected_shard": "morale.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "93",
+   "name": "部位毀損與友軍死亡只影響適用的座位人物",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/morale.test.ts#L61"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/morale.json.gz"
+   },
+   "expected_shard": "morale.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-140831-752904100.log",
+   "status": "verified"
+  },
+  {
+   "id": "94",
+   "name": "逐格付 AP；付不起停在上一格、不扣半步",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L42"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "95",
+   "name": "onEnter 進格掛效果後定身停止",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L50"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "96",
+   "name": "locomotion 毀損、阻格與 Dijkstra 預覽不改狀態",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L57"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "97",
+   "name": "離開敵人鄰格觸發免費 AP 反應，每動作一次",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L67"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "98",
+   "name": "實際移動累積motion，付不起的步伐不計入",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L77"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "99",
+   "name": "翼毀後回落健全腿，腿也毀才失去移動，legacy沿舊",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L84"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "14",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "100",
+   "name": "整回合多move與AP回復不能繞額度，五級2..6皆保留",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L98"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "52",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "101",
+   "name": "地形成本最少1且query與執行共用，粗地形同時耗AP與移動點",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L118"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "16",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "102",
+   "name": "完整度只取移動部位結構層，盔甲受損不冒充腿傷",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L131"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "103",
+   "name": "未宣告載重容量不罰，超重按真裝配mass扣且壞配件仍有重量",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L142"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "14",
+   "supplement": "",
+   "source_error_or_exclusion": " | 2 calls replay source lookup overrides",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "104",
+   "name": "怪獸species.moveBudget確實傳入合成frame，不掉回default4",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L158"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": " | 2 calls replay source lookup overrides",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "105",
+   "name": "途中反應毀移動肢後停止，未實走路徑不扣AP或移動點",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/movement.test.ts#L165"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/movement.json.gz"
+   },
+   "expected_shard": "movement.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "106",
+   "name": "目標依宣告序決定且 BattleEnd 只寫一次，預設排除 berserk 與非 active",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L31"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "107",
+   "name": "survive 只在輪末判定，缺參數的 hold／escort 不完成，達上限 timeout",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L42"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "108",
+   "name": "hold 區域連續輪末計數，敵人打斷、同輪重評不累加且進度可存檔",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L52"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "109",
+   "name": "hold 無 zone 包含未定義 anchor role：存活撐滿輪數，全滅不能完成",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L64"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "5",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "110",
+   "name": "escort 要全員到出口或已撤離，死亡與缺少目標不算完成",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L70"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "111",
+   "name": "reachExit、capture、killTarget 與 lose 結算",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L79"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "112",
+   "name": "出口目標取for而非護送單位owner，禁撤不影響到達",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L92"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "113",
+   "name": "舊空出口四邊只提供撤離，active到邊不完成出口目標",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/objectives.test.ts#L111"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/objectives.json.gz"
+   },
+   "expected_shard": "objectives.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-142916-288179000.log",
+   "status": "verified"
+  },
+  {
+   "id": "114",
+   "name": "spread保留一份總預算，分兩三部位，missing鄰居份額丟棄",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/part-hits.test.ts#L58"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/part-hits.json.gz"
+   },
+   "expected_shard": "part-hits.json.gz",
+   "calls": "15",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "115",
+   "name": "多部位crit只擲一次，未宣告pattern保持一處；preview與實判同源",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/part-hits.test.ts#L69"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/part-hits.json.gz"
+   },
+   "expected_shard": "part-hits.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "116",
+   "name": "penetrate只用真remaining與falloff，無圖/抵抗阻隔/吸收完都不跳遠端",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/part-hits.test.ts#L81"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/part-hits.json.gz"
+   },
+   "expected_shard": "part-hits.json.gz",
+   "calls": "20",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "117",
+   "name": "穿透visited不重打部位，maxParts封頂，ordinary query不預測隨機主位",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/part-hits.test.ts#L92"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/part-hits.json.gz"
+   },
+   "expected_shard": "part-hits.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "118",
+   "name": "盾先承傷：完整吸收後方零傷，穿出只將remaining衰減送原入口",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/part-hits.test.ts#L103"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/part-hits.json.gz"
+   },
+   "expected_shard": "part-hits.json.gz",
+   "calls": "16",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "119",
+   "name": "多部位的hit/always每unit一次，核心死立即停止旁波且死亡一次",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/part-hits.test.ts#L116"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/part-hits.json.gz"
+   },
+   "expected_shard": "part-hits.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "120",
+   "name": "狀態複製保留完整資料且預覽修改不會滲回原狀態",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/perf.test.ts#L22"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/perf.json.gz"
+   },
+   "expected_shard": "perf.json.gz",
+   "calls": "2",
+   "supplement": "perf_supplement verifies cloned mutations or full-versus-filtered history and sequence",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-135825-600834000.log + headless-20261208-135825-600834000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "121",
+   "name": "預測歷史保留死亡去重與失控恢復，新增事件內容和序號不變",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/perf.test.ts#L36"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/perf.json.gz"
+   },
+   "expected_shard": "perf.json.gz",
+   "calls": "7",
+   "supplement": "perf_supplement verifies cloned mutations or full-versus-filtered history and sequence",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-135825-600834000.log + headless-20261208-135825-600834000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "122",
+   "name": "堆積搜尋與原排序搜尋的成本及格子順序相同",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/perf.test.ts#L59"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/perf.json.gz"
+   },
+   "expected_shard": "perf.json.gz",
+   "calls": "96",
+   "supplement": "",
+   "source_error_or_exclusion": "independent reference stepCost edges omitted; complete reachable result/order replayed",
+   "verification": "headless-20261208-135825-600834000.log",
+   "status": "verified"
+  },
+  {
+   "id": "123",
+   "name": "快照的 reachable 與 pathTo 一致，普通查詢與新快照讀到最新 AP",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/perf.test.ts#L89"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/perf.json.gz"
+   },
+   "expected_shard": "perf.json.gz",
+   "calls": "2",
+   "supplement": "perf_supplement._query_snapshot verifies copied cache output, path parity and AP update",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-135825-600834000.log + headless-20261208-135825-600834000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "124",
+   "name": "DN-M-08 未毀部件池合併；部件層毀損重算可用上限",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/pools.test.ts#L25"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/pools.json.gz"
+   },
+   "expected_shard": "pools.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "125",
+   "name": "DC-T02 DC-T03 regenTick ①再生②decay③夾限④帶⑤見底，soft 保留超載",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/pools.test.ts#L37"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/pools.json.gz"
+   },
+   "expected_shard": "pools.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "126",
+   "name": "DC-T03 canPay 合併所有成本，inverted 只有 soft+allowOverload 可超載",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/pools.test.ts#L52"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/pools.json.gz"
+   },
+   "expected_shard": "pools.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "127",
+   "name": "pay 一般池扣而 inverted 加，changePool 回實際值與固定事件欄位",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/pools.test.ts#L64"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/pools.json.gz"
+   },
+   "expected_shard": "pools.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "TypeScript throw replayed as core Result error with same diagnostic | recorded errors: pay",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "128",
+   "name": "DC-T05 帶切換精確撤掛 overheat-1→overheat-2，離帶即撤來源",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/pools.test.ts#L76"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/pools.json.gz"
+   },
+   "expected_shard": "pools.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-152655-091929000.log",
+   "status": "verified"
+  },
+  {
+   "id": "129",
+   "name": "onDepleted 變化僅跨過 min 觸發、regen 見底觸發，signal 帶 owner/kind/pool",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/pools.test.ts#L88"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/pools.json.gz"
+   },
+   "expected_shard": "pools.json.gz",
+   "calls": "7",
+   "supplement": "_signal_metadata verifies depletion crossing and callback payload",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: onSignal",
+   "verification": "headless-20261208-152655-091929000.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "130",
+   "name": "抵抗性：精粹等級每低一級減半，同級與高級全額（武器等級缺省取機體等級）",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/resistance.test.ts#L24"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/resistance.json.gz"
+   },
+   "expected_shard": "resistance.json.gz",
+   "calls": "34",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "131",
+   "name": "抵抗性：能力宣告 essence 覆蓋機體等級；只對 kaiju，打機甲全額",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/resistance.test.ts#L37"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/resistance.json.gz"
+   },
+   "expected_shard": "resistance.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": " | 2 calls replay source lookup overrides",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "132",
+   "name": "凡鐵：外甲 ×conventionalFactor、內層與核 0，打再多次也殺不了獸",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/resistance.test.ts#L50"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/resistance.json.gz"
+   },
+   "expected_shard": "resistance.json.gz",
+   "calls": "77",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "133",
+   "name": "runLayers reach：碰到不在清單的層即停，layerFilter 不能繞過",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/resistance.test.ts#L77"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/resistance.json.gz"
+   },
+   "expected_shard": "resistance.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "134",
+   "name": "情境 rules.conventionalFactor 覆蓋凡鐵外甲倍率",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/resistance.test.ts#L86"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/resistance.json.gz"
+   },
+   "expected_shard": "resistance.json.gz",
+   "calls": "5",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "135",
+   "name": "強化打擊／強化遠程：近戰與遠程分開增傷，暫值在效果檔",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/resistance.test.ts#L92"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/resistance.json.gz"
+   },
+   "expected_shard": "resistance.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "136",
+   "name": "DN-M-08 makeUnit 合併機體與兩門部件池，部件層置於最內且不改 Def",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/state.test.ts#L18"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/state.json.gz"
+   },
+   "expected_shard": "state.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "137",
+   "name": "怪獸 tidewolf C 的 frameView 使用物種屬性與能力",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/state.test.ts#L32"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/state.json.gz"
+   },
+   "expected_shard": "state.json.gz",
+   "calls": "6",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "138",
+   "name": "人物入座、指令權與同名池覆寫，DC-C01 引用以人物優先",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/state.test.ts#L43"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/state.json.gz"
+   },
+   "expected_shard": "state.json.gz",
+   "calls": "17",
+   "supplement": "",
+   "source_error_or_exclusion": "TypeScript throw replayed as core Result error with same diagnostic | recorded errors: evalCtxRef",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "139",
+   "name": "地圖、敵我、存活狀態與佔格查詢保持純讀",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/state.test.ts#L60"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/state.json.gz"
+   },
+   "expected_shard": "state.json.gz",
+   "calls": "18",
+   "supplement": "",
+   "source_error_or_exclusion": "TypeScript throw replayed as core Result error with same diagnostic | recorded errors: terrainAt",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "140",
+   "name": "runtime 與事件 metadata、缺鍵錯誤及獨立人物初始化",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/state.test.ts#L75"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/state.json.gz"
+   },
+   "expected_shard": "state.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "TypeScript throw replayed as core Result error with same diagnostic | recorded errors: constant, person, rt, unit",
+   "verification": "headless-20261208-114724-411656700.log",
+   "status": "verified"
+  },
+  {
+   "id": "141",
+   "name": "排序同分 id 字典序與 fatigue 修正，不重複加 frame",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/turn.test.ts#L44"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/turn.json.gz"
+   },
+   "expected_shard": "turn.json.gz",
+   "calls": "9",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "142",
+   "name": "DC-T06 Wait 一輪一次、移隊尾且恢復不再更新資源",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/turn.test.ts#L50"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/turn.json.gz"
+   },
+   "expected_shard": "turn.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "143",
+   "name": "ownerTurns 效果在資源更新前撤除",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/turn.test.ts#L59"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/turn.json.gz"
+   },
+   "expected_shard": "turn.json.gz",
+   "calls": "8",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "144",
+   "name": "輪始事件、輪末信號定局後停止 advance",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/turn.test.ts#L68"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/turn.json.gz"
+   },
+   "expected_shard": "turn.json.gz",
+   "calls": "5",
+   "supplement": "_turn_stop verifies externally decided outcome and no later events",
+   "source_error_or_exclusion": "callback/Callable checked by native supplement where externally observed | external callbacks: onSignal",
+   "verification": "",
+   "status": "recorded-with-supplement"
+  },
+  {
+   "id": "145",
+   "name": "自身新回合清motion，wait恢復同回合不先清掉",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/turn.test.ts#L79"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/turn.json.gz"
+   },
+   "expected_shard": "turn.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "146",
+   "name": "DN-W-02 DN-W-03 共鳴依信念與 affinity 算分並刷新",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/will.test.ts#L36"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/will.json.gz"
+   },
+   "expected_shard": "will.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "147",
+   "name": "DN-W-04 DN-W-09 機械框架也累加異系部件，毀損部件略過",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/will.test.ts#L46"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/will.json.gz"
+   },
+   "expected_shard": "will.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "148",
+   "name": "DN-W-05 DN-W-06 硬上限失控並精確還原 owner 與 shared 模式",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/will.test.ts#L54"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/will.json.gz"
+   },
+   "expected_shard": "will.json.gz",
+   "calls": "15",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "149",
+   "name": "承擔軟上限檢定、成功回穩與無承擔池略過",
+   "original_path": {
+    "$fmt": "${gitRoot}/src/rules/will.test.ts#L65"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/will.json.gz"
+   },
+   "expected_shard": "will.json.gz",
+   "calls": "10",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "",
+   "status": "recorded"
+  },
+  {
+   "id": "150",
+   "name": "MonsterDef partsOverride 替換整欄並改變層 HP，其他部位不變且快取",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/monster-def.test.ts#L27"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/monster-def.json.gz"
+   },
+   "expected_shard": "monster-def.json.gz",
+   "calls": "3",
+   "supplement": "_cache_identity verifies synthesized DB-scoped object identity",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log + headless-20261208-140451-836098000.log",
+   "status": "verified-with-supplement"
+  },
+  {
+   "id": "151",
+   "name": "MonsterDef extraAbilities 可用且去重穩定，tags 併入",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/monster-def.test.ts#L35"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/monster-def.json.gz"
+   },
+   "expected_shard": "monster-def.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "fixture reference sets stay in source; rule results replay independently",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "152",
+   "name": "MonsterDef attrMods 求值並以 MonsterDef id 作貢獻來源",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/monster-def.test.ts#L42"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/monster-def.json.gz"
+   },
+   "expected_shard": "monster-def.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "153",
+   "name": "BattleResult 怪獸 id 包含捕捉前與捕捉後，保留捕捉時 HP",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/monster-def.test.ts#L48"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/monster-def.json.gz"
+   },
+   "expected_shard": "monster-def.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "154",
+   "name": "沒有 def 的舊 UnitInit 除新增核心與移動計數外保持開工前狀態 hash",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/monster-def.test.ts#L61"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/monster-def.json.gz"
+   },
+   "expected_shard": "monster-def.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "155",
+   "name": "人物 NumExpr 可讀獸緣，未提供屬性時沿用 0",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/monster-def.test.ts#L79"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/monster-def.json.gz"
+   },
+   "expected_shard": "monster-def.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "156",
+   "name": "回歸：匯入人物現況的 contrib 值是 NumExpr 物件時於匯入時求值，不拋「貢獻值尚未求值」",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L20"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "157",
+   "name": "回歸：撤離決定勝負後不再寫任何事件（BattleEnd 必為最後一筆）",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L34"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "5",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "158",
+   "name": "回歸：能力 produces 指向機體沒有的池時不可用（checkAbility 拒絕），不在執行中拋「缺少池」",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L48"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "16",
+   "supplement": "",
+   "source_error_or_exclusion": "fixture reference sets stay in source; rule results replay independently",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "159",
+   "name": "回歸：person scope 的效果掛到沒有人物的目標（無駕駛怪獸）時略過，不拋「缺少人物」",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L82"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "160",
+   "name": "回歸：雙方都只剩無人可下指令的單位時，戰局照輪推進到 maxRounds 以 timeout 結束，而非停在輪末沒有結果",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L98"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "161",
+   "name": "回歸：多方局 lose 目標定局時，勝方取與敗方敵對的存活 slot，不挑到敗方盟軍",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L112"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "13",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "162",
+   "name": "回歸：效果動作 do:pool 對沒有該池的單位略過，不拋「缺少池」",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L127"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "163",
+   "name": "回歸：已毀部位的結構層不在 TurnStart regen 回血（part.broken 與結構層 broken 保持一致）",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L139"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "21",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "164",
+   "name": "回歸：一擊殺死最後敵人時，該指令的後續結算（produces 入池等）都記在 BattleEnd 之前",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L163"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "12",
+   "supplement": "",
+   "source_error_or_exclusion": "fixture reference sets stay in source; rule results replay independently",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "165",
+   "name": "回歸：UnitInit.pools 匯入值超出 hard 池範圍時夾到 [min,max]（soft 池只夾 min）",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L203"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "1",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "166",
+   "name": "回歸（ISS-011）：徒步步兵單位不能再棄機（沒有機體可棄）",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L215"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "4",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "167",
+   "name": "回歸（ISS-012）：friendly:\"only\" 的友方能力不擲命中骰，不會同時寫 Miss 與效果",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/regress.test.ts#L228"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/regress.json.gz"
+   },
+   "expected_shard": "regress.json.gz",
+   "calls": "90",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "168",
+   "name": "eliminate 撤光判 repelled；空出口地圖可從四邊撤離",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/repel.test.ts#L17"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/repel.json.gz"
+   },
+   "expected_shard": "repel.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "169",
+   "name": "通用擊退在 timeout 前判勝；敵對方仍有 active 就不能勝",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/repel.test.ts#L24"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/repel.json.gz"
+   },
+   "expected_shard": "repel.json.gz",
+   "calls": "3",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "170",
+   "name": "eliminate 全死保持舊 payload，沒有 detail",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/repel.test.ts#L32"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/repel.json.gz"
+   },
+   "expected_shard": "repel.json.gz",
+   "calls": "2",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "171",
+   "name": "陣營專屬出口、明列空出口及撤離拒絕優先序",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/repel.test.ts#L40"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/repel.json.gz"
+   },
+   "expected_shard": "repel.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "172",
+   "name": "spawn 記母體，dieWithParent 依固定順序發死亡事件且不波及無關單位",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/tether.test.ts#L31"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/tether.json.gz"
+   },
+   "expected_shard": "tether.json.gz",
+   "calls": "11",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  },
+  {
+   "id": "173",
+   "name": "freeOnParentDeath 母體死亡不殺子單位",
+   "original_path": {
+    "$fmt": "${gitRoot}/test/rules/tether.test.ts#L43"
+   },
+   "oracle_path": {
+    "$fmt": "${gitRoot}/tests/godot/oracles/rules/tether.json.gz"
+   },
+   "expected_shard": "tether.json.gz",
+   "calls": "7",
+   "supplement": "",
+   "source_error_or_exclusion": "",
+   "verification": "headless-20261208-144757-975646000.log",
+   "status": "verified"
+  }
+ ]
+}

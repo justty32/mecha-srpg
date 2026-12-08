@@ -1,0 +1,2080 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "scope": "Bounded code/CI text scan only; excludes data vectors, art, node_modules and historical wf reports",
+ "columns": [
+  "file",
+  "line",
+  "kind",
+  "snippet",
+  "note"
+ ],
+ "rows": [
+  {
+   "file": "wf/tools/content_accept_runtime.py",
+   "line": 19,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "           'test/golden', 'src/ops/sim/fixtures')",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "content/lore/check.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import fs from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "content/lore/check.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import path from \"node:path\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "wf/tools/content_accept.sh",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "# content_accept — 相容入口；邏輯由原生 Python 編排，無 npm/Node。",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui_baseline.py",
+   "line": 17,
+   "kind": "選用歷史來源工具",
+   "snippet": "    files = sorted((ROOT / 'src/ui-adapter').rglob('*.test.ts'))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui_baseline.py",
+   "line": 41,
+   "kind": "選用歷史來源工具",
+   "snippet": "    path = ROOT / 'src/ops/world/lords.test.ts'",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui_baseline.py",
+   "line": 70,
+   "kind": "選用歷史來源工具",
+   "snippet": "                          e2e_cases=sum(row['id'].startswith('e2e/') for row in rows),",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui_baseline.py",
+   "line": 71,
+   "kind": "選用歷史來源工具",
+   "snippet": "                          external_cases=sum(row['id'].startswith('src/ops/') for row in rows)), ensure_ascii=False))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "scripts/godot/export/presets.py",
+   "line": 27,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "exclude_filter=\"*.test.*,*.ts,*.py,*.md,src/*,node_modules/*,wf/*,art/*,test/*,tests/*,e2e/*,scripts/*,game/tools/*,game/mcp/*,.godot-tools/*,.agents/*,.github/*,dist/*\"",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "scripts/godot/export/check_pack.py",
+   "line": 11,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "FORBIDDEN = ('src/', 'node_modules/', 'wf/', 'art/', 'test/', 'tests/', 'e2e/',",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/collation/generate.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {readFileSync,writeFileSync,readdirSync,statSync} from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/collation/generate.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createHash} from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/collation/generate.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {stripTypeScriptTypes} from 'node:module';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/collation/generate.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/collation/generate.mjs",
+   "line": 18,
+   "kind": "選用歷史來源工具",
+   "snippet": "const helpers=pureLine('src/ops/world/grid.ts','cellKey')+'\\n'+pureLine('src/ops/world/grid.ts','chebyshev')+'\\n'+pureLine('src/ops/world/actors.ts','distance');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/source_baseline.py",
+   "line": 16,
+   "kind": "選用歷史來源工具",
+   "snippet": "SOURCE_DIRS = (\"src/ops\", \"test/campaigns\", \"content/base/world\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/source_baseline.py",
+   "line": 17,
+   "kind": "選用歷史來源工具",
+   "snippet": "REDIRECTED_TESTS = (\"src/ops/content/load.test.ts\", \"src/ops/content/worldgen.test.ts\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/source_baseline.py",
+   "line": 61,
+   "kind": "選用歷史來源工具",
+   "snippet": "    for folder in (\"src/core\", \"src/content\", \"src/rules\", \"src/ai\", \"src/sim\", \"src/ops\", \"test/campaigns\"):",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/source_baseline.py",
+   "line": 81,
+   "kind": "選用歷史來源工具",
+   "snippet": "                   for folder in (\"src/ops\", \"test/campaigns\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ops/world/presence_fixture.gd",
+   "line": 45,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\t# 原 test/fuzz/invariants.ts::termination 的完整條件。",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/source_baseline.py",
+   "line": 25,
+   "kind": "選用歷史來源工具",
+   "snippet": "    files = [ROOT / value for value in args.file] if args.file else sorted((ROOT / 'src/ui-adapter').rglob('*.test.ts'))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/source_baseline.py",
+   "line": 30,
+   "kind": "選用歷史來源工具",
+   "snippet": "        if not path.resolve().is_relative_to((ROOT / 'src/ui-adapter').resolve()) or not path.name.endswith('.test.ts'):",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/source_baseline.py",
+   "line": 31,
+   "kind": "選用歷史來源工具",
+   "snippet": "            parser.error('Only original src/ui-adapter tests are permitted')",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/source_audit.py",
+   "line": 10,
+   "kind": "選用歷史來源工具",
+   "snippet": "RISK = re.compile(r'/tmp|\\b(?:writeFile(?:Sync)?|mkdtemp(?:Sync)?|mkdir(?:Sync)?|execFile(?:Sync)?|createServer)\\b|node:child_process|GOLDEN_UPDATE|UPDATE_GOLDEN|\\.listen\\(')",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/source_audit.py",
+   "line": 14,
+   "kind": "選用歷史來源工具",
+   "snippet": "    queue = sorted((ROOT / 'src/ui-adapter').rglob('*.test.ts'))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/preferences_spec.gd",
+   "line": 13,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\t\tbattle.record(\"ability:test/%s\" % index)",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/preferences_spec.gd",
+   "line": 15,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tbattle.record(\"ability:test/4\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/preferences_spec.gd",
+   "line": 16,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tt.eq(battle.snapshot().recent[0], \"ability:test/4\", \"recent moves duplicate to front\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/preferences_spec.gd",
+   "line": 18,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\t\tt.eq(battle.toggle_pin(\"ability:test/%s\" % index), \"added\", \"pin add\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/preferences_spec.gd",
+   "line": 20,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tt.eq(battle.toggle_pin(\"ability:test/0\"), \"removed\", \"pin removes without replacing\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 15,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createEnv} from './src/mcp/tool.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 16,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createBattleTools} from './src/mcp/battle.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 17,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createCampaignTools} from './src/mcp/campaign.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 18,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createUiTools} from './src/mcp/ui.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 24,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {loadContentDirs} from './src/content/loader.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 25,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {generate} from './test/fuzz/gen.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 41,
+   "kind": "選用歷史來源工具",
+   "snippet": "    files = sorted((ROOT / \"src/mcp\").glob(\"*.test.ts\")) + [ROOT / \"test/fuzz/fuzz.test.ts\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 55,
+   "kind": "選用歷史來源工具",
+   "snippet": "                   list((ROOT / \"test/fuzz\").glob(\"*.ts\")) +",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 101,
+   "kind": "選用歷史來源工具",
+   "snippet": "        command = [args.node, \"--test-concurrency=1\", \"--test\", \"src/mcp/e2e.test.ts\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 103,
+   "kind": "選用歷史來源工具",
+   "snippet": "        files = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / \"src/mcp\").glob(\"*.test.ts\"))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 107,
+   "kind": "選用歷史來源工具",
+   "snippet": "        command = [args.node, \"--test-concurrency=1\", \"--test-name-pattern=自我測試\", \"--test\", \"test/fuzz/fuzz.test.ts\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools_baseline.py",
+   "line": 114,
+   "kind": "選用歷史來源工具",
+   "snippet": "        command = [args.node, \"--test-concurrency=1\", \"--test\", \"src/mcp/protocol.test.ts\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools/lore_reference.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import fs from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools/lore_reference.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { syncBuiltinESMExports } from 'node:module';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools/lore_reference.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { resolve, join } from 'node:path';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/tools/lore_reference.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { pathToFileURL } from 'node:url';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/source_baseline.py",
+   "line": 13,
+   "kind": "選用歷史來源工具",
+   "snippet": "SOURCE_DIRS = (\"src/core\", \"src/content\", \"schemas\", \"content/base\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/source_baseline.py",
+   "line": 58,
+   "kind": "選用歷史來源工具",
+   "snippet": "    tests = sorted(p.relative_to(ROOT).as_posix() for folder in (\"src/core\", \"src/content\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/mcp/fs_redirect.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import fs from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/mcp/fs_redirect.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { syncBuiltinESMExports } from 'node:module';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/mcp/fs_redirect.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { resolve, join } from 'node:path';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/battle/parity/preferences.gd",
+   "line": 11,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tfor index: int in range(9): store.record(\"ability:test/%s\" % index)",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/battle/parity/preferences.gd",
+   "line": 12,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tstore.record(\"ability:test/5\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/battle/parity/preferences.gd",
+   "line": 13,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tt.eq(store.snapshot().recent, [5, 8, 7, 6, 4, 3].map(func(i: int) -> String: return \"ability:test/%s\" % i), \"recent six distinct move-to-front\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/battle/parity/preferences.gd",
+   "line": 14,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tfor index: int in range(8): t.eq(store.toggle_pin(\"ability:test/%s\" % index), \"added\", \"favorite slots accept first eight\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/battle/parity/preferences.gd",
+   "line": 18,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tt.eq(store.toggle_pin(\"ability:test/0\"), \"removed\", \"unpin existing\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/sim/profile_project.py",
+   "line": 29,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "               \"schemas\", \"test/scenarios\", \"test/golden\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/core/js_json/oracle.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { writeFileSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ui/battle/parity/grid.gd",
+   "line": 94,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\tt.begin(\"e2e/160-input-and-culling\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/export/test_release.py",
+   "line": 116,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "        self.assertNotIn('res://src/', selected)",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/export/test_release.py",
+   "line": 155,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "                checker.inspect(pack(['scenes/main.tscn', 'src/main.ts']))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/update_coverage.py",
+   "line": 69,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "    for folder in (\"src/rules\", \"test/rules\"):",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { AsyncLocalStorage } from \"node:async_hooks\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { spawnSync } from \"node:child_process\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { readdirSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { registerHooks } from \"node:module\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { resolve } from \"node:path\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import test from \"node:test\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { fileURLToPath, pathToFileURL } from \"node:url\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 10,
+   "kind": "選用歷史來源工具",
+   "snippet": "const scopes = [\"src/rules\", \"test/rules\"];",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 202,
+   "kind": "選用歷史來源工具",
+   "snippet": "        .replace(/^import (?:\\{\\s*test\\s*\\}|test) from \"node:test\";/m, \"const test = globalThis.__rulesOracleTest;\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle.mjs",
+   "line": 244,
+   "kind": "選用歷史來源工具",
+   "snippet": "    throw new Error(\"--batch requires one or more src/rules or test/rules source tests\");",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from \"node:crypto\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { basename } from \"node:path\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { gunzipSync, gzipSync } from \"node:zlib\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { CONTENT_KINDS } from \"../../../src/core/ids.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { canonicalJson } from \"../../../src/core/eventlog.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { loadContentDirs } from \"../../../src/content/loader.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/rules/source-oracle-storage.mjs",
+   "line": 23,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const { db, errors } = loadContentDirs([\"content/base\", \"test/scenarios/pack\"]);",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 15,
+   "kind": "選用歷史來源工具",
+   "snippet": "SOURCE_DIRS = (\"src/rules\", \"src/ai\", \"src/sim\", \"test/rules\", \"test/ai\", \"test/sim\", \"test/scenarios\", \"test/golden\")",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 19,
+   "kind": "選用歷史來源工具",
+   "snippet": "    paths = [ROOT / \"test/golden.test.ts\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 33,
+   "kind": "選用歷史來源工具",
+   "snippet": "    # Both original test/sim and target .godot-tools/battle-source have depth two;",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 66,
+   "kind": "選用歷史來源工具",
+   "snippet": "        tests += sorted((ROOT / \"src/rules\").glob(\"*.test.ts\"))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 67,
+   "kind": "選用歷史來源工具",
+   "snippet": "        tests += sorted((ROOT / \"test/rules\").glob(\"*.test.ts\"))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 68,
+   "kind": "選用歷史來源工具",
+   "snippet": "        tests += [ROOT / \"test/golden.test.ts\"]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/battle_baseline.py",
+   "line": 71,
+   "kind": "選用歷史來源工具",
+   "snippet": "            tests += sorted((ROOT / (\"test/\" + group)).glob(\"*.test.ts\"))",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { mkdirSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { hashLog } from \"../../../../src/core/eventlog.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { main } from \"../../../../src/sim/cli.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { formatProbe, probe } from \"../../../../src/sim/probe.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { runBattle, scenarioToSetup } from \"../../../../src/sim/run.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { db, trajectories } from \"../../../../test/sim/helpers.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/supplement.ts",
+   "line": 23,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "  await import(\"../../../../src/sim/measure.ts\");",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/ai/stub_rules.gd",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "## 對照 test/ai/stub-rules.ts 的查詢與執行。",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/number_text.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/number_text.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/number_text.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { main } from \"../../../../src/sim/cli.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { mkdirSync, readFileSync, readdirSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { loadContentDirs } from \"../../../../src/content/loader.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { hashLog } from \"../../../../src/core/eventlog.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { Command } from \"../../../../src/core/types-state.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createBattle, startBattle, tryCommand } from \"../../../../src/rules/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { BattleSetup } from \"../../../../src/rules/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 8,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createSession } from \"../../../../src/sim/session.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 9,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { runBattle, scenarioToSetup } from \"../../../../src/sim/run.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 10,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createSave, serializeSave } from \"../../../../src/sim/save.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 16,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "const { db, errors } = loadContentDirs([\"content/base\", \"test/scenarios/pack\"]);",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 18,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "const fixtureNames = readdirSync(\"test/scenarios\").filter(name => name.endsWith(\".json\")).sort();",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 54,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "  const fixture = JSON.parse(readFileSync(\"test/scenarios/\" + name, \"utf8\")) as {",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/sim/generate.ts",
+   "line": 84,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "  assert.equal(hash, readFileSync(\"test/golden/\" + fixture.id + \".hash\", \"utf8\").trim());",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content/number_parsing.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content/number_parsing.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { readFileSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/collation/generate.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { readFileSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/collation/generate.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { fileURLToPath } from \"node:url\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/collation/generate.mjs",
+   "line": 24,
+   "kind": "選用歷史來源工具",
+   "snippet": "const out = {node:process.version, icu:process.versions.icu, unicode:process.versions.unicode,",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/collation/edge_cases.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {writeFileSync} from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/canonical.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/canonical.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { appendEvent, canonicalJson, createLog, fnv1a64, hashLog } from \"../../../src/core/eventlog.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/canonical.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { EVENT_TYPES } from \"../../../src/core/events.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/canonical.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createRng, d100 } from \"../../../src/core/rng.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { readFileSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { apparentAge } from \"../../../src/core/age.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { cloneBattleState } from \"../../../src/core/clone-state.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { cellKey, CONTENT_KINDS, KIND_FOLDERS, kindOf, parseId, qualifyId } from \"../../../src/core/ids.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { checkCond, checkNumExpr, collectRefs, evalCond, evalNum, objectRefs } from \"../../../src/core/numexpr.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { chance, cloneRng, createRng, d100, nextFloat, nextInt, nextU32, pickWeighted, rollInt } from \"../../../src/core/rng.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { GRADES, HOOK_VERBS, REGISTRY_KINDS, RULE_FILES } from \"../../../src/core/types-def.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 8,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { BattleState } from \"../../../src/core/types-state.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/basic.ts",
+   "line": 9,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { Cond, NumExpr } from \"../../../src/core/types-def.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { loadContentDirs } from \"../../../../src/content/loader.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createBattle, currentActor, rt, startBattle } from \"../../../../src/rules/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { BattleSetup } from \"../../../../src/rules/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createFactionAI, observeEvents, runUnitTurn, startRound } from \"../../../../src/ai/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_integration.ts",
+   "line": 8,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createRulesExec, createRulesQuery } from \"../../../../src/ai/adapters/rules-adapter.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { readFileSync, readdirSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { join } from \"node:path\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createRng } from \"../../../../src/core/rng.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { BattleState, Command } from \"../../../../src/core/types-state.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { Objective } from \"../../../../src/core/types-def.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 10,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "  previewOutcome, scoreCandidate, targetValue, tacticWeights, want, selectCandidate, candidateKey } from \"../../../../src/ai/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 11,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { buildSearchRoute, readSearchMemory, searchAllowed, reduceSearchProgress } from \"../../../../src/ai/search.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 12,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { searchCells, knownPursuitCells, pursuitCells } from \"../../../../src/ai/knowledge.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 13,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { inferIntent, individualRetreat, planIntent } from \"../../../../src/ai/intent.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 14,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { objectiveInfo, objectiveMoveValue } from \"../../../../src/ai/objectives.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 15,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { Agent, AiCtx, Assignment, Candidate } from \"../../../../src/ai/policy.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 16,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { IntentMemory } from \"../../../../src/ai/intent.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 17,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createStubRules, loadStubAbilities, makeStubBattle } from \"../../../../test/ai/stub-rules.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate.ts",
+   "line": 18,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { StubUnit, StubBattle } from \"../../../../test/ai/stub-rules.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/file_gate.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {existsSync,readdirSync,statSync} from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/file_gate.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import path from 'node:path';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/core/literals.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { readFileSync, writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/core/js-value.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import test from \"node:test\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import assert from \"node:assert/strict\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 3,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { registerHooks } from \"node:module\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { CONTENT_KINDS } from \"../../../src/core/ids.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { canonicalJson, fnv1a64 } from \"../../../src/core/eventlog.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { loadContentDirs, loadPacks, readPackDir } from \"../../../src/content/loader.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 8,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { LoadResult, PackFiles } from \"../../../src/content/loader.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 9,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { validateAgainst } from \"../../../src/content/schema.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 10,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { lintContent } from \"../../../src/content/lint.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 94,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "  new URL(`../../../src/content/${name}.test.ts`, import.meta.url).href));",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/content.ts",
+   "line": 96,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "  \"node:test\": \"export default capture.test;\",",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 1,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { strict as assert } from \"node:assert\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 2,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { writeFileSync } from \"node:fs\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 4,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { CONTENT_KINDS } from \"../../../../src/core/ids.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 5,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { AbilityDef, EffectDef } from \"../../../../src/core/types-def.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 6,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createRng } from \"../../../../src/core/rng.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 7,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createContentDB } from \"../../../../src/content/contentdb.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 8,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { loadContentDirs } from \"../../../../src/content/loader.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 9,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { Defs } from \"../../../../src/content/contentdb.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 10,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createBattle } from \"../../../../src/rules/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 11,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createRulesQuery } from \"../../../../src/ai/adapters/rules-adapter.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 12,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { createAgent, emptyKnowledge, previewOutcome, scoreCandidate, selectCandidate } from \"../../../../src/ai/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 13,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import type { AiCtx, Candidate } from \"../../../../src/ai/index.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ai/generate_effects.ts",
+   "line": 14,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "import { proposeTactical } from \"../../../../src/ai/policies/tactical.ts\";",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/model_parameter_source.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/model_parameter_source.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { stripTypeScriptTypes } from 'node:module';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/model_parameter_source.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/model_parameter_source.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/model_parameter_source.mjs",
+   "line": 8,
+   "kind": "選用歷史來源工具",
+   "snippet": "const sourcePath = 'src/ops/war/rnd.ts', source = readFileSync(sourcePath, 'utf8');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { registerHooks, stripTypeScriptTypes } from 'node:module';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { gzipSync } from 'node:zlib';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { fileURLToPath, pathToFileURL } from 'node:url';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import path from 'node:path';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 188,
+   "kind": "選用歷史來源工具",
+   "snippet": "  if (!relative.startsWith('src/ops/')) return result;",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 189,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const sourceModule=relative.slice('src/ops/'.length,-3);",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 193,
+   "kind": "選用歷史來源工具",
+   "snippet": "  if (relative.endsWith('.test.ts')) source = source.replaceAll('\"node:test\"',JSON.stringify(harness));",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 205,
+   "kind": "選用歷史來源工具",
+   "snippet": "    const module = relative.slice('src/ops/'.length,-3).replaceAll('-','_');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 221,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const caseCounts=selectedSources.map(source=>({source,expected:expectedCaseCounts[source.slice('src/ops/'.length,-'.test.ts'.length)],actual:globalThis.__servicesStats.tests.filter(t=>t.source===source&&t.status==='passed').length}));",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/generate.mjs",
+   "line": 276,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const relative = `src/ops/${area}/${file}.test.ts`;",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/parts_probe.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/parts_probe.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {readFileSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/parts_probe.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import path from 'node:path';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/parts_probe.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createHash} from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/parts_probe.mjs",
+   "line": 15,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const source='src/ops/'+key+'.test.ts',n=SOURCE_CASES[key];",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/test_harness.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import sourceTest from 'node:test';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {mkdirSync,writeFileSync,readFileSync,readdirSync,existsSync} from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {gzipSync} from 'node:zlib';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createHash} from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {fixture,addRift,day} from '../../../../../src/ops/world/test-support.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 8,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {requirePlace} from '../../../../../src/ops/world/places.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 9,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {cmdSail} from '../../../../../src/ops/world/move.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 10,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {offerContract} from '../../../../../src/ops/contracts/index.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 11,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createOpsCtx} from '../../../../../src/ops/content/start.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 12,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {applyCommand} from '../../../../../src/ops/time/commands.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 13,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {tick} from '../../../../../src/ops/time/tick.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 14,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {canonicalJson,fnv1a64} from '../../../../../src/core/eventlog.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/time_source.mjs",
+   "line": 37,
+   "kind": "選用歷史來源工具",
+   "snippet": "const sources=['src/ops/time/tick.ts','src/ops/time/commands.ts','src/ops/world/test-support.ts'];planned.set(`${dir}/manifest.json`,JSON.stringify(encode_oracle_value({complete:true,codecVersion:VALUE_CODEC_VERSION,sourceHashes:Object.fromEntries(sources.map( [... omitted end of long line]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/source_parts.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {readFileSync,readdirSync,existsSync} from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/source_parts.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createHash} from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/source_parts.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import path from 'node:path';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/source_parts.mjs",
+   "line": 15,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const key=source.slice('src/ops/'.length,-'.test.ts'.length);",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/source_parts.mjs",
+   "line": 16,
+   "kind": "選用歷史來源工具",
+   "snippet": "  if(!Object.hasOwn(SOURCE_CASES,key)||source!=='src/ops/'+key+'.test.ts')throw new Error('unknown oracle source '+source);",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { mkdirSync,writeFileSync,readFileSync,readdirSync,existsSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { fixture,examples } from '../../../../../../src/ops/text/fixtures.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { parse } from '../../../../../../src/ops/text/parse.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 8,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { formatCommand } from '../../../../../../src/ops/text/format.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 9,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { render } from '../../../../../../src/ops/text/render.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 10,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { describeRoom,roomAvailable } from '../../../../../../src/ops/text/rooms.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 11,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { entityName } from '../../../../../../src/ops/text/names.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 12,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { eventLog,eventsLog,filterLogEvents } from '../../../../../../src/ops/text/templates.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 13,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { EVENT_TYPES } from '../../../../../../src/ops/state/events.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/text/source_oracle.mjs",
+   "line": 24,
+   "kind": "選用歷史來源工具",
+   "snippet": "write('manifest',{complete:true,codecVersion:VALUE_CODEC_VERSION,sourceSha:createHash('sha256').update(readFileSync('src/ops/text/fixtures.ts')).digest('hex'),sourceFixture:'src/ops/text/fixtures.ts',worldDB:'unmodified content/base; only state.text.names/cont [... omitted end of long line]",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "// Fixed short source vectors; the original node:test baseline is run separately.",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {mkdirSync,writeFileSync,readFileSync,readdirSync,existsSync} from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {gzipSync} from 'node:zlib';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createHash} from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 8,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {mercFixture,mercResult} from '../../../../../src/ops/war/merc-fixture.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 9,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {merc} from '../../../../../src/ops/sim/policies.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 10,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {fixture,result as emptyResult} from '../../../../../src/ops/sortie/test-support.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 11,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {createOpsCtx} from '../../../../../src/ops/content/start.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 12,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {instantiateMech} from '../../../../../src/ops/content/instantiate.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 13,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {validateSortie} from '../../../../../src/ops/sortie/validate.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 14,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {generateScenario} from '../../../../../src/ops/sortie/scenario.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 15,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {applyBattleResult} from '../../../../../src/ops/sortie/apply.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 16,
+   "kind": "選用歷史來源工具",
+   "snippet": "import {runSortie,sortieBattleSetup,applySortieResult} from '../../../../../src/ops/sortie/run.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/integration/sortie_source.mjs",
+   "line": 67,
+   "kind": "選用歷史來源工具",
+   "snippet": "const sourceFiles=['src/ops/sortie/test-support.ts','src/ops/sortie/scenario.ts','src/ops/sortie/validate.ts','src/ops/sortie/run.ts','src/ops/sortie/apply.ts','src/ops/crew/cockpit-growth.test.ts','src/ops/war/merc.test.ts','src/ops/war/merc-fixture.ts'];",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { canonicalJson, fnv1a64 } from '../../../../../src/core/eventlog.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createOpsCtx } from '../../../../../src/ops/content/start.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createWorldDB } from '../../../../../src/ops/content/worlddb.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { WORLD_KINDS } from '../../../../../src/ops/content/load.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 8,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { growPatch, removePatch } from '../../../../../src/ops/world/patches.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 9,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { rebuildBlightIndex, patchDepth } from '../../../../../src/ops/world/blight.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 10,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { cmdTrade, marketsDaily7 } from '../../../../../src/ops/world/market.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 11,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { refreshFog, reveal, knownActors } from '../../../../../src/ops/world/fog.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 12,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { cmdSail, moveDaily3, shortestPath } from '../../../../../src/ops/world/move.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 13,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { locAt } from '../../../../../src/ops/war/loc.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 14,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { planActor, actorsDaily2c, actorsDaily3 } from '../../../../../src/ops/world/actors.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 15,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { riftsDaily2, onBattleRift } from '../../../../../src/ops/world/rifts.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 16,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { lordScripts, namedLordsDaily2, namedLordsDaily4, lordTrace } from '../../../../../src/ops/world/lords.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 20,
+   "kind": "選用歷史來源工具",
+   "snippet": "const { fixture, day, addRift } = await import('../../../../../src/ops/world/test-support.ts');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 26,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const sourceHash = createHash('sha256').update(readFileSync(`src/ops/world/${name === 'patches' ? 'patches' : name === 'actors' ? 'actors' : name === 'rifts' ? 'rifts' : name === 'lords' ? 'lords' : name}.ts`)).digest('hex');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-world.mjs",
+   "line": 28,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const data = JSON.stringify({ source: `src/ops/world/${name}.ts`, sourceHash, seed: 7, codec: VALUE_CODEC_VERSION, canonicalHash: fnv1a64(canonicalJson(value)), value: encode_oracle_value(value) });",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/services/replay.gd",
+   "line": 226,
+   "kind": "待owner判定執行／比對／禁用規則",
+   "snippet": "\t\t\tif not manifest.selectedSources.has(\"src/ops/\" + area + \"/\" + file + \".test.ts\"):",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { canonicalJson, fnv1a64 } from '../../../../../src/core/eventlog.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 7,
+   "kind": "選用歷史來源工具",
+   "snippet": "const { loadWorldDirs } = await import('../../../../../src/ops/content/load.ts');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 8,
+   "kind": "選用歷史來源工具",
+   "snippet": "const { newCampaign } = await import('../../../../../src/ops/content/start.ts');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 17,
+   "kind": "選用歷史來源工具",
+   "snippet": "const sourceHash = createHash('sha256').update(readFileSync('src/ops/content/start.ts')).digest('hex');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-initial.mjs",
+   "line": 30,
+   "kind": "選用歷史來源工具",
+   "snippet": "const data = JSON.stringify({ source: 'src/ops/content/start.ts newCampaign', sourceHash, canonicalHash, codecVersion: VALUE_CODEC_VERSION, audit, start: 'start/default', seed: 7, state: encode_oracle_value(state) });",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { readFileSync, writeFileSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { buildGridMap, stepCost, findPath } from '../../../../../src/ops/world/grid.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { reveal } from '../../../../../src/ops/world/fog.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createWorldDB } from '../../../../../src/ops/content/worlddb.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-finite.mjs",
+   "line": 87,
+   "kind": "選用歷史來源工具",
+   "snippet": "const hashes = Object.fromEntries(['grid', 'fog'].map(name => [name, createHash('sha256').update(readFileSync(`src/ops/world/${name}.ts`)).digest('hex')]));",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-codec.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-codec.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { writeFileSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-codec.mjs",
+   "line": 33,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const { loadWorldDirs } = await import('../../../../../src/ops/content/load.ts');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-codec.mjs",
+   "line": 34,
+   "kind": "選用歷史來源工具",
+   "snippet": "  const { newCampaign } = await import('../../../../../src/ops/content/start.ts');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 1,
+   "kind": "選用歷史來源工具",
+   "snippet": "import assert from 'node:assert/strict';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 2,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { writeFileSync, readFileSync } from 'node:fs';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 3,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createHash } from 'node:crypto';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 4,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { actorCost, planActor } from '../../../../../src/ops/world/actors.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 5,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createWorldDB } from '../../../../../src/ops/content/worlddb.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 6,
+   "kind": "選用歷史來源工具",
+   "snippet": "import { createRng } from '../../../../../src/core/rng.ts';",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 76,
+   "kind": "選用歷史來源工具",
+   "snippet": "const sourceHash = createHash('sha256').update(readFileSync('src/ops/world/actors.ts')).digest('hex');",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  },
+  {
+   "file": "tests/godot/oracles/ops/foundation/record-cache.mjs",
+   "line": 77,
+   "kind": "選用歷史來源工具",
+   "snippet": "const data = JSON.stringify({ source: 'src/ops/world/actors.ts', sourceHash, codec: VALUE_CODEC_VERSION,",
+   "note": "字串命中需判讀；非每條都是執行期依賴"
+  }
+ ]
+}

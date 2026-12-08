@@ -1,0 +1,479 @@
+{
+  "codec": "ops-oracle-value/2",
+  "initial": {
+    "round": 1,
+    "order": [
+      "bio",
+      "enemy"
+    ],
+    "units": {
+      "bio": {
+        "id": "bio",
+        "moveSpent": 0,
+        "frame": "rtest:frame/pp-capture-rig",
+        "core": true,
+        "owner": "berserk",
+        "pos": {
+          "x": 1,
+          "y": 1
+        },
+        "parts": {
+          "core": {
+            "layers": [
+              {
+                "hp": 80,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {
+              "cockpit": null,
+              "restraint": null
+            }
+          },
+          "front-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "front-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [
+          {
+            "uid": 0,
+            "effect": "base:effect/berserk",
+            "source": "berserk:bio",
+            "scope": "mech",
+            "owner": {
+              "unit": "bio"
+            },
+            "remaining": null,
+            "magnitude": 1,
+            "stacks": 1,
+            "contribIds": []
+          }
+        ],
+        "seats": {
+          "pilot": "bio-pilot"
+        },
+        "controlMode": "berserk",
+        "cooldowns": {},
+        "sustained": [],
+        "motion": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "enemy": {
+        "id": "enemy",
+        "moveSpent": 0,
+        "frame": "base:frame/infantry",
+        "core": true,
+        "owner": "enemy",
+        "pos": {
+          "x": 4,
+          "y": 4
+        },
+        "parts": {
+          "body": {
+            "layers": [
+              {
+                "hp": 60,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": "enemy-pilot",
+          "soul": null
+        },
+        "controlMode": "pilot",
+        "cooldowns": {},
+        "sustained": []
+      }
+    },
+    "persons": {
+      "bio-pilot": {
+        "id": "bio-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 155,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 155,
+          "resonance": {
+            "rtest:frame/pp-capture-rig": 0
+          }
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "bio",
+          "role": "pilot"
+        }
+      },
+      "enemy-pilot": {
+        "id": "enemy-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 0,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 0,
+          "resonance": {}
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "enemy",
+          "role": "pilot"
+        }
+      }
+    },
+    "map": {
+      "def": "people-berserk",
+      "width": 5,
+      "height": 5,
+      "terrain": [
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain"
+      ],
+      "featureHp": {}
+    },
+    "factions": {
+      "enemy": {
+        "faction": "enemy",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      },
+      "player": {
+        "faction": "player",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      }
+    },
+    "knowledge": {
+      "enemy": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      },
+      "player": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      }
+    },
+    "rng": {
+      "state": "185706b82c2e03f8",
+      "inc": "000000000000006d"
+    },
+    "pending": [],
+    "log": {
+      "events": [
+        {
+          "seq": 0,
+          "round": 0,
+          "type": "BattleStart",
+          "payload": {
+            "units": [
+              "bio",
+              "enemy"
+            ]
+          }
+        },
+        {
+          "seq": 1,
+          "round": 1,
+          "type": "RoundStart",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 2,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "bio",
+            "resumed": false
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 3,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "bio-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 4,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "bio-pilot",
+            "pool": "burden",
+            "from": 150,
+            "to": 150,
+            "reason": "regen"
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 5,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "bio-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 6,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "bio-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 7,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "bio-pilot",
+            "pool": "burden",
+            "from": 150,
+            "to": 155,
+            "reason": "burden"
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 8,
+          "round": 1,
+          "type": "ControlChanged",
+          "payload": {
+            "unit": "bio",
+            "from": "pilot",
+            "to": "berserk",
+            "commander": "bio-pilot"
+          },
+          "turn": "bio"
+        },
+        {
+          "seq": 9,
+          "round": 1,
+          "type": "EffectApplied",
+          "payload": {
+            "uid": 0,
+            "effect": "base:effect/berserk",
+            "owner": "bio",
+            "part": null,
+            "source": "berserk:bio"
+          },
+          "turn": "bio"
+        }
+      ]
+    },
+    "rt": {
+      "allies": {},
+      "globals": {},
+      "nextUid": 1,
+      "nextContrib": 0,
+      "actionSeq": 0,
+      "active": "bio",
+      "acted": [],
+      "waited": [],
+      "waitUsed": [],
+      "reactUsed": {},
+      "commander": {
+        "bio": "bio-pilot"
+      },
+      "unitStatus": {
+        "bio": "active",
+        "enemy": "active"
+      },
+      "monsters": {},
+      "moraleStreak": {},
+      "berserkFrom": {
+        "bio": "player"
+      },
+      "xpGained": {},
+      "fieldEffects": [],
+      "objectives": [],
+      "maxRounds": 10,
+      "exits": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "noRetreat": false,
+      "outcome": null
+    }
+  },
+  "hash": "f7f2de6106b4efd1",
+  "aliasAudit": {
+    "snapshots": 1,
+    "totalAliases": 0,
+    "maxAliases": 0
+  },
+  "replyAliasAudit": {
+    "snapshots": 0,
+    "totalAliases": 0,
+    "maxAliases": 0
+  },
+  "shards": []
+}

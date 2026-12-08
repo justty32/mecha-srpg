@@ -1,0 +1,260 @@
+[
+  {
+    "edits": [
+      {
+        "path": [
+          "units",
+          "a",
+          "cooldowns",
+          "rtest:ability/cb-shot"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "b",
+          "parts",
+          "core",
+          "layers",
+          0,
+          "hp"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "b",
+          "parts",
+          "core",
+          "layers",
+          0,
+          "broken"
+        ],
+        "value": true
+      },
+      {
+        "path": [
+          "persons",
+          "a-pilot",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "2b47fed88766bb05"
+      },
+      {
+        "path": [
+          "log",
+          "events"
+        ],
+        "append": [
+          {
+            "seq": 8,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "a-pilot",
+              "pool": "ap",
+              "from": 9,
+              "to": 8,
+              "reason": "ability"
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 9,
+            "round": 1,
+            "type": "AbilityUsed",
+            "payload": {
+              "unit": "a",
+              "ability": "rtest:ability/cb-shot",
+              "target": "b",
+              "part": "core"
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 10,
+            "round": 1,
+            "type": "Hit",
+            "payload": {
+              "unit": "a",
+              "target": "b",
+              "ability": "rtest:ability/cb-shot",
+              "chance": 100,
+              "roll": {
+                "$opsValue": "binary64",
+                "bits": "0000be87f8834f40"
+              },
+              "part": "core",
+              "originalPart": "core"
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 11,
+            "round": 1,
+            "type": "LayerDamaged",
+            "payload": {
+              "unit": "b",
+              "part": "core",
+              "layer": 0,
+              "layerType": "armor",
+              "damageType": "kinetic",
+              "amount": 5,
+              "hp": 0
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 12,
+            "round": 1,
+            "type": "LayerBroken",
+            "payload": {
+              "unit": "b",
+              "part": "core",
+              "layer": 0,
+              "layerType": "armor"
+            },
+            "turn": "a"
+          },
+          {
+            "seq": 13,
+            "round": 1,
+            "type": "PartHit",
+            "payload": {
+              "unit": "b",
+              "actor": "a",
+              "part": "core",
+              "amount": 10,
+              "remaining": 0,
+              "damageType": "kinetic"
+            },
+            "turn": "a"
+          }
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:a:rtest:ability/cb-shot"
+        ],
+        "value": 1
+      }
+    ],
+    "reply": {
+      "ok": true,
+      "events": [
+        {
+          "seq": 8,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "a-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 8,
+            "reason": "ability"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 9,
+          "round": 1,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "a",
+            "ability": "rtest:ability/cb-shot",
+            "target": "b",
+            "part": "core"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 10,
+          "round": 1,
+          "type": "Hit",
+          "payload": {
+            "unit": "a",
+            "target": "b",
+            "ability": "rtest:ability/cb-shot",
+            "chance": 100,
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "0000be87f8834f40"
+            },
+            "part": "core",
+            "originalPart": "core"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 11,
+          "round": 1,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "b",
+            "part": "core",
+            "layer": 0,
+            "layerType": "armor",
+            "damageType": "kinetic",
+            "amount": 5,
+            "hp": 0
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 12,
+          "round": 1,
+          "type": "LayerBroken",
+          "payload": {
+            "unit": "b",
+            "part": "core",
+            "layer": 0,
+            "layerType": "armor"
+          },
+          "turn": "a"
+        },
+        {
+          "seq": 13,
+          "round": 1,
+          "type": "PartHit",
+          "payload": {
+            "unit": "b",
+            "actor": "a",
+            "part": "core",
+            "amount": 10,
+            "remaining": 0,
+            "damageType": "kinetic"
+          },
+          "turn": "a"
+        }
+      ]
+    },
+    "replyEventIndices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  }
+]

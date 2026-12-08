@@ -1,12 +1,12 @@
-# core — 網頁機甲 SRPG 核心引擎 spec（第一版）
+# core — 機甲 SRPG 核心引擎 spec
 
 [planning](../../../planning.md)｜裁示原文 [design-notes](../../design-notes.md)｜決策 [decisions](../../../decisions.md)｜世界觀提案 [world](../world/README.md)
 
-這份 spec 給實作團隊切線用：讀完要知道每個模組的邊界、每種資料長什麼樣、每條規則怎麼結算、怎麼在 node 裡 headless 測。**世界觀內容、數值平衡、UI 版面不在這裡**；世界觀只借名詞（裂獸、裂縫、遺跡、獵團、蝕潮）。不可違反的裁示抄在 `constraints.json`，兩卷機制表的採用對照在 `adoption.json`，術語在 `glossary.json`（三份都是 wf-table/1 資料檔，查法見 common 的資料檔契約）。
+這份 spec 給實作團隊切線用：讀完要知道每個模組的邊界、每種資料長什麼樣、每條規則怎麼結算、怎麼在 Godot 裡 headless 測。2026-12-08 [遷移契約](../godot-migration.md) 將技術棧改為 Godot 4.7／GDScript；子檔保留的 TS 型別片段是資料形狀描述，不是執行碼。**世界觀內容、數值平衡、UI 版面不在這裡**；世界觀只借名詞（裂獸、裂縫、遺跡、獵團、蝕潮）。不可違反的裁示抄在 `constraints.json`，兩卷機制表的採用對照在 `adoption.json`，術語在 `glossary.json`（三份都是 wf-table/1 資料檔，查法見 common 的資料檔契約）。
 
 ## 目標與非目標
 
-**目標**：一個純 TypeScript、與 DOM 完全分離的回合制戰術引擎——(1) 一切內容是資料：部位佈局、層、資源池、效果、能力、地形、勢力、怪獸族都是 JSON，程式只提供詞彙與結算順序；(2) 三類機甲（機械／生物／古代）、怪獸、駕駛員、機魂都走同一套骨架，差異只在資料；(3) 任何一場戰鬥能用 seed＋指令序列在 node 裡重播出逐位元相同的事件日誌；(4) AI 與玩家共用同一個行動入口與同一份情報模型。
+**目標**：一個純 GDScript、與 Control 畫面完全分離的回合制戰術引擎——(1) 一切內容是資料：部位佈局、層、資源池、效果、能力、地形、勢力、怪獸族都是 JSON，程式只提供詞彙與結算順序；(2) 三類機甲（機械／生物／古代）、怪獸、駕駛員、機魂都走同一套骨架，差異只在資料；(3) 任何一場戰鬥能用 seed＋指令序列在 Godot headless 重播出逐位元相同的事件日誌；(4) AI 與玩家共用同一個行動入口與同一份情報模型。
 
 **非目標**：營運層規則（契約、金錢、修理、招募）只留介面掛點；SS／SSS 級內容；視覺呈現細節；程式碼實作（本 spec 只有型別片段）。
 
@@ -23,11 +23,11 @@ flowchart LR
   core --> ai[ai<br/>感測・估值・選招・策略插件]
   rules --> sim[sim<br/>headless 跑局・重播・存檔]
   ai --> sim
-  sim --> ui[ui-adapter<br/>ViewModel・可視區・指令輸入]
-  ui -.DOM 只在這裡.-> dom[(瀏覽器)]
+  sim --> ui[game/ui<br/>ViewModel・可視區・指令輸入]
+  ui -.Control 場景.-> view[(Windows／Web)]
 ```
 
-依賴只能往右；`ai` 透過 `rules` 的查詢介面讀狀態，不直接改狀態；`ui-adapter` 是唯一碰 DOM 的模組。細節見 [architecture.md](architecture.md)。
+依賴只能往右；`ai` 透過 `rules` 的查詢介面讀狀態，不直接改狀態；`game/ui` 負責 Control 場景，純領域不依賴 SceneTree。細節見 [architecture.md](architecture.md)。
 
 ## 子檔導航
 
@@ -67,7 +67,7 @@ flowchart LR
 
 ## 讀法
 
-實作者按模組切線：先 `core`＋`content`（型別與載入器），再 `rules` 逐檔，`ai` 與 `sim` 可並行，`ui-adapter` 最後。每個子檔結尾都有「替使用者做掉的決定」，使用者可逐條推翻；推翻後只改該節與 `constraints.json` 對應列。
+實作者按模組切線：先 `core`＋`content`（型別與載入器），再 `rules` 逐檔，`ai` 與 `sim` 可並行，`ui` 最後。每個子檔結尾都有「替使用者做掉的決定」，使用者可逐條推翻；推翻後只改該節與 `constraints.json` 對應列。
 
 ## 替使用者做掉的決定
 

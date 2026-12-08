@@ -1,0 +1,171 @@
+{
+ "contract": "wf-table/1",
+ "source": "godot-ops-foundation/REPORT.md",
+ "extracted": "2026-12-08",
+ "link_columns": [],
+ "columns": [
+  "item",
+  "status",
+  "paths",
+  "command",
+  "timeout_seconds",
+  "dependency",
+  "expectation"
+ ],
+ "rows": [
+  {
+   "item": "post-finite test compile",
+   "status": "pending",
+   "paths": [
+    "tests/godot/ops/content/compile.gd",
+    "tests/godot/ops/world/finite_cases.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 60 --script res://tests/godot/ops/content/compile.gd",
+   "timeout_seconds": 60,
+   "dependency": "latest NumberText/shared codec frozen; all GD now frozen",
+   "expectation": "new finite consumer parses; previous pre-finite compile34/0 is historical"
+  },
+  {
+   "item": "finite source 57",
+   "status": "verified source57 exit0 2026-12-08",
+   "paths": [
+    "tests/godot/oracles/ops/foundation/record-finite.mjs",
+    "tests/godot/oracles/ops/foundation/finite.json"
+   ],
+   "command": "python -IB tests/godot/ops/oracle_runner.py foundation --script record-finite.mjs --timeout 30",
+   "timeout_seconds": 30,
+   "dependency": "source TS readonly + shared codec v2",
+   "expectation": "Actual57 queries,49349 bytes; oracle-foundation-20261208-123038.json exit0. Node6396 tree exited and slot returned. Native strict graph parity remains pending."
+  },
+  {
+   "item": "finite native + safe bindings",
+   "status": "pending",
+   "paths": [
+    "tests/godot/ops/world/finite_cases.gd",
+    "game/ops/world/grid.gd",
+    "game/ops/world/grid_path.gd",
+    "game/ops/world/fog.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 30 -- res://tests/godot/ops/suite.gd --ops-domain=state --ops-domain=world --ops-world-finite-probe",
+   "timeout_seconds": 30,
+   "dependency": "post-finite compile + finite source artifact",
+   "expectation": "all57 source rows graph equal + safeInteger consumers + rawnull/Undefined/Result-null callback boundary"
+  },
+  {
+   "item": "post-finite small regression",
+   "status": "pending; pre-finite355/0",
+   "paths": [
+    "tests/godot/ops/world/cache_cases.gd",
+    "tests/godot/ops/world/failure_cases.gd",
+    "tests/godot/ops/state/suite.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 30 -- res://tests/godot/ops/suite.gd --ops-domain=state --ops-domain=world --ops-world-db-probe --ops-world-cache-probe",
+   "timeout_seconds": 30,
+   "dependency": "post-finite compile",
+   "expectation": "14 original cache vectors unchanged, owner release bounded, WorldDB failure/order/alias tests; no fullbase"
+  },
+  {
+   "item": "strict initial source v2",
+   "status": "pending; current artifact v1",
+   "paths": [
+    "tests/godot/oracles/ops/foundation/record-initial.mjs",
+    "tests/godot/oracles/ops/foundation/initial-7.json"
+   ],
+   "command": "python -IB tests/godot/ops/oracle_runner.py foundation --script record-initial.mjs --timeout 30",
+   "timeout_seconds": 30,
+   "dependency": "shared codec v2 probe already49/0; TS source unchanged",
+   "expectation": "seed7 start/default; canonicalHash27a1c0793460437a; sourceHash23a553c174177fb12e4dc8020c995f0812d71e54b4ad2fa9aa05323ed32ae5d8; aliases1 ownUndefined0; only transport bytes may change"
+  },
+  {
+   "item": "native initial parity",
+   "status": "pending; never full parity green",
+   "paths": [
+    "tests/godot/ops/content/suite.gd",
+    "tests/godot/ops/content/compare.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 120 -- res://tests/godot/ops/suite.gd --ops-domain=content --ops-content-group=initial",
+   "timeout_seconds": 120,
+   "dependency": "initial v2 source + post-finite compile; preserve stage progress",
+   "expectation": "true load→new_campaign full state/graph/hash/alias mutation + four original cond cases; report first difference, no huge dictionary dump"
+  },
+  {
+   "item": "world seven source traces",
+   "status": "pending; seven outputs absent",
+   "paths": [
+    "tests/godot/oracles/ops/foundation/record-world.mjs"
+   ],
+   "command": "python -IB tests/godot/ops/oracle_runner.py foundation --script record-world.mjs --timeout 45",
+   "timeout_seconds": 45,
+   "dependency": "shared codec v2 stable; TS source readonly",
+   "expectation": "patches/market/fog/actors/rifts/lords/move source complete state+queries+canonical hash; each output <1MB before write"
+  },
+  {
+   "item": "world native current suite",
+   "status": "pending; coverage gaps remain",
+   "paths": [
+    "tests/godot/ops/world/suite.gd",
+    "tests/godot/ops/world/oracle_cases.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 180 -- res://tests/godot/ops/suite.gd --ops-domain=world",
+   "timeout_seconds": 180,
+   "dependency": "finite artifact + seven world artifacts + post-finite compile; formal runner ownership integration by integration worker",
+   "expectation": "existing 5 domains + graph/source traces; runtime not yet measured, preserve stage log and split naturally if needed; do not call full original coverage complete"
+  },
+  {
+   "item": "checker validators",
+   "status": "pending",
+   "paths": [
+    "tests/godot/ops/content/check_cases.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 180 -- res://tests/godot/ops/suite.gd --ops-domain=content --ops-content-group=checker --ops-checker-group=validator",
+   "timeout_seconds": 180,
+   "dependency": "post-finite compile; validator helper Result guards updated",
+   "expectation": "base + all listed positive/negative validator cases, grid40 tiny loader cases, 10/40yr sky; first full runtime unknown; source coverage table remains pending"
+  },
+  {
+   "item": "true loader cases",
+   "status": "pending",
+   "paths": [
+    "tests/godot/ops/content/check_cases.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 360 -- res://tests/godot/ops/suite.gd --ops-domain=content --ops-content-group=checker --ops-checker-group=loader",
+   "timeout_seconds": 360,
+   "dependency": "post-finite compile; only schedule after initial load timing known",
+   "expectation": "base + override/mutation/keymap repeated true loads; old one-load~85s explains budget, do not blindly extend; fast fixture all-world/error parity must pass"
+  },
+  {
+   "item": "worldgen native",
+   "status": "pending",
+   "paths": [
+    "tests/godot/ops/content/worldgen_cases.gd"
+   ],
+   "command": "python -IB scripts/godot/headless.py --timeout 120 -- res://tests/godot/ops/suite.gd --ops-domain=content --ops-content-group=worldgen",
+   "timeout_seconds": 120,
+   "dependency": "post-finite compile",
+   "expectation": "RLE, longland/lunar exact source bytes, noise/site invariants, standalone base checker; original CLI subprocess mutation suite still missing"
+  },
+  {
+   "item": "source coverage completion",
+   "status": "incomplete; parent takes over",
+   "paths": [
+    "wf/workflows/dispatch/handoffs/godot-ops-foundation/coverage.json"
+   ],
+   "command": "python -B wf/tools/tabledb.py wf/workflows/dispatch/handoffs/godot-ops-foundation/coverage.json",
+   "timeout_seconds": 0,
+   "dependency": "do not duplicate parent source_baseline.py or original full Node suite",
+   "expectation": "23 files mapped; major gaps pressure2, rep-gate6, actor35day/replay/stuck, encounter mixed battles/policy/helpless, lord first5/gate/integration, loader/worldgen CLI; keep each pending until actual green"
+  },
+  {
+   "item": "state ownership integration",
+   "status": "integration worker owns; API helper355/0",
+   "paths": [
+    "game/ops/world/actors.gd",
+    "tests/godot/ops/world/cache_cases.gd"
+   ],
+   "command": "python -B wf/tools/tabledb.py wf/workflows/dispatch/handoffs/godot-ops-foundation/api.json find module=world/actors.gd function=forget_state_cache",
+   "timeout_seconds": 0,
+   "dependency": "formal state owner releases only states no longer used, keeps outward/last state",
+   "expectation": "raw {depth,route} per identity/world; no LRU/new state fields; release then revisit may recompute; do not claim full WeakMap lifetime equivalence"
+  }
+ ]
+}

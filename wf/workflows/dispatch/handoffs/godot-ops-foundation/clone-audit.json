@@ -1,0 +1,509 @@
+{
+ "contract": "wf-table/1",
+ "source": "godot-ops-foundation/REPORT.md",
+ "extracted": "2026-12-08",
+ "link_columns": [
+  "source_path"
+ ],
+ "columns": [
+  "source_path",
+  "source_line",
+  "source",
+  "native_paths",
+  "behavior",
+  "verification"
+ ],
+ "rows": [
+  {
+   "source_path": "src/ops/state/events.ts",
+   "source_line": 21,
+   "source": "const event = { seq: s.log.length, day: s.clock.day, type, payload: structuredClone(payload) };",
+   "native_paths": [
+    "game/ops/state/events.gd"
+   ],
+   "behavior": "core Clone.clone_value Result; propagate failure at original expression order",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/load.ts",
+   "source_line": 44,
+   "source": "const raw = structuredClone(value) as Record<string, unknown>;",
+   "native_paths": [
+    "game/ops/content/load.gd"
+   ],
+   "behavior": "clone each definition; invalid graph yields world=null and errors issue, raw load shape retained",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 38,
+   "source": "const carcass: CarcassState = { id, species: species.id, grade: ctx.db.require(\"frame\", mech.frame).grade, parts: structuredClone(mech.parts), decayPerDay: cfg.decay, slot };",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 76,
+   "source": "target.contribs.push({ ...structuredClone(def.contribs[i]!), id, source: effect.source, value: evalNum(def.contribs[i]!.value, ev) });",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 103,
+   "source": "actor.goal = structuredClone(effect.setGoal.goal); delete actor.path; return true;",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 186,
+   "source": "Object.assign(node, structuredClone(effect.setPlace.patch), { def: node.def });",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 193,
+   "source": "Object.assign(rift, structuredClone(effect.setRift.patch), { id: rift.id });",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 221,
+   "source": "s.restraint.slots[slot] = carcass.id; s.restraint.carcasses.push({ ...structuredClone(carcass), slot });",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 230,
+   "source": "if (used() < s.ship.capacity.cargo) { s.inventory.components.push(structuredClone(c)); gained(c.def, 1); }",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/opseffect.ts",
+   "source_line": 231,
+   "source": "else { overflow.components.push(structuredClone(c)); stashed(c.def, 1); }",
+   "native_paths": [
+    "game/ops/content/opseffect.gd",
+    "game/ops/content/effect_core.gd",
+    "game/ops/content/effect_war.gd",
+    "game/ops/content/effect_misc.gd",
+    "game/ops/content/effect_salvage.gd"
+   ],
+   "behavior": "retain prior slot/effectCounter writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/worlddb.ts",
+   "source_line": 34,
+   "source": "const data = freeze(structuredClone({ packs, tables }));",
+   "native_paths": [
+    "game/ops/content/worlddb.gd"
+   ],
+   "behavior": "clone whole {packs,tables}; cycle rejected before freeze; factory Result",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/worldgen.ts",
+   "source_line": 129,
+   "source": "const result: WorldMap = { ...structuredClone(map), base: { rows: noisy.map(encodeRow) } };",
+   "native_paths": [
+    "game/ops/content/worldgen.gd"
+   ],
+   "behavior": "core Clone.clone_value Result; propagate failure at original expression order",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 76,
+   "source": "const actor: ActorState = { id, def: def.id, kind: input.kind, faction: input.faction ?? \"\", pos: structuredClone(input.at),",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 77,
+   "source": "mp: def.mp, layer: def.layer, contact: def.contact, str: input.str ?? rollInt(s.actorRng ??= structuredClone(s.rng), ...def.str),",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 78,
+   "source": "goal: structuredClone(input.goal ?? { type: \"idle\" }), stance: def.stance, born: s.clock.day,",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 79,
+   "source": "flags: [...(input.flags ?? [])], home: structuredClone(input.at), lastMoveDay: s.clock.day,",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 80,
+   "source": "...(input.swarm ? { swarm: structuredClone(input.swarm) } : {}), ...(input.operation ? { operation: input.operation } : {}) };",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 182,
+   "source": "const at = cells.length ? locAt(ctx, r.at.map, cells[nextInt(s.actorRng ??= structuredClone(s.rng), cells.length)]!) : r.at;",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 207,
+   "source": "const a = structuredClone(actor), def = actorDefinition(ctx, a), day = s.clock.day;",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 301,
+   "source": "if (a.kind === \"force\") a.destination = structuredClone(target);",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 321,
+   "source": "s.actors[id] = planActor(a, s, ctx, s.actorRng ??= structuredClone(s.rng));",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": 334,
+   "source": "if (a.operation && s.operations?.[a.operation]) s.operations[a.operation]!.force.pos = structuredClone(a.pos);",
+   "native_paths": [
+    "game/ops/world/actors.gd",
+    "game/ops/world/actor_population.gd",
+    "game/ops/world/actor_plan.gd"
+   ],
+   "behavior": "pos before RNG draw; goal/home separately cloned; swarm conditional; original path map shallow per cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/encounter.ts",
+   "source_line": 112,
+   "source": "s.pendingEncounter = { actor: actor.id, day: s.clock.day, loc: structuredClone(s.ship.pos), aiChoice, initiator: pursued ? \"ship\" : \"actor\" };",
+   "native_paths": [
+    "game/ops/world/encounter.gd",
+    "game/ops/world/encounter_choice.gd"
+   ],
+   "behavior": "retain source mutation/id ordering before clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/encounter.ts",
+   "source_line": 139,
+   "source": "s.pendingBattle = { id: nextId(s, \"sortie\"), day: s.clock.day, trigger: ambush ? \"ambush\" : \"intercept\", loc: structuredClone(s.ship.pos),",
+   "native_paths": [
+    "game/ops/world/encounter.gd",
+    "game/ops/world/encounter_choice.gd"
+   ],
+   "behavior": "retain source mutation/id ordering before clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/encounter.ts",
+   "source_line": 195,
+   "source": "s.pendingChoices.push({ text: \"對方接通了通訊，等待你的答覆。\", choices: structuredClone(def.parley), faction: actor.faction });",
+   "native_paths": [
+    "game/ops/world/encounter.gd",
+    "game/ops/world/encounter_choice.gd"
+   ],
+   "behavior": "retain source mutation/id ordering before clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/explore.ts",
+   "source_line": 21,
+   "source": "s.pendingChoices.push({ text: event.text, choices: structuredClone(event.choices), event: event.id });",
+   "native_paths": [
+    "game/ops/world/explore.gd"
+   ],
+   "behavior": "core Clone.clone_value Result; propagate failure at original expression order",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/fog.ts",
+   "source_line": 51,
+   "source": "known[key] = { day: s.clock.day, actors: seen.map(a => a.id), actorSnapshots: structuredClone(seen), ...(blight ? { blight } : {}) };",
+   "native_paths": [
+    "game/ops/world/fog.gd"
+   ],
+   "behavior": "seen whole clone; input whole clone and separate input.cell clone; preserve override alias separation",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/fog.ts",
+   "source_line": 61,
+   "source": "(s.reveals ??= []).push({ ...structuredClone(input), map: def.id,",
+   "native_paths": [
+    "game/ops/world/fog.gd"
+   ],
+   "behavior": "seen whole clone; input whole clone and separate input.cell clone; preserve override alias separation",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/fog.ts",
+   "source_line": 62,
+   "source": "...(input.cell ? { cell: { ...structuredClone(input.cell), map: def.id } } : {}), until: s.clock.day + input.days - 1 });",
+   "native_paths": [
+    "game/ops/world/fog.gd"
+   ],
+   "behavior": "seen whole clone; input whole clone and separate input.cell clone; preserve override alias separation",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/lords.ts",
+   "source_line": 36,
+   "source": "(s.namedLords ??= {})[script.lord] = { loc: structuredClone(script.route[0]!.loc), heading: \"none\", sinceDay: s.clock.day,",
+   "native_paths": [
+    "game/ops/world/lords.gd",
+    "game/ops/world/lord_blight.gd"
+   ],
+   "behavior": "retain prior state/flag writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/lords.ts",
+   "source_line": 98,
+   "source": "s.patches[id] = { id, rift: \"\", map: map.id, cells: structuredClone(cells), sinceDay: s.clock.day, origin: \"event\", depthOverride: \"shallow\" };",
+   "native_paths": [
+    "game/ops/world/lords.gd",
+    "game/ops/world/lord_blight.gd"
+   ],
+   "behavior": "retain prior state/flag writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/lords.ts",
+   "source_line": 120,
+   "source": "lord.loc = structuredClone(stop.loc); lord.routeIndex = index;",
+   "native_paths": [
+    "game/ops/world/lords.gd",
+    "game/ops/world/lord_blight.gd"
+   ],
+   "behavior": "retain prior state/flag writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/lords.ts",
+   "source_line": 137,
+   "source": "s.pendingContracts.push(...structuredClone(script.contracts));",
+   "native_paths": [
+    "game/ops/world/lords.gd",
+    "game/ops/world/lord_blight.gd"
+   ],
+   "behavior": "retain prior state/flag writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/lords.ts",
+   "source_line": 160,
+   "source": "s.pendingChoices.push({ text: gate.text, choices: structuredClone(gate.choices) });",
+   "native_paths": [
+    "game/ops/world/lords.gd",
+    "game/ops/world/lord_blight.gd"
+   ],
+   "behavior": "retain prior state/flag writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/lords.ts",
+   "source_line": 169,
+   "source": "s.pendingChoices.push({ text: prompt.text, choices: structuredClone(prompt.choices) }); return;",
+   "native_paths": [
+    "game/ops/world/lords.gd",
+    "game/ops/world/lord_blight.gd"
+   ],
+   "behavior": "retain prior state/flag writes before per-site clone failure",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/move.ts",
+   "source_line": 150,
+   "source": "const actor = spawnActor(s, ctx, { kind: \"swarm\", at: structuredClone(s.ship.pos), flags: [\"temporary\"],",
+   "native_paths": [
+    "game/ops/world/move_daily.gd"
+   ],
+   "behavior": "core Clone.clone_value Result; propagate failure at original expression order",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/move.ts",
+   "source_line": 181,
+   "source": "s.ship.pos = structuredClone(leg.lane.to);",
+   "native_paths": [
+    "game/ops/world/move_daily.gd"
+   ],
+   "behavior": "core Clone.clone_value Result; propagate failure at original expression order",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/rifts.ts",
+   "source_line": 20,
+   "source": "const rift: RiftState = { id, site, at: structuredClone(at), family: family.id, width, phase: \"opening\", openedDay: s.clock.day,",
+   "native_paths": [
+    "game/ops/world/rifts.gd"
+   ],
+   "behavior": "core Clone.clone_value Result; propagate failure at original expression order",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/state/ledger.ts",
+   "source_line": "shallow",
+   "source": "spread / per-cell map",
+   "native_paths": [
+    "game/ops/state/ledger.gd"
+   ],
+   "behavior": "entry spread is shallow duplicate(); post ledger before emit",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/start.ts",
+   "source_line": "shallow",
+   "source": "spread / per-cell map",
+   "native_paths": [
+    "game/ops/content/start.gd"
+   ],
+   "behavior": "ship capacity spread shallow duplicate()",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/content/instantiate.ts",
+   "source_line": "shallow",
+   "source": "spread / per-cell map",
+   "native_paths": [
+    "game/ops/content/instantiate.gd"
+   ],
+   "behavior": "attrsBase spread shallow duplicate()",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/grid.ts",
+   "source_line": "shallow",
+   "source": "spread / per-cell map",
+   "native_paths": [
+    "game/ops/world/grid.gd"
+   ],
+   "behavior": "explicit footprint map shallow clone each cell",
+   "verification": "static port; native rerun pending"
+  },
+  {
+   "source_path": "src/ops/world/actors.ts",
+   "source_line": "shallow",
+   "source": "spread / per-cell map",
+   "native_paths": [
+    "game/ops/world/actors.gd"
+   ],
+   "behavior": "path cache returns map shallow clone each cell",
+   "verification": "static port; native rerun pending"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+  "codecVersion": "ops-oracle-value/2",
+  "source": "src/ops/war/rnd.ts",
+  "sourceSha": "7ad897915550bc93bceb5baf37fcfad4ac328a933189d90242b9975711261a0c",
+  "vectors": [
+    {
+      "name": "fallback",
+      "tags": [],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      }
+    },
+    {
+      "name": "hex",
+      "tags": [
+        "rate:0x0"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 0
+    },
+    {
+      "name": "binary",
+      "tags": [
+        "rate:0b1"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 1
+    },
+    {
+      "name": "octal",
+      "tags": [
+        "rate:0o1"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 1
+    },
+    {
+      "name": "Unicode fraction",
+      "tags": [
+        "rate: ﻿.25　"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "000000000000d03f"
+      }
+    },
+    {
+      "name": "BOM empty",
+      "tags": [
+        "rate:﻿"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 0
+    },
+    {
+      "name": "empty",
+      "tags": [
+        "rate:"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 0
+    },
+    {
+      "name": "invalid",
+      "tags": [
+        "rate:abc"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      }
+    },
+    {
+      "name": "invalid radix",
+      "tags": [
+        "rate:0x"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      }
+    },
+    {
+      "name": "signed radix invalid",
+      "tags": [
+        "rate:+0x1"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      }
+    },
+    {
+      "name": "Infinity fallback",
+      "tags": [
+        "rate:Infinity"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      }
+    },
+    {
+      "name": "high clamp",
+      "tags": [
+        "rate:2"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 1
+    },
+    {
+      "name": "low clamp",
+      "tags": [
+        "rate:-1"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": 0
+    },
+    {
+      "name": "first tag",
+      "tags": [
+        "rate:.2",
+        "rate:.8"
+      ],
+      "key": "rate",
+      "fallback": {
+        "$opsValue": "binary64",
+        "bits": "333333333333d33f"
+      },
+      "value": {
+        "$opsValue": "binary64",
+        "bits": "9a9999999999c93f"
+      }
+    }
+  ]
+}

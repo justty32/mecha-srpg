@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "capturePolicy": "natural-domain-constructor-and-direct-api/1",
+  "codecVersion": "ops-oracle-value/2",
+  "traceEncoding": "call-output-graph",
+  "complete": true,
+  "coverageComplete": false,
+  "gateChecks": 5,
+  "timings": {
+    "databaseCalls": 12,
+    "databaseMs": 5518.141699999999,
+    "blobCalls": 12,
+    "blobMs": 4053.6032000000014,
+    "gzipMs": 429.1751000000013
+  },
+  "selectedSources": [
+    "src/ops/contracts/contracts.test.ts"
+  ],
+  "caseCounts": [
+    {
+      "source": "src/ops/contracts/contracts.test.ts",
+      "expected": 3,
+      "actual": 3
+    }
+  ],
+  "uncaptured": [],
+  "sourceHashes": {
+    "src/ops/contracts/contracts.test.ts": "efceab7cc06acb9f599c5cae8183628334022617c07ebece2a76cff3783d7daf"
+  },
+  "sourceTests": {
+    "passed": 3,
+    "failed": 0,
+    "tests": [
+      {
+        "source": "src/ops/contracts/contracts.test.ts",
+        "name": "contracts：offered 快照獨立、並行接受、到期與取消追回預付",
+        "status": "passed",
+        "milliseconds": 14217.7117
+      },
+      {
+        "source": "src/ops/contracts/contracts.test.ts",
+        "name": "contracts：談判成功／失敗、厭煩撤回與純函式 RNG",
+        "status": "passed",
+        "milliseconds": 1993.0662999999986
+      },
+      {
+        "source": "src/ops/contracts/contracts.test.ts",
+        "name": "contracts：同一單位一頭、部分成功半額、付款與 rep 只結一次",
+        "status": "passed",
+        "milliseconds": 2907.8115999999973
+      }
+    ]
+  },
+  "areas": {
+    "contracts": [
+      "contracts-contracts-contracts-000.json.gz"
+    ]
+  },
+  "databases": {
+    "70431c9018f908d5d758": "db-70431c9018f908d5d758.json.gz",
+    "d7a0403705ed119a3b09": "db-d7a0403705ed119a3b09.json.gz",
+    "afe1c2a34665318ab269": "db-afe1c2a34665318ab269.json.gz"
+  },
+  "shards": {
+    "db-70431c9018f908d5d758.json.gz": {
+      "bytes": 168262,
+      "uncompressedBytes": 1295857,
+      "sha256": "a945dbd2a7001df74b4977a7b025b5b5bedc470ad64dbbf488414b269b450de2"
+    },
+    "db-d7a0403705ed119a3b09.json.gz": {
+      "bytes": 266981,
+      "uncompressedBytes": 2013406,
+      "sha256": "c5bfb81992853daf28a18b477335e3b7586426298ff517adb8a0eb8e527579ed"
+    },
+    "db-afe1c2a34665318ab269.json.gz": {
+      "bytes": 267056,
+      "uncompressedBytes": 2013640,
+      "sha256": "d1e82285ab75f705d8b41ef49ea8e12b5868d902ccd1af46e8958048ba766c58"
+    },
+    "contracts-contracts-contracts-000.json.gz": {
+      "bytes": 433226,
+      "uncompressedBytes": 7313988,
+      "records": 27,
+      "sha256": "dd252ca93d02d20cb359b3b5b7981938cd0df397285b75fbdb6d3d83a24202b5"
+    }
+  },
+  "records": 27,
+  "bytes": 1135525,
+  "maxUncompressedBytes": 7313988
+}

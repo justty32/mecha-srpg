@@ -1,0 +1,467 @@
+[
+  {
+    "edits": [
+      {
+        "path": [
+          "order"
+        ],
+        "append": [
+          "pilot-inf"
+        ]
+      },
+      {
+        "path": [
+          "units",
+          "pilot",
+          "seats",
+          "pilot"
+        ],
+        "value": null
+      },
+      {
+        "path": [
+          "units",
+          "pilot",
+          "controlMode"
+        ],
+        "value": "none"
+      },
+      {
+        "path": [
+          "units",
+          "enemy",
+          "motion"
+        ],
+        "value": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      {
+        "path": [
+          "units",
+          "pilot-inf"
+        ],
+        "value": {
+          "id": "pilot-inf",
+          "moveSpent": 0,
+          "frame": "base:frame/infantry",
+          "core": true,
+          "owner": "player",
+          "pos": {
+            "x": 1,
+            "y": 0
+          },
+          "parts": {
+            "body": {
+              "layers": [
+                {
+                  "hp": 60,
+                  "broken": false
+                }
+              ],
+              "broken": false,
+              "components": {}
+            }
+          },
+          "pools": {},
+          "contribs": [],
+          "effects": [],
+          "seats": {
+            "pilot": "pilot-pilot",
+            "soul": null
+          },
+          "controlMode": "pilot",
+          "cooldowns": {},
+          "sustained": []
+        }
+      },
+      {
+        "path": [
+          "persons",
+          "pilot-pilot",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 8
+      },
+      {
+        "path": [
+          "persons",
+          "pilot-pilot",
+          "seat",
+          "mech"
+        ],
+        "value": "pilot-inf"
+      },
+      {
+        "path": [
+          "persons",
+          "enemy-pilot",
+          "will",
+          "resonance",
+          "base:frame/infantry"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "log",
+          "events"
+        ],
+        "append": [
+          {
+            "seq": 8,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "pilot-pilot",
+              "pool": "ap",
+              "from": 9,
+              "to": 8,
+              "reason": "eject"
+            },
+            "turn": "pilot"
+          },
+          {
+            "seq": 9,
+            "round": 1,
+            "type": "ControlChanged",
+            "payload": {
+              "unit": "pilot-inf",
+              "from": "none",
+              "to": "pilot",
+              "commander": "pilot-pilot"
+            },
+            "turn": "pilot"
+          },
+          {
+            "seq": 10,
+            "round": 1,
+            "type": "ControlChanged",
+            "payload": {
+              "unit": "pilot",
+              "from": "pilot",
+              "to": "none",
+              "commander": null
+            },
+            "turn": "pilot"
+          },
+          {
+            "seq": 11,
+            "round": 1,
+            "type": "Ejected",
+            "payload": {
+              "unit": "pilot",
+              "infantry": "pilot-inf",
+              "persons": [
+                "pilot-pilot"
+              ]
+            },
+            "turn": "pilot"
+          },
+          {
+            "seq": 12,
+            "round": 1,
+            "type": "TurnEnd",
+            "payload": {
+              "unit": "pilot"
+            },
+            "turn": "pilot"
+          },
+          {
+            "seq": 13,
+            "round": 1,
+            "type": "TurnStart",
+            "payload": {
+              "unit": "enemy",
+              "resumed": false
+            },
+            "turn": "enemy"
+          },
+          {
+            "seq": 14,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "enemy-pilot",
+              "pool": "ap",
+              "from": 9,
+              "to": 9,
+              "reason": "regen"
+            },
+            "turn": "enemy"
+          },
+          {
+            "seq": 15,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "enemy-pilot",
+              "pool": "burden",
+              "from": 0,
+              "to": 0,
+              "reason": "regen"
+            },
+            "turn": "enemy"
+          },
+          {
+            "seq": 16,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "enemy-pilot",
+              "pool": "fatigue",
+              "from": 0,
+              "to": 0,
+              "reason": "regen"
+            },
+            "turn": "enemy"
+          },
+          {
+            "seq": 17,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "enemy-pilot",
+              "pool": "hp",
+              "from": 60,
+              "to": 60,
+              "reason": "regen"
+            },
+            "turn": "enemy"
+          },
+          {
+            "seq": 18,
+            "round": 1,
+            "type": "PoolChanged",
+            "payload": {
+              "owner": "enemy-pilot",
+              "pool": "burden",
+              "from": 0,
+              "to": 0,
+              "reason": "burden"
+            },
+            "turn": "enemy"
+          }
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 1
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "enemy"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "append": [
+          "pilot"
+        ]
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "pilot"
+        ],
+        "value": null
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "pilot-inf"
+        ],
+        "value": "pilot-pilot"
+      },
+      {
+        "path": [
+          "rt",
+          "commander",
+          "enemy"
+        ],
+        "value": "enemy-pilot"
+      },
+      {
+        "path": [
+          "rt",
+          "unitStatus",
+          "pilot"
+        ],
+        "value": "derelict"
+      },
+      {
+        "path": [
+          "rt",
+          "unitStatus",
+          "pilot-inf"
+        ],
+        "value": "active"
+      }
+    ],
+    "reply": {
+      "ok": true,
+      "events": [
+        {
+          "seq": 8,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "pilot-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 8,
+            "reason": "eject"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 9,
+          "round": 1,
+          "type": "ControlChanged",
+          "payload": {
+            "unit": "pilot-inf",
+            "from": "none",
+            "to": "pilot",
+            "commander": "pilot-pilot"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 10,
+          "round": 1,
+          "type": "ControlChanged",
+          "payload": {
+            "unit": "pilot",
+            "from": "pilot",
+            "to": "none",
+            "commander": null
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 11,
+          "round": 1,
+          "type": "Ejected",
+          "payload": {
+            "unit": "pilot",
+            "infantry": "pilot-inf",
+            "persons": [
+              "pilot-pilot"
+            ]
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 12,
+          "round": 1,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "pilot"
+          },
+          "turn": "pilot"
+        },
+        {
+          "seq": 13,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "enemy",
+            "resumed": false
+          },
+          "turn": "enemy"
+        },
+        {
+          "seq": 14,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "enemy"
+        },
+        {
+          "seq": 15,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy"
+        },
+        {
+          "seq": 16,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "enemy"
+        },
+        {
+          "seq": 17,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "enemy"
+        },
+        {
+          "seq": 18,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "burden"
+          },
+          "turn": "enemy"
+        }
+      ]
+    },
+    "replyEventIndices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  }
+]

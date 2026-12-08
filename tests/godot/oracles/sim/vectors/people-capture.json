@@ -1,0 +1,443 @@
+{
+  "codec": "ops-oracle-value/2",
+  "initial": {
+    "round": 1,
+    "order": [
+      "hunter",
+      "wolf"
+    ],
+    "units": {
+      "hunter": {
+        "id": "hunter",
+        "moveSpent": 0,
+        "frame": "rtest:frame/pp-capture-rig",
+        "core": true,
+        "owner": "player",
+        "pos": {
+          "x": 1,
+          "y": 1
+        },
+        "parts": {
+          "core": {
+            "layers": [
+              {
+                "hp": 80,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {
+              "cockpit": null,
+              "restraint": null
+            }
+          },
+          "front-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "front-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {},
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": "hunter-pilot"
+        },
+        "controlMode": "pilot",
+        "cooldowns": {},
+        "sustained": [],
+        "motion": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "wolf": {
+        "id": "wolf",
+        "moveSpent": 0,
+        "frame": "rtest:species/pp-tidewolf",
+        "core": true,
+        "owner": "enemy",
+        "pos": {
+          "x": 2,
+          "y": 1
+        },
+        "parts": {
+          "core": {
+            "layers": [
+              {
+                "hp": 80,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {
+              "cockpit": null,
+              "restraint": null
+            }
+          },
+          "front-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "front-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-left": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          },
+          "rear-right": {
+            "layers": [
+              {
+                "hp": 25,
+                "broken": false
+              }
+            ],
+            "broken": false,
+            "components": {}
+          }
+        },
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          }
+        },
+        "contribs": [],
+        "effects": [],
+        "seats": {
+          "pilot": null
+        },
+        "controlMode": "instinct",
+        "cooldowns": {},
+        "sustained": []
+      }
+    },
+    "persons": {
+      "hunter-pilot": {
+        "id": "hunter-pilot",
+        "def": "rtest:person/pp-burden-pilot",
+        "attrsBase": {
+          "accuracy": 55,
+          "evasion": 10,
+          "resolve": 48,
+          "initiative": 7,
+          "perception": 5,
+          "control": 40
+        },
+        "contribs": [],
+        "pools": {
+          "ap": {
+            "cur": 9,
+            "max": 9,
+            "regen": 9,
+            "band": -1
+          },
+          "burden": {
+            "cur": 5,
+            "max": 100,
+            "regen": 0,
+            "band": -1
+          },
+          "fatigue": {
+            "cur": 0,
+            "max": 100,
+            "regen": -15,
+            "band": -1
+          },
+          "hp": {
+            "cur": 60,
+            "max": 60,
+            "regen": 0,
+            "band": -1
+          }
+        },
+        "effects": [],
+        "morale": "steady",
+        "will": {
+          "burden": 5,
+          "resonance": {
+            "rtest:frame/pp-capture-rig": 0
+          }
+        },
+        "xp": 0,
+        "level": 1,
+        "seat": {
+          "mech": "hunter",
+          "role": "pilot"
+        }
+      }
+    },
+    "map": {
+      "def": "people-capture",
+      "width": 5,
+      "height": 5,
+      "terrain": [
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain",
+        "base:terrain/plain"
+      ],
+      "featureHp": {}
+    },
+    "factions": {
+      "enemy": {
+        "faction": "enemy",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      },
+      "player": {
+        "faction": "player",
+        "retreated": [],
+        "lost": [],
+        "captured": []
+      }
+    },
+    "knowledge": {
+      "enemy": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      },
+      "player": {
+        "visible": [],
+        "lastSeen": {},
+        "revealed": {}
+      }
+    },
+    "rng": {
+      "state": "a3dad3d18167a41d",
+      "inc": "000000000000006d"
+    },
+    "pending": [],
+    "log": {
+      "events": [
+        {
+          "seq": 0,
+          "round": 0,
+          "type": "BattleStart",
+          "payload": {
+            "units": [
+              "hunter",
+              "wolf"
+            ]
+          }
+        },
+        {
+          "seq": 1,
+          "round": 1,
+          "type": "RoundStart",
+          "payload": {
+            "round": 1
+          }
+        },
+        {
+          "seq": 2,
+          "round": 1,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "hunter",
+            "resumed": false
+          },
+          "turn": "hunter"
+        },
+        {
+          "seq": 3,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "hunter-pilot",
+            "pool": "ap",
+            "from": 9,
+            "to": 9,
+            "reason": "regen"
+          },
+          "turn": "hunter"
+        },
+        {
+          "seq": 4,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "hunter-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "hunter"
+        },
+        {
+          "seq": 5,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "hunter-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "hunter"
+        },
+        {
+          "seq": 6,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "hunter-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "hunter"
+        },
+        {
+          "seq": 7,
+          "round": 1,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "hunter-pilot",
+            "pool": "burden",
+            "from": 0,
+            "to": 5,
+            "reason": "burden"
+          },
+          "turn": "hunter"
+        }
+      ]
+    },
+    "rt": {
+      "allies": {},
+      "globals": {},
+      "nextUid": 0,
+      "nextContrib": 0,
+      "actionSeq": 0,
+      "active": "hunter",
+      "acted": [],
+      "waited": [],
+      "waitUsed": [],
+      "reactUsed": {},
+      "commander": {
+        "hunter": "hunter-pilot"
+      },
+      "unitStatus": {
+        "hunter": "active",
+        "wolf": "active"
+      },
+      "monsters": {
+        "wolf": {
+          "species": "rtest:species/pp-tidewolf",
+          "grade": "C"
+        }
+      },
+      "moraleStreak": {},
+      "berserkFrom": {},
+      "xpGained": {},
+      "fieldEffects": [],
+      "objectives": [],
+      "maxRounds": 10,
+      "exits": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "noRetreat": false,
+      "outcome": null
+    }
+  },
+  "hash": "40e30f5ca588862f",
+  "aliasAudit": {
+    "snapshots": 6,
+    "totalAliases": 0,
+    "maxAliases": 0
+  },
+  "replyAliasAudit": {
+    "snapshots": 5,
+    "totalAliases": 28,
+    "maxAliases": 6
+  },
+  "shards": [
+    "people-capture-steps-1"
+  ]
+}

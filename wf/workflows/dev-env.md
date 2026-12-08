@@ -2,64 +2,56 @@
 
 [WORKFLOWS](../WORKFLOWS.md)｜[INDEX](../INDEX.md)
 
-這台機器上要能開發需要什麼、怎麼裝、跑什麼指令；外部工具設定與 env var 也收在這裡。
+目前遊戲技術棧為 Godot 4.7／GDScript，Windows 與 Web 共用根專案。完整遷移仍在驗收；新開發與操作以本頁原生入口為準。歷史 Node／Vite 工具只供唯讀來源對照，不是 fresh clone 的遊戲前置。
 
-**何時用**：fresh clone、換機器、裝不起來、忘了指令、要加一個外部工具或環境變數。
-**何時不用**：驗證 / 測試怎麼跑 → [testing](testing.md)；程式碼慣例 → [common/conventions](common/conventions.md)。
+**何時用**：fresh clone、換機器、確認開發入口或外部工具。
+**何時不用**：驗證怎麼跑 → [testing](testing.md)；寫碼慣例 → [conventions](common/conventions.md)。
 
 ## Done when
 
-- 照「流程（fresh clone 後）」走完，`node --version` 為 v24 以上，且 [testing](testing.md) 的快速驗證回傳 0。
-- 下面三張表沒有空欄；要使用者親自做的（帳號、授權、金鑰）在 [WAIT_USER](../WAIT_USER.md) 各佔一行。
-
-**目前環境（2026-10-29）**：使用者指定後續在 Ubuntu WSL 執行；PowerShell 曾找不到 vite，WSL 已正常。請在 WSL 的專案根執行 `npm run dev`，沿用既有依賴；不為此重裝 Windows 工具。啟動前檢查既有 Vite 與埠，保留使用者服務。
+- Godot 版本為 4.7.2，headless import 及受影響原生 suite 的實際與有效退出碼均為 0。
+- 輸出、快取與 user data 限 repo；所需帳號、授權或金鑰若不能由 agent 完成，記入 [WAIT_USER](../WAIT_USER.md)。
 
 ## 流程（fresh clone 後）
 
-1. 確認 node 24（fnm 管理；專案根 `.nvmrc` 由實作線建立）：node 24 可原生執行 `.ts`（type stripping），不必 tsc 編譯。
-2. `npm ci`：只有開發依賴（`typescript`、`vite`、`happy-dom`、`@playwright/test`，2026-10-24 使用者安裝，`-E` 釘版），沒有執行期依賴；再加任何套件屬「一定先問」。Playwright 用本機快取的 `~/.cache/ms-playwright/chromium_headless_shell-1248`（Manjaro 上跑 ubuntu24.04 fallback build，2026-10-24 實測可跑）。
-3. 無 env var。
-4. 冒煙：照 [testing](testing.md) 跑快速驗證。
+1. 使用已備妥的 Godot 4.7.2 standard 與 Python；本機引擎是根目錄 `Godot_v4.7.2-stable_win64_console.exe`。引擎二進位不進 Git，不需要 .NET 或 Node 執行遊戲。缺工具時先查 [Godot 工具](dev-env/godot.md)，下載前遵守 [使用者邊界](common/user.md)，不自動安裝全域套件。
+2. 由 [匯出工具](../../scripts/godot/export/README.md) 執行 `python -IB scripts/godot/export.py --import-only`，匯入場景與字型。所有 Godot 驗證使用 `--headless`，同時只跑一個 workload。
+3. 依 [testing](testing.md) 選領域 suite；`python -IB scripts/godot/headless.py` 是共用 runner，不代表所有領域已全跑。
+4. 使用者遊玩入口為根 `project.godot` 的 `scenes/main.tscn`，或已匯出的 Windows／Web 產物。agent 不開 GUI、鍵鼠或截圖；畫風評閱與手感由使用者確認。
 
-## 指令表
+## 正式入口
 
-| 做什麼 | 指令 | 備註 |
-|--------|------|------|
-| 跑單一 TS 檔 | `node <檔>.ts` | node 24 原生 type stripping |
-| 跑測試 | `node --test` | 程式碼落地後的確切 glob 與 npm script 由實作線寫進 [testing](testing.md) |
-| 本機開網頁版 | `npm run dev`，瀏覽器開 `http://localhost:5173/`（`?scenario=<id>&seed=<n>`；大地圖 `?scenario=debug-big&size=160`；百科 `#/wiki`，快捷鍵 F1／Shift+W；營運 `#/ops`（`?seed=<n>`；`&spectate=1` 出戰時全 AI 打））| vite 不自動開瀏覽器；agent 只准背景跑、不開 GUI |
-| 內容索引 | `npm run content:index` | 流程 [content/batch](content/batch.md) |
-| MCP server | `npm run mcp`（stdio；`.mcp.json` 讓 Claude Code 掛上）| 用法與無用戶端時的 `cli.ts` 見 [src/mcp/README](../../src/mcp/README.md) |
-| 打包／預覽 | `npm run build`（輸出 `dist/`）→ `npm run preview`（`http://localhost:4173/`）| `node:fs` 外部化警告無害（瀏覽器只用 `loadPacks`）|
+<!-- wf-nav -->
+| 需求 | 入口與命令說明 |
+|---|---|
+| 主場景、戰鬥／營運／百科 | [UI 說明](../../game/ui/README.md) |
+| 戰鬥模擬、存讀、重播、measure／probe | [sim CLI](../../game/sim/README.md) |
+| 營運命令、出戰、戰果與存讀 | [ops API](../../game/ops/README.md) |
+| 內容／世界檢查、worldgen、stats／sweep／fuzz | [原生工具](../../game/tools/README.md)，逐項驗證狀態由 owner 記錄 |
+| 遊戲 MCP | [原生遊戲 MCP](../../game/mcp/README.md)，`python -IB scripts/godot/game-mcp.py`（stdio） |
+| Windows／Web 建置與啟動驗證 | [release 流程](../../scripts/godot/export/README.md) |
+| 內容索引 | [內容批次流程](content/batch.md)，既有 `wf/tools/content_index.py` 繼續獨立運作 |
+| Skills、Godot 編輯器 MCP | [Godot 開發工具](dev-env/godot.md)，與遊戲 MCP 分開驗收 |
 
-驗證與測試指令不列這裡——連同「誰跑」一起在 [testing](testing.md)。
+Godot MCP Native 目前以其 owner 說明的專案為準；隔離工具專案 smoke 不代表已控制真實遊戲。根 [.mcp.json](../../.mcp.json) 舊 Node 接線須待原生協定 gate 後由主線切換，不能把文件更新當接線完成。
 
-## 外部工具與 env var
+## 資源與資料位置
 
-| 名稱 | 用途 | 怎麼取得 / 設定 |
-|------|------|----------------|
-| `codex`（codex-cli 0.163.0）| 工人線：`codex exec` 派 gpt 線 | 系統已裝；config 不改，旗標見 [codex-exec](dispatch/codex-exec.md)|
-| `godot-mono` 4.7.2.stable.mono | Godot 驗證，**只准 `--headless`** | 系統已裝|
-| `node` v24.14.1／`pnpm` 11.6.0 | 執行 TS 與 `node --test`（主要執行環境）| fnm 管理|
-| `tmux` 3.7c | 互動式 codex 線（`wf/tools/cx_launch.sh`）| 系統已裝|
+Windows headless wrapper 採低優先權，Godot worker pool 為 2；目前由 battle leader 排程，Node／Godot 驗證不重疊。只清理自己啟動且可核對的 PID 樹，不按程序名稱終止其他工作。`.godot/`、`.godot-tools/`、引擎與匯出產物不進版控；測試 user data／TEMP 由 wrapper 導向 repo。
 
-`codex`／`godot-mono`／`node`／`pnpm`／`tmux` 的版本是 2026-10-23 用各自的 `--version`（`godot-mono --headless --version`、`command -v tmux`）實查的。
+正式存檔由原生 adapter 管理。舊瀏覽器 localStorage 不能由桌面程式自動讀取；要帶入實際舊檔，先由使用者匯出 JSON，再經正式匯入驗證，不默默開新局。
 
-需要帳號、付費、授權才能取得的：守鐵律 2（授權來源），並在 [WAIT_USER](../WAIT_USER.md) 記一行。
+## Web 發行
 
-## 公司 WSL 局部環境（2026-10-28）
+沿用 [GitHub Pages 網址](https://justty32.github.io/mecha-srpg/) 與 `/mecha-srpg/` 子路徑；目前線上版本不等於本機未推送的 Godot 改動。新 [Pages workflow](../../.github/workflows/pages.yml) 使用固定 Godot editor、原生測試與 Web 匯出，尚須實際 CI／部署證據。
 
-本機 Node v24.19.0（nvm）、Python 3.12.3；上表版本保留原家中歷史，不套用為公司現況。今天兩作沿用既有 Chromium 1243／Node 24 WebSocket 直接 CDP；Canvas 的官方 Ubuntu noble 函式庫只解壓在 ignored `node_modules/.canvas-headless/root`，不改系統。Konva 10.9.0、Three 0.186.1／esbuild 0.28.2 的局部工具及 npm cache 留在 ignored node_modules，收工不清除。來源與核驗細節見 [Canvas REPORT](../../art/canvas-mech/viewer/REPORT.md)／[3D REPORT](../../art/mech-3d/viewer/REPORT.md)。這些局部驗證不代表遊戲整合驗收；本次收尾不安裝、不重跑模型／瀏覽器／npm。
+Web 使用 threads 模板與 Godot 內建 PWA 隔離，固定 worker 配置；必須驗證 service worker 接管、cross-origin isolation 與真背景 AI 工作完成，不能以匯出成功代替瀏覽器功能驗證。詳細命令與狀態見 release 說明。此次不 push／部署。
 
-## GitHub Pages 遊玩入口
+## 歷史環境
 
-[線上戰鬥](https://justty32.github.io/mecha-srpg/)｜[營運](https://justty32.github.io/mecha-srpg/#/ops)｜[百科](https://justty32.github.io/mecha-srpg/#/wiki)。每次推送 main 後，[Pages 工作流](https://github.com/justty32/mecha-srpg/actions/workflows/pages.yml) 以 Node 24 與現有 lock 建置、只發布 dist，也可在 Actions 手動執行；部署用 `/mecha-srpg/` base，本機仍以 `npm run dev` 開根路徑。營運存檔與操作設定存在該瀏覽器的 localStorage：localhost 與 Pages 分開、不跨裝置同步，清網站資料即消失（2026-10-29 pages-1029 交付，原證據見 git `3fad8aea`）。
-
-## Godot 遷移工具
-
-2026-12-08 的本機 Godot、skills 與 MCP 準備見 [Godot 開發工具](dev-env/godot.md)。
+2026-10-23 至 11 月使用 Node 24、TypeScript＋Vite、happy-dom／Playwright；10/29 使用者曾指定 Ubuntu WSL 避開 Windows Vite 問題。這些是舊技術棧基準，不能套成 Godot 的安裝要求。當時公司局部美術工具仍是獨立試作，來源與核驗見 [Canvas REPORT](../../art/canvas-mech/viewer/REPORT.md)／[3D REPORT](../../art/mech-3d/viewer/REPORT.md)，不納入原生發行。
 
 ## 交接
 
-- 環境就緒要開工 → [feature-dev](feature-dev/README.md)；先確認驗證跑得動 → [testing](testing.md)。
-- 同一個裝機坑第二次撞到 → [common/gotchas](common/gotchas.md)。
+- 環境就緒 → [feature-dev](feature-dev/README.md)；執行驗證 → [testing](testing.md)。
+- 同一裝機坑再次出現 → [gotchas](common/gotchas.md)。

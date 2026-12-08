@@ -1,4 +1,4 @@
-# code-map — 程式碼導航 index（哪個檔負責什麼）
+# code-map — 程式碼導航（哪個檔負責什麼）
 
 [common/README](README.md)｜[INDEX](../../INDEX.md)
 
@@ -8,7 +8,7 @@
 
 程式碼尚未落地的模組標「規劃中」，落地後把該列改成實際檔名與測試位置。模組邊界與允許的依賴方向以 spec 的 [architecture](../planning/specs/core/architecture.md) 為準。
 
-已抽到 [code-map.json](code-map.json)（10 列，含 [Godot 地基](../../../game/core/README.md)；舊主入口仍保留）。
+已抽到 [code-map.json](code-map.json)（12 列，含 [Godot 地基](../../../game/core/README.md)、原生戰鬥及三頁UI；舊主入口仍保留）。
 
 欄位：`領域`（模組領域）、`檔案`（路徑）、`職責`（做什麼、對外介面）、`測試在哪`。查法見資料檔說明（[data-files](data-files.md)）。
 

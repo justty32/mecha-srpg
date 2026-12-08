@@ -1,0 +1,2487 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "id",
+  "source",
+  "line",
+  "case",
+  "original_assertions",
+  "native_tests",
+  "completeness",
+  "status",
+  "evidence",
+  "gap",
+  "platform"
+ ],
+ "rows": [
+  {
+   "id": "e2e/battle.spec:1",
+   "source": "e2e/battle.spec.ts",
+   "line": 41,
+   "case": "載入：戰場方格、回合、固定指令面板與快捷鍵標示都在",
+   "original_assertions": [
+    "await expect(board).toBeVisible();",
+    "expect(await board.locator(\"[data-x][data-y]\").count()).toBeGreaterThan(50);",
+    "await expect(page.locator('[data-ui=\"round\"]')).toContainText(\"1\");",
+    "await expect(page.locator(`[data-ui=\"commands\"] button[data-cmd=\"${id}\"]`)).toBeVisible();",
+    "await expect(page.locator('[data-ui=\"commands\"] button[data-cmd=\"end\"] kbd')).toHaveText(/E/i);",
+    "await expect(page.locator('[data-ui=\"inspect\"]')).not.toBeEmpty();",
+    "await expect(page.locator('[data-ui=\"log\"]')).toBeVisible();",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:2",
+   "source": "e2e/battle.spec.ts",
+   "line": 59,
+   "case": "行動後浮出下一步選單：點可達格移動後仍選取同一台，選單含待機",
+   "original_assertions": [
+    "expect(before.playerTurn).toBe(true);",
+    "expect(await reach.count()).toBeGreaterThan(0);",
+    "expect(open.length).toBeGreaterThan(0);",
+    "await expect(page.locator('[data-ui=\"quick-menu\"]')).toBeVisible();",
+    "await expect(page.locator('[data-ui=\"quick-menu\"] button[data-cmd=\"standby\"]')).toBeVisible();",
+    "expect(after.activeUnit).toBe(before.activeUnit);",
+    "expect(after.selected?.id).toBe(before.activeUnit);",
+    "expect(next.activeUnit !== before.activeUnit || next.round > before.round).toBe(true);",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:3",
+   "source": "e2e/battle.spec.ts",
+   "line": 87,
+   "case": "結束回合：還有未行動機體時第一次 E 出確認，再按 E 才推進；按鈕同樣可用",
+   "original_assertions": [
+    "await expect(page.locator('[data-ui=\"confirm\"]')).toBeVisible();",
+    "await expect(page.locator('[data-ui=\"confirm\"]')).toContainText(/還有 \\d+ 台未行動/);",
+    "expect((await snap(page)).activeUnit).toBe(before.activeUnit);",
+    "await expect(page.locator('[data-ui=\"confirm\"]')).toBeHidden();",
+    "await expect.poll(async () => await log.count()).toBeGreaterThan(n0);",
+    "expect(mid.round > before.round || mid.activeUnit !== before.activeUnit).toBe(true);",
+    "await expect.poll(async () => await log.count()).toBeGreaterThan(n1);",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:4",
+   "source": "e2e/battle.spec.ts",
+   "line": 113,
+   "case": "縮放：+ 放大、− 縮小、0 回自動貼合；設定存進 localStorage，重新載入後保留",
+   "original_assertions": [
+    "await expect.poll(() => cellWidth(page)).toBeGreaterThan(auto);",
+    "expect(await page.evaluate(() => localStorage.getItem(\"mecha-srpg.ui.zoom\"))).not.toBe(\"auto\");",
+    "await expect.poll(() => cellWidth(page)).toBeCloseTo(zoomed, 0);",
+    "await expect.poll(() => cellWidth(page)).toBeLessThan(zoomed);",
+    "await expect.poll(() => cellWidth(page)).toBeCloseTo(auto, 0);",
+    "await expect.poll(() => cellWidth(page)).toBeGreaterThan(auto);",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:5",
+   "source": "e2e/battle.spec.ts",
+   "line": 136,
+   "case": "跳過動畫：敵方回合播放中按 Esc，立刻跳到輪回我方",
+   "original_assertions": [
+    "await expect.poll(async () => (await snap(page)).busy !== null).toBe(true);",
+    "await expect(page.locator('[data-ui=\"commands\"] button[data-cmd=\"skip\"]')).toBeEnabled();",
+    "expect(after.busy).toBeNull();",
+    "expect(after.playerTurn || after.activeUnit === null).toBe(true);",
+    "await expect(page.locator('[data-ui=\"fx-layer\"] > *')).toHaveCount(0);",
+    "expect(await page.evaluate(() => localStorage.getItem(\"mecha-srpg.ui.anim\"))).toBe(\"fast\");",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:6",
+   "source": "e2e/battle.spec.ts",
+   "line": 155,
+   "case": "大地圖 160×160：快捷鍵與滾輪捲動可視區，只渲染可視區的格",
+   "original_assertions": [
+    "await expect(board).toBeVisible();",
+    "expect(cells).toBeGreaterThan(50);",
+    "expect(cells).toBeLessThan(160 * 160 / 4);",
+    "await expect.poll(async () => (await viewportPos(page)).x).toBeGreaterThan(p0.x);",
+    "await expect.poll(async () => (await viewportPos(page)).y).not.toBe(p1.y);",
+    "await expect(board.locator(`[data-x=\"${p2.x}\"][data-y=\"${p2.y}\"]`)).toHaveCount(1);",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:7",
+   "source": "e2e/battle.spec.ts",
+   "line": 176,
+   "case": "觀戰：?spectate=1&anim=off 載入後經 settle 回合或事件有前進、無頁面錯誤",
+   "original_assertions": [
+    "await expect(page.locator('[data-ui=\"board\"]')).toBeVisible();",
+    "expect(first.playerTurn).toBe(false);",
+    "expect(after.round > first.round || after.log.length > 0 || after.outcome !== null).toBe(true);",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:8",
+   "source": "e2e/battle.spec.ts",
+   "line": 188,
+   "case": "正式情境選單可進混合兵種並返回回收戰場",
+   "original_assertions": [
+    "await expect(select.locator(\"option\")).toHaveCount(3);",
+    "await expect(page).toHaveURL(/scenario=scenario%2Fcombined-arms-battlefield/u);",
+    "await expect(page.locator('[data-ui=\"topbar\"] h1')).toContainText(\"常規地面編組\");",
+    "await expect(page.locator('[data-ui=\"board\"] .unit-badge.side-self')).toHaveCount(5);",
+    "await expect(page.locator('[data-ui=\"topbar\"] h1')).toContainText(\"廢墟回收\");",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:9",
+   "source": "e2e/battle.spec.ts",
+   "line": 242,
+   "case": "正式default觀戰與node同seed命令、hash及逐單位真終局一致",
+   "original_assertions": [
+    "await expect(page.locator('[data-ui=\"topbar\"] h1')).toContainText(\"正面交戰・不可撤離\");",
+    "expect(audit.outcome).not.toBeNull();",
+    "expect(audit.outcome?.reason).toBe(\"eliminate\");",
+    "expect(audit.outcome).toEqual(expected.state.rt?.outcome);",
+    "expect(audit.round).toBe(expected.state.round);",
+    "expect(audit.commands).toEqual(expected.commands);",
+    "expect(audit.hash).toBe(expected.hash);",
+    "expect(audit.numeric).toEqual(numeric(expected.state));",
+    "expect(audit.retreatCount).toBe(0); expect(audit.ejectCount).toBe(0);",
+    "expect(audit.units.map(unit => unit.id).sort()).toEqual([...originals].sort());",
+    "expect(audit.units.find(unit => unit.id === id)?.status, id).toBe(expected.state.rt?.unitStatus[id]);",
+    "expect(audit.deathIds).toEqual(expected.state.log.events.filter(event => event.type === \"UnitDied\").map(event => String(event.payload.unit)));",
+    "await expect(page.locator('[data-ui=\"outcome\"]')).toBeVisible();",
+    "expect(errors).toEqual([]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "e2e/battle.spec:10-mouse",
+   "source": "e2e/battle.spec.ts",
+   "line": 327,
+   "case": "戰場安全拖曳：mouse、邊界反向、取消、縮放與輕點",
+   "original_assertions": [
+    "await expect(page.locator('[data-ui=\"commands\"] [data-cmd=\"move\"]')).toBeEnabled();",
+    "await expect.poll(() => page.evaluate(() => (window as unknown as { __battle: { peek(): { mode: { kind: string } } } }).__battle.peek().mode.kind)).toBe('move');",
+    "expect(point).not.toBeNull(); const { x, y } = point!;",
+    "expect(down?.trusted).toBe(true); expect(down?.pointerType).toBe('touch'); expect(moves.length).toBeGreaterThan(0);",
+    "expect(moves.every(e => e.trusted && e.pointerType === 'touch')).toBe(true);",
+    "await drag(-80); expect((await viewportPos(page)).x).toBeGreaterThan(before.x); expect(await audit()).toEqual(commands);",
+    "await drag(-65); expect(await audit()).toEqual(commands);",
+    "await drag(40, true); expect(await audit()).toEqual(commands);",
+    "expect((await viewportPos(page)).x).toBe(0);",
+    "await drag(60); expect((await viewportPos(page)).x).toBe(0);",
+    "await drag(60, false, true); expect((await viewportPos(page)).x).toBeGreaterThan(0);",
+    "await drag(-60); expect((await viewportPos(page)).x).toBeGreaterThan(0);",
+    "expect(cells).toBeGreaterThan(0); expect((await viewportPos(page)).x).toBe(start.x + cells);",
+    "expect(hit).not.toBeNull();",
+    "await expect.poll(() => page.evaluate(() => (window as unknown as { __panTapClicks: unknown[] }).__panTapClicks)).toEqual([{ trusted: true, ...hit!.at }]);",
+    "await expect.poll(() => page.evaluate(() => (window as unknown as { __battle: { peek(): { cursor: unknown } } }).__battle.peek().cursor)).toEqual(hit!.at);",
+    "expect(await audit()).toEqual(commands);",
+    "expect(swipe, '圖外非互動真hit、離窗邊40px且有180px可捲餘量').not.toBeNull();",
+    "expect(swipe!.y - 180).toBeGreaterThanOrEqual(40);",
+    "expect(pointers.some(event => event.type === 'pointerdown' && event.trusted && event.pointerType === 'touch')).toBe(true);",
+    "expect(moves.length).toBeGreaterThan(0); expect(moves.every(event => event.trusted && event.pointerType === 'touch')).toBe(true);",
+    "await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(swipe!.scroll);",
+    "expect(await page.evaluate(() => (window as unknown as { __battle: { peek(): { viewport: unknown } } }).__battle.peek().viewport)).toEqual(beforeViewport);",
+    "expect(await audit()).toEqual(commands);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "e2e/battle.spec:10-touch",
+   "source": "e2e/battle.spec.ts",
+   "line": 327,
+   "case": "戰場安全拖曳：touch、邊界反向、取消、縮放與輕點",
+   "original_assertions": [
+    "await expect(page.locator('[data-ui=\"commands\"] [data-cmd=\"move\"]')).toBeEnabled();",
+    "await expect.poll(() => page.evaluate(() => (window as unknown as { __battle: { peek(): { mode: { kind: string } } } }).__battle.peek().mode.kind)).toBe('move');",
+    "expect(point).not.toBeNull(); const { x, y } = point!;",
+    "expect(down?.trusted).toBe(true); expect(down?.pointerType).toBe('touch'); expect(moves.length).toBeGreaterThan(0);",
+    "expect(moves.every(e => e.trusted && e.pointerType === 'touch')).toBe(true);",
+    "await drag(-80); expect((await viewportPos(page)).x).toBeGreaterThan(before.x); expect(await audit()).toEqual(commands);",
+    "await drag(-65); expect(await audit()).toEqual(commands);",
+    "await drag(40, true); expect(await audit()).toEqual(commands);",
+    "expect((await viewportPos(page)).x).toBe(0);",
+    "await drag(60); expect((await viewportPos(page)).x).toBe(0);",
+    "await drag(60, false, true); expect((await viewportPos(page)).x).toBeGreaterThan(0);",
+    "await drag(-60); expect((await viewportPos(page)).x).toBeGreaterThan(0);",
+    "expect(cells).toBeGreaterThan(0); expect((await viewportPos(page)).x).toBe(start.x + cells);",
+    "expect(hit).not.toBeNull();",
+    "await expect.poll(() => page.evaluate(() => (window as unknown as { __panTapClicks: unknown[] }).__panTapClicks)).toEqual([{ trusted: true, ...hit!.at }]);",
+    "await expect.poll(() => page.evaluate(() => (window as unknown as { __battle: { peek(): { cursor: unknown } } }).__battle.peek().cursor)).toEqual(hit!.at);",
+    "expect(await audit()).toEqual(commands);",
+    "expect(swipe, '圖外非互動真hit、離窗邊40px且有180px可捲餘量').not.toBeNull();",
+    "expect(swipe!.y - 180).toBeGreaterThanOrEqual(40);",
+    "expect(pointers.some(event => event.type === 'pointerdown' && event.trusted && event.pointerType === 'touch')).toBe(true);",
+    "expect(moves.length).toBeGreaterThan(0); expect(moves.every(event => event.trusted && event.pointerType === 'touch')).toBe(true);",
+    "await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(swipe!.scroll);",
+    "expect(await page.evaluate(() => (window as unknown as { __battle: { peek(): { viewport: unknown } } }).__battle.peek().viewport)).toEqual(beforeViewport);",
+    "expect(await audit()).toEqual(commands);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "world/lords.test:11",
+   "source": "src/ops/world/lords.test.ts",
+   "line": 295,
+   "case": "UI：presence 公開標記不可點選／循環選取，確認迎戰後才送命令，auto 不迎戰",
+   "original_assertions": [
+    "assert.equal(marker.unit!.selectable, false); assert.equal(marker.unit!.status, \"presence\");",
+    "assert.equal(c.dispatch({ type: \"clickCell\", x: marker.x, y: marker.y }).selected!.id, selected);",
+    "assert.notEqual(c.dispatch({ type: \"nextUnit\" }).selected?.id, \"lord\");",
+    "assert.ok(option.enabled); assert.equal(session.state.rt!.unitStatus.lord, \"presence\");",
+    "assert.equal(c.dispatch(option.action).confirm?.action, \"engagePresence\");",
+    "assert.equal(session.state.rt!.unitStatus.lord, \"presence\");",
+    "assert.equal(session.state.rt!.unitStatus.lord, \"active\");",
+    "assert.equal(c.snapshot().cells.find(cell => cell.unit?.id === \"lord\")?.unit?.selectable, undefined);",
+    "assert.equal(auto.state.rt!.presences!.lord!.engaged, undefined);",
+    "assert.ok(!auto.commands.some(cmd => cmd.kind === \"engagePresence\"));"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/command-preferences.test:1",
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 8,
+   "case": "最近6筆去重移首；最愛8筆滿額不擅自取代，取消釘選不改最近",
+   "original_assertions": [
+    "assert.deepEqual(store.state.recent, [5,8,7,6,4,3].map(i => `ability:test/${i}`));",
+    "for (let i = 0; i < 8; i++) assert.equal(store.togglePin(`ability:test/${i}`), \"added\");",
+    "assert.equal(store.togglePin(\"move\"), \"full\");",
+    "assert.equal(store.state.favorites.length, 8);",
+    "assert.equal(store.togglePin(\"ability:test/0\"), \"removed\");",
+    "assert.deepEqual(store.state.recent, recent);"
+   ],
+   "native_tests": "preferences.gd: preferences/limits-and-order",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "dom/command-preferences.test:2",
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 20,
+   "case": "持久化隔離scope，重新掛載保留；只寫版本與id陣列",
+   "original_assertions": [
+    "assert.deepEqual(createCommandPreferenceStore(\"battle\", disk).state, { favorites: [\"end\"], recent: [\"move\"] });",
+    "assert.deepEqual(createCommandPreferenceStore(\"ops\", disk).state.recent, [\"tab:world\"]);",
+    "assert.deepEqual(Object.keys(JSON.parse(disk.getItem(PREFERENCE_KEY)!)).sort(), [\"battle\", \"ops\", \"version\"]);"
+   ],
+   "native_tests": "preferences.gd: preferences/scope-persistence",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "dom/command-preferences.test:3",
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 28,
+   "case": "storage讀寫及property getter拋錯仍能操作並通知；state不可外改",
+   "original_assertions": [
+    "assert.deepEqual(store.state.recent, [\"move\"]); assert.deepEqual(store.state.favorites, [\"standby\"]); assert.equal(calls, 2);",
+    "off(); store.record(\"defer\"); assert.equal(calls, 2); store.destroy();"
+   ],
+   "native_tests": "preferences.gd: preferences/storage-failure-snapshot",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Godot I/O reports null/false through adapter rather than JavaScript throwing property getters; tests injected failed writer and notification/snapshot invariants"
+  },
+  {
+   "id": "dom/command-preferences.test:4",
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 39,
+   "case": "空字串、損毀來源與錯誤版本在record後修復；惡意id與危險操作不進偏好",
+   "original_assertions": [
+    "assert.deepEqual(store.state, { recent: [], favorites: [] });",
+    "assert.deepEqual(createCommandPreferenceStore(\"battle\", disk).state, { recent: [\"move\"], favorites: [] });",
+    "assert.deepEqual(createCommandPreferenceStore(\"battle\", disk).state, { recent: [\"move\"], favorites: [\"end\"] });",
+    "assert.deepEqual(store.state.recent, [\"move\", \"end\"]);",
+    "assert.equal(store.togglePin(\"retreat\"), \"invalid\");",
+    "store.record(\"map:sail\"); assert.deepEqual(store.state.recent, [\"move\", \"end\"]);"
+   ],
+   "native_tests": "preferences.gd: preferences/invalid-data-and-dangerous-ids",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "dom/command-shortcuts.test:1",
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "line": 9,
+   "case": "戰鬥allowlist核對action、end仍走endTurn；busy/confirm/選部位不能啟用",
+   "original_assertions": [
+    "assert.deepEqual(battleShortcutCatalog(s).map(c => c.id), [\"move\", \"ability:a\", \"end\"]);",
+    "assert.equal(battleShortcutForAction(s, { type: \"abilitySlot\", n: 1 }), \"ability:a\");",
+    "assert.equal(battleShortcutForAction(s, { type: \"endTurn\" }), \"end\");",
+    "assert.equal(battleShortcutForAction(s, { type: \"eject\" }), null);",
+    "s.confirm = { action: \"endTurn\", text: \"確認\" }; assert.ok(battleShortcutCatalog(s).every(c => !c.enabled));",
+    "s.confirm = null; s.busy = { kind: \"ai\", actor: null, name: null }; assert.equal(battleShortcutForAction(s, { type: \"beginMove\" }), null);",
+    "assert.equal(battleShortcutForAction(s, { type: \"abilitySlot\", n: 1 }), null);"
+   ],
+   "native_tests": "preferences.gd: shortcuts/action-allowlist-and-blockers",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "dom/command-shortcuts.test:2",
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "line": 26,
+   "case": "營運只取當前分頁導航／安全世界動作，prompt禁用",
+   "original_assertions": [
+    "assert.ok(opsShortcutCatalog(s).every(c => c.action.type !== \"cmd\"));",
+    "assert.ok(opsShortcutCatalog(s).every(c => !c.enabled));"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/command-shortcuts.test:3",
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "line": 32,
+   "case": "釘選不執行或記最近；live catalog重解、缺席保留取消、額滿可讀",
+   "original_assertions": [
+    "assert.deepEqual(store.state.favorites, [\"move\"]); assert.deepEqual(store.state.recent, []); assert.deepEqual(sent, []);",
+    "assert.equal(root.querySelector(\"img\"), null);",
+    "catalog = [{ id: \"move\", label: \"移動\", enabled: false, reason: \"敵方回合\" }]; old.click(); assert.deepEqual(sent, []);",
+    "catalog = []; panel.render(); assert.match(root.textContent!, /目前無此操作/);",
+    "root.querySelector<HappyButton>(\".shortcut-pin\")!.click(); assert.deepEqual(store.state.favorites, []);",
+    "assert.match(root.querySelector('[role=\"status\"]')!.textContent!, /已滿 8 項/);",
+    "assert.deepEqual(sent, []);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/grid-view.test:1",
+   "source": "src/ui-adapter/dom/grid-view.test.ts",
+   "line": 6,
+   "case": "18×21 真平移只搬動與重畫進出邊界，保留重疊格及委派事件",
+   "original_assertions": [
+    "assert.equal(painted.length, edge);",
+    "assert.equal(records.filter(record => record.target === root && record.type === \"childList\").length, edge * 2);",
+    "assert.ok(records.length <= edge * 8, `平移 mutation 過量：${records.length}`);",
+    "assert.equal(root.querySelector('[data-x=\"10\"][data-y=\"10\"]'), overlap);",
+    "assert.deepEqual(Array.from(root.children, node => node.textContent), Array.from({ length: 18 * 21 }, (_, i) =>",
+    "assert.equal(hit, String(source.viewport.x));"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/grid-view.test:2",
+   "source": "src/ui-adapter/dom/grid-view.test.ts",
+   "line": 39,
+   "case": "dirty 格、全圖內容切換、大跳轉與可視區尺寸變化均正確重畫",
+   "original_assertions": [
+    "assert.equal(root.children[1], retained);",
+    "assert.equal(retained!.className, revision);",
+    "assert.equal(retained!.getAttribute(\"data-age\"), null);",
+    "assert.equal(root.children[0]!.textContent, \"old\");",
+    "assert.ok(Array.from(root.children).every(node => node.textContent === revision));",
+    "Array.from(root.children).forEach((node, i) => assert.equal(node, beforeJump[i]));",
+    "assert.equal(root.firstElementChild!.getAttribute(\"data-x\"), \"100\");",
+    "assert.equal(root.children.length, 6);",
+    "assert.deepEqual(Array.from(root.children, node => [node.getAttribute(\"data-x\"), node.getAttribute(\"data-y\")]),",
+    "assert.equal(root.children.length, 4);",
+    "assert.equal(root.lastElementChild!.getAttribute(\"data-x\"), \"104\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/input.test:1",
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 22,
+   "case": "點格傳出絕對座標的 clickCell",
+   "original_assertions": [
+    "assert.deepEqual(actions, [{ type: \"clickCell\", x: 12, y: 18 }]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/input.test:2",
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 29,
+   "case": "點指令按鈕傳出對應 action",
+   "original_assertions": [
+    "assert.deepEqual(actions, [{ type: \"endTurn\" }]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/input.test:3",
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 36,
+   "case": "按 e 呼叫 onKey，回 true 時阻止預設行為",
+   "original_assertions": [
+    "assert.deepEqual(keys, [{ key: \"e\", ctrlKey: false, altKey: false, shiftKey: false }]);",
+    "assert.equal(event.defaultPrevented, true);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/input.test:4",
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 44,
+   "case": "input 有焦點時不攔截快捷鍵",
+   "original_assertions": [
+    "assert.deepEqual(keys, []);",
+    "assert.equal(event.defaultPrevented, false);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/input.test:5",
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 55,
+   "case": "滾輪傳出 scroll，Shift 改為水平捲動",
+   "original_assertions": [
+    "assert.deepEqual(actions, [{ type: \"scroll\", dx: 0, dy: 3 }, { type: \"scroll\", dx: -3, dy: 0 }]);",
+    "assert.equal(vertical.defaultPrevented, true);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/integration.test:1",
+   "source": "src/ui-adapter/dom/integration.test.ts",
+   "line": 9,
+   "case": "鍵盤快捷鍵經 keymap → controller → DOM：M 顯示可達格、Esc 取消、E（確認）結束回合、K 跳過演出",
+   "original_assertions": [
+    "assert.equal(errors.length, 0);",
+    "assert.ok(root.querySelector('button[data-cmd=\"end\"] kbd')?.textContent?.match(/E/i), \"結束回合按鈕標 E\");",
+    "assert.equal(press(\"m\"), true);",
+    "assert.equal(controller.snapshot().mode.kind, \"move\", \"M 進移動模式\");",
+    "assert.ok(root.querySelectorAll(\".highlight-reach\").length > 0, \"M 之後有可達格高亮\");",
+    "assert.equal(controller.snapshot().mode.kind, \"idle\", \"Esc 取消移動模式\");",
+    "assert.equal(press(\"e\"), true);",
+    "assert.ok(root.querySelector('[data-ui=\"confirm\"]')?.textContent?.includes(\"未行動\"), \"確認框寫未行動台數\");",
+    "assert.equal(after.busy, null, \"跳過後不在播放中\");",
+    "assert.ok(root.querySelectorAll('[data-ui=\"log\"] li').length > before, \"E 之後戰鬥記錄變多\");",
+    "assert.ok(after.activeUnit !== actor || after.outcome !== null || after.round > 1, \"E 之後換人行動\");",
+    "assert.equal(press(\"F12\"), false, \"未綁定的鍵不攔\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/map-drag.test:1",
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "line": 16,
+   "case": "閾值以起點距離判斷；微抖輕點保留，拖後吞click/dblclick但下一次輕點恢復",
+   "original_assertions": [
+    "f.pointer('pointerup', 0); f.click(); assert.equal(f.clicks(), 1); assert.deepEqual(f.moves, []);",
+    "f.pointer('pointerdown', 0); f.pointer('pointermove', 8); assert.equal(f.drag.active, true);",
+    "assert.deepEqual(f.moves, [[12, 19]]); f.click(); f.click('dblclick'); assert.equal(f.clicks(), 1);",
+    "f.click('click', 0); assert.equal(f.clicks(), 2);",
+    "f.pointer('pointerdown', 0); f.pointer('pointerup', 0); f.click(); assert.equal(f.clicks(), 3);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/map-drag.test:2",
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "line": 28,
+   "case": "cancel、多指、未capture離開與外部取消均清理，控制不啟動手勢",
+   "original_assertions": [
+    "f.pointer('pointerdown', 0); f.pointer('pointermove', 30); f.pointer('pointercancel', 30); assert.equal(f.drag.active, false); f.click(); assert.equal(f.clicks(), 0);",
+    "f.pointer('pointerdown', 0); f.pointer('pointerdown', 10, 0, 2); f.pointer('pointerup', 0); f.click(); assert.equal(f.clicks(), 0);",
+    "f.pointer('pointerup', 10, 0, 2); f.pointer('pointerdown', 0); f.pointer('pointerup', 0); f.click(); assert.equal(f.clicks(), 1);",
+    "f.pointer('pointerdown', 0); f.pointer('pointerleave', 0, 0, 1, f.surface); assert.equal(f.drag.active, false);",
+    "f.pointer('pointerup', 0); f.pointer('pointerdown', 0); f.drag.cancel(); assert.equal(f.drag.active, false); f.pointer('pointerup', 0);",
+    "const button = f.win.document.createElement('button'); f.surface.append(button); f.pointer('pointerdown', 0, 0, 1, button); assert.equal(f.drag.active, false);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/map-drag.test:3",
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "line": 40,
+   "case": "邊界clamp後同一手勢立即反向，不累積越界距離",
+   "original_assertions": [
+    "try { send('pointerdown', 0); send('pointermove', 120); assert.equal(x, 0); send('pointermove', 96); assert.equal(x, 1); }"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:1",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 20,
+   "case": "格數等於 viewport 面積且座標為絕對座標",
+   "original_assertions": [
+    "assert.equal(cells.length, 30 * 20);",
+    "assert.equal(cells[0]!.getAttribute(\"data-x\"), \"12\");",
+    "assert.equal(cells[0]!.getAttribute(\"data-y\"), \"18\");",
+    "assert.equal(cells[599]!.getAttribute(\"data-x\"), \"41\");",
+    "assert.equal(cells[599]!.getAttribute(\"data-y\"), \"37\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:2",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 30,
+   "case": "格子顯示地形色與單位徽章 label、side class",
+   "original_assertions": [
+    "assert.equal(cell.style.backgroundColor, \"#334455\");",
+    "assert.equal(cell.querySelector(\".terrain-glyph\")!.textContent, \"·\");",
+    "assert.equal(cell.querySelector(\".unit-badge.side-self\")!.textContent, \"蒼鷹\");",
+    "assert.match(cell.title, /平原.*蒼鷹一號/);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:3",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 39,
+   "case": "dirty 只更新指定格並重用其他格與子節點",
+   "original_assertions": [
+    "assert.equal(root.querySelector('[data-x=\"12\"][data-y=\"18\"]'), first);",
+    "assert.notEqual(first.firstChild, oldGlyph);",
+    "assert.equal(first.querySelector(\".terrain-glyph\")!.textContent, \"山\");",
+    "assert.equal(root.querySelector('[data-x=\"13\"][data-y=\"18\"]'), second);",
+    "assert.equal(second.firstChild, untouchedGlyph);",
+    "assert.equal(second.textContent, \"·\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:4",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 57,
+   "case": "viewport 移動後重用格節點並更新絕對座標",
+   "original_assertions": [
+    "assert.equal(root.querySelector('[data-ui=\"board\"]')!.firstChild, first);",
+    "assert.equal(root.querySelector('[data-x=\"70\"][data-y=\"80\"]'), first);",
+    "assert.equal(root.querySelector('[data-x=\"12\"][data-y=\"18\"]'), null);",
+    "assert.equal(root.querySelector('[data-ui=\"viewport-pos\"]')!.textContent, \"70,80\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:5",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 67,
+   "case": "指令顯示 data-cmd、快捷鍵、disabled 與含 reason 的 tooltip",
+   "original_assertions": [
+    "assert.equal(move.querySelector(\"kbd\")!.textContent, \"M\");",
+    "assert.ok(move.classList.contains(\"active\"));",
+    "assert.equal(move.hasAttribute(\"disabled\"), false);",
+    "assert.equal(ability.hasAttribute(\"disabled\"), true);",
+    "assert.match(ability.getAttribute(\"title\")!, /能源不足/);",
+    "assert.equal(ability.getAttribute(\"data-tip\"), ability.getAttribute(\"title\"));",
+    "assert.equal(tooltip.hasAttribute(\"hidden\"), false);",
+    "assert.equal(tooltip.textContent, ability.getAttribute(\"title\"));"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:6",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 83,
+   "case": "獨立部位面板未知 hp 顯示問號",
+   "original_assertions": [
+    "assert.match(unit.textContent, /core ？ \\/ 40/);",
+    "assert.match(operator.textContent, /主駕：林霧.*士氣 穩定/);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:7",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 91,
+   "case": "戰鬥記錄行數與 kind 對應快照且新行在下",
+   "original_assertions": [
+    "assert.equal(lines.length, 2);",
+    "assert.equal(lines[0]!.getAttribute(\"data-kind\"), \"turn\");",
+    "assert.equal(lines[1]!.getAttribute(\"data-kind\"), \"damage\");",
+    "assert.equal(lines[1]!.textContent, \"蒼鷹受到傷害\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:8",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 100,
+   "case": "結算面板依 outcome 顯示結語",
+   "original_assertions": [
+    "assert.equal(panel.hasAttribute(\"hidden\"), true);",
+    "assert.equal(panel.hasAttribute(\"hidden\"), false);",
+    "assert.equal(panel.textContent, \"我方勝利\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:9",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 110,
+   "case": "showHelp 顯示 keyHints 表與 kbd",
+   "original_assertions": [
+    "assert.equal(help.hasAttribute(\"hidden\"), true);",
+    "assert.equal(help.hasAttribute(\"hidden\"), false);",
+    "assert.equal(help.querySelector(\"table th\")!.textContent, \"結束回合\");",
+    "assert.equal(help.querySelector(\"table kbd\")!.textContent, \"e\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:10",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 121,
+   "case": "B02／B04／B06：單位卡與格子呈現 VM 提供的中文資料",
+   "original_assertions": [
+    "assert.match(panel, /古代機 · 潮行/); assert.match(panel, /怪獸家族：菌絲/);",
+    "assert.match(panel, /蛻皮/); assert.match(panel, /育幼/); assert.match(panel, /並非當下攻擊意圖/);",
+    "assert.match(panel, /部位功能：移動/); assert.match(panel, /插槽 1：潮行足 · 能力：踏潮/);",
+    "assert.match(cell.getAttribute(\"data-tip\")!, /地形基礎通行（潮行）：成本 1/);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:11",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 137,
+   "case": "K2：在場棋盤標記與查看卡說明、潮懼光環及灰鈕原因",
+   "original_assertions": [
+    "assert.equal(root.querySelector(\".unit-badge.status-presence .presence-marker\")!.textContent, \"在場\");",
+    "assert.match(root.querySelector('[data-ui=\"inspect\"]')!.textContent!, /不可交戰.*不能攻擊或捕捉/);",
+    "assert.match(root.querySelector('[data-ui=\"inspect\"]')!.textContent!, /滅港潮懼.*全場敵我/);",
+    "assert.equal(button.hasAttribute(\"disabled\"), true);",
+    "assert.match(button.parentElement!.getAttribute(\"data-tip\")!, /此戰場不可主動迎戰/);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:12",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 157,
+   "case": "地物HP與各類回收標記有可讀提示",
+   "original_assertions": [
+    "assert.match(cell.title, /HP 25\\/60/u);",
+    "assert.match(cell.title, /燕鷗殘骸.*metal \\+2/u);",
+    "assert.equal(cell.querySelector(\".feature-marker\")?.textContent, \"HP 25\");",
+    "assert.equal(cell.querySelector(\".object-marker\")?.textContent, \"骸\");"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:13",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 170,
+   "case": "部位選單顯示命中率、防護、功能、後果與幾何因素",
+   "original_assertions": [
+    "assert.ok(root.querySelector('[data-ui=\"parts\"] [data-ui=\"part-picker\"]'));",
+    "assert.equal(root.querySelector('.battle-field [data-ui=\"part-picker\"]'), null);",
+    "assert.match(ordinary.textContent ?? \"\", /100% 必中/u);",
+    "assert.match(arm.textContent ?? \"\", /62\\.3% 命中/u);",
+    "assert.match(arm.textContent ?? \"\", /外甲 12\\/30/u);",
+    "assert.match(arm.textContent ?? \"\", /失去能力：機砲/u);",
+    "assert.match(arm.textContent ?? \"\", /露出半徑 0\\.5/u);",
+    "assert.match(arm.textContent ?? \"\", /命中後盾擋承傷.*剩餘 2 次/u);",
+    "assert.match(arm.textContent ?? \"\", /主命中左臂.*70%/u);",
+    "assert.match(arm.textContent ?? \"\", /需打穿前部位/u);",
+    "assert.match(root.querySelector('[data-part-n=\"3\"]')!.textContent ?? \"\", /結構 ？\\/40/u);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:14",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 193,
+   "case": "我方單位面板清楚顯本回合移動剩餘、上限與已花",
+   "original_assertions": [
+    "assert.ok(snapshot.selected);",
+    "assert.match(panel.textContent ?? \"\", /本回合移動剩 2／上限 4 · 已花 2/u);",
+    "assert.match(panel.textContent ?? \"\", /負載 8／容量 8/u);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:15",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 203,
+   "case": "結構未知格顯空心標記，血量獨立且部位區常駐",
+   "original_assertions": [
+    "assert.ok(cell.querySelector(\".cell-hp.unknown\"));",
+    "assert.equal(cell.querySelector(\".structure-unknown\")?.textContent, \"？\");",
+    "assert.ok(cell.querySelector(\".cell-blood\"));",
+    "assert.match(cell.getAttribute(\"title\") ?? \"\", /結構完整度：未知/u);",
+    "assert.match(cell.getAttribute(\"title\") ?? \"\", /血量 45\\/100/u);",
+    "assert.ok(root.querySelector('.battle-sidebar [data-ui=\"parts\"]'));",
+    "assert.equal(root.querySelector('[data-ui=\"unit\"] .meter-row')?.textContent?.includes(\"core\"), false);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:16",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 219,
+   "case": "操作者摘要預設收合原因與非AP人物池，主要資源和AP常駐",
+   "original_assertions": [
+    "assert.ok(snapshot.selected);",
+    "assert.equal(details.hasAttribute(\"open\"), false);",
+    "assert.match(details.textContent ?? \"\", /腿傷與負載原因/u);",
+    "assert.match(details.textContent ?? \"\", /疲勞 12/u);",
+    "assert.match(resources, /行動點 7/u); assert.match(resources, /能源 8/u);",
+    "assert.equal(/疲勞/u.test(resources), false);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:17",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 235,
+   "case": "已知血量25%即使結構100%也顯瀕危，無blood不造流血提示",
+   "original_assertions": [
+    "assert.ok(cell.classList.contains(\"blood-critical\"));",
+    "assert.equal(cell.querySelector(\".cell-blood\")?.textContent, \"危\");",
+    "assert.match(cell.getAttribute(\"title\") ?? \"\", /結構完整度：100%/u);",
+    "assert.match(cell.getAttribute(\"title\") ?? \"\", /瀕危.*流血中/u);",
+    "assert.equal(cell.classList.contains(\"blood-critical\"), true, \"正好30%及非零min仍須警示\");",
+    "assert.equal(cell.classList.contains(\"blood-critical\"), false, \"非vital池不造危重\");",
+    "assert.equal(cell.querySelector(\".cell-blood\"), null);",
+    "assert.equal(cell.classList.contains(\"blood-critical\"), false);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:18",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 255,
+   "case": "戰鬥目標共用頂區：保留實際數字與我方結果，無任務時隱藏",
+   "original_assertions": [
+    "assert.equal(mission.hasAttribute(\"hidden\"), true);",
+    "assert.equal(mission.hasAttribute(\"hidden\"), false);",
+    "assert.equal(mission.getAttribute(\"aria-label\"), \"戰鬥目標\");",
+    "assert.deepEqual(lines, [\"勝利條件：存活至第 5 輪\",",
+    "assert.equal(rules.open, true, \"戰鬥重繪保留原生展開狀態\");",
+    "assert.match(rules.textContent!, /第 8 輪結束，未達目標則平局/);",
+    "assert.equal(mission.hasAttribute(\"hidden\"), true);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "dom/render.test:19",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 286,
+   "case": "出口與目標：正式快照四種配置的標記、title、tooltip 與 aria 語義一致",
+   "original_assertions": [
+    "assert.equal(exit.querySelector(\".exit-marker\")?.textContent ?? null, explicit ? \"出口\" : noRetreat ? null : \"撤離點\");",
+    "assert.equal(boundary.querySelector(\".exit-marker\")?.textContent ?? null, !explicit && !noRetreat ? \"撤離點\" : null);",
+    "assert.equal(exit.getAttribute(\"data-tip\"), title);",
+    "assert.equal(exit.getAttribute(\"aria-label\"), `0,2 ${title}`);",
+    "assert.match(line.textContent!, explicit ? /抵達明列出口格/ : noRetreat ? /無明列出口且禁止撤離.*無法達成/ : /邊界撤離點使用「撤離」.*僅抵達邊界不算完成/);",
+    "if (explicit) assert.match(title, noRetreat ? /明列出口：本場禁止撤離/ : /明列出口：.*使用「撤離」/);",
+    "else if (!noRetreat) assert.match(title, /邊界撤離點：.*須使用「撤離」.*僅抵達邊界不算完成/);",
+    "else assert.doesNotMatch(title, /明列出口|邊界撤離點/);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/render.test:20",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 312,
+   "case": "出口：舊快照未帶 kind 仍呈明列出口",
+   "original_assertions": [
+    "assert.equal(cell.querySelector(\".exit-marker\")!.textContent, \"出口\");",
+    "assert.match(cell.getAttribute(\"title\")!, /明列出口：.*使用「撤離」/);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/uifix.test:1",
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 24,
+   "case": "縮放後錨格留在可視區內並維持相對位置",
+   "original_assertions": [
+    "assert.ok(at.x >= origin.x && at.x < origin.x + next.w);",
+    "assert.ok(at.y >= origin.y && at.y < origin.y + next.h);",
+    "assert.ok(Math.abs((at.x - old.x + .5) / old.w * next.w - (at.x - origin.x + .5)) <= 1);",
+    "assert.ok(Math.abs((at.y - old.y + .5) / old.h * next.h - (at.y - origin.y + .5)) <= 1);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/uifix.test:2",
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 35,
+   "case": "Ctrl 滾輪改格大小並回報設定，一般滾輪仍捲動",
+   "original_assertions": [
+    "assert.equal(event.defaultPrevented, true);",
+    "assert.deepEqual(actions, []);",
+    "assert.equal(board.getAttribute(\"style\")!.includes(\"--cell-size: 40px\"), true);",
+    "assert.deepEqual(settings, [{ anim: \"on\", zoom: 40 }]);",
+    "assert.deepEqual(actions, [{ type: \"scroll\", dx: 0, dy: 3 }]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/uifix.test:3",
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 49,
+   "case": "confirm 顯示文字，確定與取消分別送 endTurn 與 cancel",
+   "original_assertions": [
+    "assert.equal(panel.getAttribute(\"role\"), \"alertdialog\");",
+    "assert.equal(panel.hasAttribute(\"hidden\"), false);",
+    "assert.match(panel.textContent, /還有 2 台未行動/);",
+    "assert.deepEqual(actions, [{ type: \"endTurn\" }, { type: \"cancel\" }]);",
+    "assert.equal(panel.hasAttribute(\"hidden\"), true);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/uifix.test:4",
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 64,
+   "case": "fx path 與 float 進疊層，同 id 不重播，epoch 改變與 skip 清空計時器",
+   "original_assertions": [
+    "assert.ok(path.querySelector(\"path[marker-end]\"));",
+    "assert.match(layer.querySelector('[data-fx-kind=\"float\"]')!.textContent, /左臂 −12/);",
+    "assert.ok(view.fxBusyMs() > 900);",
+    "assert.equal(layer.children.length, 2);",
+    "assert.equal(layer.querySelector('[data-fx-kind=\"path\"]'), path);",
+    "assert.equal(layer.children.length, 0);",
+    "assert.equal(view.fxBusyMs(), 0);",
+    "assert.equal(layer.children.length, 0, \"跳過後相同 id 不重播\");",
+    "assert.equal(layer.children.length, 1);",
+    "assert.equal(layer.children.length, 0);",
+    "assert.equal(view.fxBusyMs(), 0);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "dom/uifix.test:5",
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 93,
+   "case": "格內裝飾在按下與放開間hover重繪，仍只派一個正常格子click",
+   "original_assertions": [
+    "assert.equal(actions.filter(action => action.type === \"hoverCell\").length, 1);",
+    "assert.deepEqual(actions.filter(action => action.type === \"clickCell\"), [{ type: \"clickCell\", x: 12, y: 18 }]);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "vm/boundary.test:1",
+   "source": "src/ui-adapter/vm/boundary.test.ts",
+   "line": 31,
+   "case": "boundary 自測：rules／ai 的 import、import type、export from 會被擋，sim 放行",
+   "original_assertions": [
+    "assert.equal(violations(file, line).length, 1, line);",
+    "assert.deepEqual(violations(file, `import { createSession } from \"${up}sim/session.ts\";`), []);",
+    "assert.deepEqual(violations(file, `import type { Id } from \"${up}core/ids.ts\";`), []);",
+    "assert.equal(violations(file, `import {\\n  a,\\n  b,\\n} from \"${up}rules/index.ts\";`).length, 1, \"多行 import\");"
+   ],
+   "native_tests": "boundary.gd: boundary/negative-positive",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "GDScript load/preload replaces ESM import syntax; same forbidden dependency boundary"
+  },
+  {
+   "id": "vm/boundary.test:2",
+   "source": "src/ui-adapter/vm/boundary.test.ts",
+   "line": 42,
+   "case": "boundary：src/ui-adapter/**/*.ts 不 import src/rules、src/ai",
+   "original_assertions": [
+    "assert.ok(files.length > 10, \"應掃到 ui-adapter 的檔案\");",
+    "assert.deepEqual(bad, []);"
+   ],
+   "native_tests": "boundary.gd: boundary/all-native-ui",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "GDScript load/preload replaces ESM import syntax; same forbidden dependency boundary"
+  },
+  {
+   "id": "vm/controller.test:1",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 13,
+   "case": "controller：移動模式高亮可達格，點格移動",
+   "original_assertions": [
+    "assert.equal(snapshot.mode.kind, \"move\"); assert.ok(cell);",
+    "assert.deepEqual(c.session.state.units[actor]!.pos, { x: cell.x, y: cell.y });",
+    "assert.equal(after.mode.kind, \"idle\"); assert.equal(after.message, null);"
+   ],
+   "native_tests": "commands.gd: controller/move",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:2",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 21,
+   "case": "controller：能力目標模式點合法目標產生命中或未命中文字",
+   "original_assertions": [
+    "assert.equal(targeting.mode.kind, \"target\");",
+    "assert.equal(targeting.cells.find(cell => cell.x === 3 && cell.y === 2)?.highlight, \"target\");",
+    "assert.equal(picked.mode.kind, \"part\");",
+    "assert.ok(ordinary.enabled);",
+    "assert.equal(result.message, null);",
+    "assert.equal(result.mode.kind, \"idle\");",
+    "assert.equal(c.session.commands.length, before + 1);",
+    "assert.ok(command.kind === \"useAbility\");",
+    "assert.equal(command.target?.unit, \"enemy-0\"); assert.equal(command.target?.part, undefined);",
+    "assert.ok(result.log.some(line => (line.kind === \"hit\" || line.kind === \"miss\") && /命中/u.test(line.text)));",
+    "assert.ok(result.commands.every(cmd => !cmd.key || cmd.tooltip.endsWith(`快捷鍵：${cmd.key}`)));"
+   ],
+   "native_tests": "parts.gd: controller/target-click-ordinary-shot",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:3",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 47,
+   "case": "controller：拒絕指令顯示原因並保留模式",
+   "original_assertions": [
+    "assert.ok(snapshot.message); assert.equal(snapshot.mode.kind, \"move\");"
+   ],
+   "native_tests": "commands.gd: controller/rejection-retains-mode",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:4",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 53,
+   "case": "controller：E 與 endTurn 結果相同",
+   "original_assertions": [
+    "assert.deepEqual(a.key({ key: \"e\" }), b.dispatch({ type: \"endTurn\" }));",
+    "assert.equal(hashLog(a.session.state.log), hashLog(b.session.state.log));",
+    "assert.equal(a.key({ key: \"F12\" }), null);"
+   ],
+   "native_tests": "commands.gd: controller/e-key-equals-action",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/controller.test:5",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 59,
+   "case": "controller：游標移出視窗自動捲動並標全重畫",
+   "original_assertions": [
+    "assert.equal(snapshot.dirty, \"all\");",
+    "assert.ok(snapshot.cursor.x >= snapshot.viewport.x && snapshot.cursor.x < snapshot.viewport.x + snapshot.viewport.w);",
+    "assert.ok(snapshot.cursor.y >= snapshot.viewport.y && snapshot.cursor.y < snapshot.viewport.y + snapshot.viewport.h);",
+    "assert.equal(snapshot.cells.length, 40 * 25);"
+   ],
+   "native_tests": "viewport.gd: controller/cursor-scroll-160",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/controller.test:6",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 68,
+   "case": "controller：只靠 dispatch 玩到結局或三十輪",
+   "original_assertions": [
+    "assert.ok(++steps <= 200);",
+    "assert.ok(snapshot.outcome || snapshot.round >= 30);",
+    "if (snapshot.outcome) { assert.match(snapshot.outcome.text, /戰鬥結束/u); assert.ok(snapshot.commands.every(c => !c.enabled)); }"
+   ],
+   "native_tests": "full_loop.gd: controller/full-dispatch-to-outcome-or-round30",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/controller.test:7",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 86,
+   "case": "controller：一般攻擊可點地物，回收拒絕保留狀態",
+   "original_assertions": [
+    "assert.equal(after.message, null);",
+    "assert.ok(s.map.featureHp[`${at.x},${at.y}`]! < 60);",
+    "assert.deepEqual(c.session.commands.findLast(cmd => cmd.kind === \"useAbility\")?.target, { cell: at });",
+    "assert.ok(rejected.message);",
+    "assert.equal(JSON.stringify(s), before);"
+   ],
+   "native_tests": "battlefield.gd: controller/feature-attack-and-rejected-recovery",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:8",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 101,
+   "case": "controller：物件收益與地物HP可查看，遠距回收清楚禁用",
+   "original_assertions": [
+    "assert.match(snapshot.inspect.objects?.[0]?.note ?? \"\", /metal \\+2/u);",
+    "assert.equal(command?.enabled, false);",
+    "assert.match(command?.reason ?? \"\", /射程/u);",
+    "assert.match(command?.tooltip ?? \"\", /AP 1/u);"
+   ],
+   "native_tests": "battlefield.gd: controller/object-yield-and-range",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/controller.test:9",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 112,
+   "case": "controller：補給滿池拒絕不扣AP，成功回收後格標記及按鈕消失",
+   "original_assertions": [
+    "assert.ok(denied.message); assert.equal(JSON.stringify(s), before);",
+    "assert.equal(result.message, null);",
+    "assert.equal(u.pools.charge!.cur, 30);",
+    "assert.equal(result.cells.find(cell => cell.x === u.pos.x && cell.y === u.pos.y)?.objects?.length, 0);",
+    "assert.equal(result.commands.some(cmd => cmd.id === \"interact:supply-ui\"), false);",
+    "assert.equal(JSON.stringify(s), after);"
+   ],
+   "native_tests": "battlefield.gd: controller/resupply-state-and-disappearance",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:10",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 131,
+   "case": "controller：不可撤離情境標題明示正面交戰，一般情境保留原名",
+   "original_assertions": [
+    "assert.equal(controllerForScenario(db, definition.id, 1).snapshot().title, `${definition.name} · 正面交戰・不可撤離`);",
+    "assert.equal(controllerForScenario(db, ordinary.id, 1).snapshot().title, ordinary.name);",
+    "assert.equal(definition.name, \"白手套的索債戰書\");"
+   ],
+   "native_tests": "commands.gd: controller/scenario-title",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/controller.test:11",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 139,
+   "case": "controller：普通與部位命中率沿原預覽，防護遵循已知快照",
+   "original_assertions": [
+    "assert.ok(ability);",
+    "assert.equal(snapshot.mode.kind, \"part\");",
+    "assert.equal(snapshot.partsUnit?.id, enemy.id);",
+    "assert.equal(snapshot.activeUnit, actor);",
+    "assert.equal(hover.partsUnit?.id, enemy.id, \"瞄準時空格hover不得換部位對象\");",
+    "assert.equal(c.session.commands.length, count, \"非法部位編號不得送入戰鬥\");",
+    "assert.equal(c.session.activeUnit(), actor);",
+    "assert.ok(snapshot.mode.options.some(o => o.part === null));",
+    "assert.equal(option.chance, event?.payload.chance);",
+    "assert.match(option.aimNote, /露出半徑.*誤差圓/u);",
+    "assert.ok(option.protection.length);",
+    "assert.ok(ordinary.hitNotes?.some(note => note.includes(\"不代表全部受傷\")));",
+    "assert.ok(part.hitNotes?.some(note => note.includes(\"主命中\")));",
+    "assert.equal(last.chance, null);",
+    "assert.match(last.aimNote, /未知/u);",
+    "assert.deepEqual(c.vm.partTargetDetails(actor, ability, enemy.id, part.part).protection, last.protection);"
+   ],
+   "native_tests": "parts.gd: controller/part-preview-and-known-protection",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/controller.test:12",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 179,
+   "case": "回收戰場支援彈正常選能力再點牆一次即扣AP並拆牆，無第二確認",
+   "original_assertions": [
+    "assert.ok(c.session.query.abilitiesOf(s, actor).includes(ability.id));",
+    "assert.equal(c.dispatch({ type: \"beginAbility\", ability: ability.id }).mode.kind, \"target\");",
+    "assert.equal(result.mode.kind, \"idle\"); assert.equal(result.message, null);",
+    "assert.equal(s.map.featureHp[\"4,3\"], 40);",
+    "assert.equal(s.persons[pid]!.pools.ap!.cur, ap - 2);",
+    "assert.equal(c.session.commands.length, before + 1);"
+   ],
+   "native_tests": "battlefield.gd: controller/official-support-fire-one-click",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:13",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 193,
+   "case": "controller：任務依runtime列出真目標、陣營後果與數值，未知敵人不洩名",
+   "original_assertions": [
+    "assert.deepEqual(mission.objectives.map(o => o.effect), [\"win\", \"continue\", \"lose\"]);",
+    "assert.equal(mission.objectives[0]!.text, \"存活至第 3 輪輪末\");",
+    "assert.match(mission.objectives[1]!.text, /指定目標/);",
+    "assert.ok(!JSON.stringify(mission).includes(enemy.id));",
+    "assert.ok(!JSON.stringify(mission).includes(enemy.frame));",
+    "assert.match(mission.objectives[2]!.text, /1,2.*2 輪/);",
+    "assert.ok(!JSON.stringify(mission).includes(\"987\"), \"敵方私有目標不得公開\");",
+    "assert.equal(mission.retreat, \"本場禁止撤離。\");",
+    "assert.match(mission.timeout!, /12.*平局/);",
+    "assert.match(c.snapshot().mission!.objectives[0]!.text, /擊敗或擊退所有敵軍/);"
+   ],
+   "native_tests": "commands.gd: controller/runtime-mission-private-target",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:14",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 218,
+   "case": "controller：空目標沿用各陣營預設殲滅，撤離文字依實際出口與時限",
+   "original_assertions": [
+    "assert.equal(mission.objectives.length, 1);",
+    "assert.ok(mission.objectives.every(o => o.effect === \"win\" && o.text.includes(\"擊敗或擊退所有敵軍\")));",
+    "assert.match(mission.retreat, /每台.*地圖邊界撤離點.*使用「撤離」.*完成任務依本場目標判定/);",
+    "assert.equal(mission.timeout, null);",
+    "assert.match(c.snapshot().mission!.retreat, /明列出口格.*使用「撤離」/);"
+   ],
+   "native_tests": "commands.gd: controller/empty-objective-fallback",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/controller.test:15",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 231,
+   "case": "controller：任務只讀目前觀戰視角，無己方目標顯示保底擊退且禁撤不提示撤離過關",
+   "original_assertions": [
+    "assert.deepEqual(c.snapshot().mission!.objectives, [{ effect: \"win\", text: \"存活至第 4 輪輪末\" }]);",
+    "assert.equal(fallback.length, 1);",
+    "assert.match(fallback[0]!.text, /其他目標尚未定局.*我方作戰單位存活.*擊退所有敵軍.*至少一個已撤離/);",
+    "assert.match(objective.text, /抵達明列出口格（本場禁止撤離）/);",
+    "assert.doesNotMatch(objective.text, /或使用「撤離」/);",
+    "assert.match(objective.text, /無明列出口且禁止撤離.*尚未撤離的單位無法達成/);"
+   ],
+   "native_tests": "mission_privacy.gd: controller/mission-viewer-slot-fallback",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:1",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 44,
+   "case": "回饋 1：stepAi 與 advanceAi 同 seed 同指令逐筆一致",
+   "original_assertions": [
+    "while (!stepped.isPlayerTurn() && !stepped.outcome()) assert.ok(stepped.stepAi().actor);",
+    "assert.deepEqual(stepped.commands, all.commands);",
+    "assert.ok(stepped.submit(cmd).ok); assert.ok(all.submit(cmd).ok);",
+    "assert.deepEqual(stepped.commands, all.commands);",
+    "assert.equal(hashLog(stepped.state.log), hashLog(all.state.log));",
+    "assert.deepEqual(stepped.stepAi(), { actor: null, events: [] });"
+   ],
+   "native_tests": "raw_equivalence.gd: feedback/1-step-versus-auto-full-seed",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:2",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 60,
+   "case": "回饋 2：autoAdvance false 保留 AI busy，逐步推進至玩家",
+   "original_assertions": [
+    "const c = aiController(); assert.ok(c.snapshot().busy); assert.equal(c.session.commands.length, 0);",
+    "const result = settle(c); assert.equal(result.busy, null); assert.equal(result.playerTurn, true);",
+    "assert.equal(result.selected?.id, result.activeUnit); assert.ok(result.quickMenu);"
+   ],
+   "native_tests": "feedback.gd: feedback/2-manual-busy-settle",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:3",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 66,
+   "case": "回饋 3：step 先聚焦進 viewport，第二次才執行 AI",
+   "original_assertions": [
+    "assert.equal(c.session.commands.length, before);",
+    "assert.ok(pos.x >= v.x && pos.x < v.x + v.w && pos.y >= v.y && pos.y < v.y + v.h);",
+    "c.dispatch({ type: \"step\" }); assert.ok(c.session.commands.length > before);"
+   ],
+   "native_tests": "feedback.gd: feedback/3-focus-before-execute",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:4",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 74,
+   "case": "回饋 4：skip 與 busy cancel 清除 busy／fx 並增加 epoch",
+   "original_assertions": [
+    "assert.equal(after.busy, null); assert.equal(after.fx.epoch, before + 1); assert.deepEqual(after.fx.items, []);"
+   ],
+   "native_tests": "feedback.gd: feedback/4-skip-cancel-confirm-epoch",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:5",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 82,
+   "case": "回饋 5：移動合成單一路徑與單行記錄，記錄可聚焦",
+   "original_assertions": [
+    "const to = { x: 2, y: 4 }; assert.ok(c.session.query.pathTo(c.session.state, actor, to)!.length > 1);",
+    "const paths = result.fx.items.filter(fx => fx.kind === \"path\"); assert.equal(paths.length, 1);",
+    "assert.equal(paths[0]!.group, 0);",
+    "assert.deepEqual(paths[0]!.cells[0], from); assert.deepEqual(paths[0]!.cells.at(-1), to);",
+    "const lines = result.log.filter(l => l.kind === \"move\"); assert.equal(lines.length, before + 1);",
+    "assert.match(lines.at(-1)!.text, /移動（2，2）→（2，4）/u); assert.deepEqual(lines.at(-1)!.at, to);",
+    "assert.deepEqual(c.dispatch({ type: \"focusLog\", seq: lines.at(-1)!.seq }).cursor, to);"
+   ],
+   "native_tests": "feedback.gd: feedback/5-move-path-log-focus",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:6",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 95,
+   "case": "回饋 6：攻擊線與命中部位傷害／未命中浮字",
+   "original_assertions": [
+    "assert.ok(chance > 0 && chance < 100);",
+    "assert.ok(picked.mode.kind === \"part\");",
+    "assert.ok(ordinary.enabled);",
+    "assert.equal(c.session.commands.length, before + 1);",
+    "assert.ok(command.kind === \"useAbility\");",
+    "assert.equal(command.target?.unit, \"enemy-0\"); assert.equal(command.target?.part, undefined);",
+    "assert.ok(result.log.some(line => line.kind === \"hit\" || line.kind === \"miss\"));",
+    "const attack = result.fx.items.find(f => f.kind === \"attack\"); assert.ok(attack && attack.kind === \"attack\");",
+    "assert.deepEqual(attack.from, { x: 2, y: 2 }); assert.deepEqual(attack.to, { x: 3, y: 2 });",
+    "assert.ok(damage && damage.kind === \"float\"); assert.match(damage.text, /\\p{Script=Han}.* −\\d/u);",
+    "} else { miss = true; assert.ok(result.fx.items.some(f => f.kind === \"float\" && f.tone === \"miss\" && f.text === \"未命中\")); }",
+    "assert.ok(hit && miss);"
+   ],
+   "native_tests": "feedback.gd: feedback/6-hit-miss-attack-floats",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:7",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 127,
+   "case": "回饋 7：指令成功保留選取與下一步待機選單",
+   "original_assertions": [
+    "assert.equal(after.selected?.id, actor); assert.equal(after.mode.kind, \"idle\");",
+    "assert.ok(after.quickMenu?.options.some(o => o.id === \"standby\"));",
+    "assert.deepEqual(after.quickMenu?.at, c.session.state.units[actor!]!.pos);"
+   ],
+   "native_tests": "feedback.gd: feedback/7-move-followup",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:8",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 135,
+   "case": "回饋 8：idle 可達格高亮且直接移動",
+   "original_assertions": [
+    "assert.equal(c.snapshot().cells.find(p => p.x === to.x && p.y === to.y)?.highlight, \"reach\");",
+    "const result = c.dispatch({ type: \"clickCell\", ...to }); assert.equal(result.mode.kind, \"idle\");",
+    "assert.deepEqual(c.session.state.units[actor]!.pos, to); assert.equal(c.session.commands[0]?.kind, \"move\");"
+   ],
+   "native_tests": "feedback.gd: feedback/8-move-followup",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:9",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 142,
+   "case": "回饋 9：移動與能力用盡時自動待機並提示",
+   "original_assertions": [
+    "assert.deepEqual(c.session.commands.slice(0, 2).map(c => c.kind), [\"move\", \"end\"]);",
+    "assert.equal(after.message, \"行動點用完，自動待機\"); assert.notEqual(after.activeUnit, actor);"
+   ],
+   "native_tests": "feedback.gd: feedback/9-move-followup",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Native UI message/timeout uses empty String for TS null; equivalent absence is asserted explicitly"
+  },
+  {
+   "id": "vm/feedback.test:10",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 151,
+   "case": "回饋 10：結束回合先確認台數，其他操作清除，確認後本輪我方全待機",
+   "original_assertions": [
+    "assert.match(first.confirm!.text, /還有 4 台未行動/u); assert.equal(c.session.commands.length, before);",
+    "assert.equal(c.dispatch({ type: \"zoom\", dir: 1 }).confirm, null);",
+    "assert.ok(c.dispatch({ type: \"endTurn\" }).confirm); const second = c.dispatch({ type: \"endTurn\" });",
+    "assert.equal(second.confirm, null); assert.ok(c.session.commands.length > before);",
+    "const after = settle(c); assert.ok(after.outcome || after.round > round);",
+    "assert.ok(c.session.commands.filter(cmd => c.session.state.units[cmd.actor]!.owner === \"player\").every(cmd => cmd.kind === \"end\"));",
+    "assert.equal(moved.dispatch({ type: \"endTurn\" }).confirm, null);"
+   ],
+   "native_tests": "feedback.gd: feedback/10-confirm-round-count-and-clear",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:11",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 164,
+   "case": "回饋 11：固定指令恆在；敵方回合原因與結束回合仍可用",
+   "original_assertions": [
+    "assert.deepEqual(result.commands.slice(0, 7).map(c => c.id), [\"move\", \"standby\", \"defer\", \"end\", \"eject\", \"retreat\", \"skip\"]);",
+    "assert.equal(option.enabled, false); assert.match(option.reason!, /敵方回合中/u);",
+    "assert.equal(result.commands.find(c => c.id === \"end\")!.enabled, true);",
+    "assert.equal(result.commands.find(c => c.id === \"skip\")!.key, \"Esc\");",
+    "const epoch = result.fx.epoch; assert.ok(c.dispatch({ type: \"endTurn\" }).confirm);",
+    "c.dispatch({ type: \"endTurn\" }); const after = settle(c); assert.ok(after.round > result.round || after.outcome);",
+    "assert.equal(after.fx.epoch, epoch);"
+   ],
+   "native_tests": "feedback.gd: feedback/11-fixed-command-busy-reasons",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:12",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 178,
+   "case": "回饋 12：可見敵方即時 hp，離開視野保留快照與殘影",
+   "original_assertions": [
+    "assert.equal(seen.stale, false); assert.ok(seen.parts.every(p => p.layers.every(l => l.hp !== null)));",
+    "const stale = c.vm.unit(enemy.id); assert.equal(stale.stale, true); assert.deepEqual(stale.parts, seen.parts);",
+    "assert.equal(stale.seenRound, seen.seenRound); assert.equal(c.vm.cell(enemy.pos.x, enemy.pos.y).unit?.stale, true);"
+   ],
+   "native_tests": "information.gd: feedback/12-visible-stale",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "feedback/12-visible-stale",
+      "passed": 21
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:13",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 188,
+   "case": "回饋 13：瞄準部位與 part 目標可選取，取消回 target，數字鍵送出部位",
+   "original_assertions": [
+    "let picked = c.dispatch({ type: \"clickCell\", x: 3, y: 2 }); assert.equal(picked.mode.kind, \"part\");",
+    "assert.equal(c.dispatch({ type: \"cancel\" }).mode.kind, \"target\");",
+    "picked = c.dispatch({ type: \"clickCell\", x: 3, y: 2 }); assert.ok(picked.mode.kind === \"part\");",
+    "assert.equal(picked.mode.options[0]!.part === null, kind === \"unit\");",
+    "const option = picked.mode.options.find(o => o.part !== null && o.enabled)!; assert.ok(option);",
+    "assert.equal(option.chance, expected.chance);",
+    "assert.ok(option.chance !== null && option.chance >= 0 && option.chance <= 100);",
+    "assert.match(option.aimNote, /誤差圓/u);",
+    "assert.equal(/命中 −12/u.test(option.label), false);",
+    "assert.ok(command && command.kind === \"useAbility\"); assert.equal(command.target?.part, option.part);"
+   ],
+   "native_tests": "parts.gd: feedback/13-part-mode-unit | parts.gd: feedback/13-part-mode-part",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/feedback.test:14",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 212,
+   "case": "回饋 14：新快捷鍵、加號與層種類中文名",
+   "original_assertions": [
+    "assert.deepEqual(validateKeymap(DEFAULT_KEYMAP), []);",
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, input), { type: \"zoom\", dir: 1 });",
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, { key: \"w\" }), { type: \"standby\" });",
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, { key: \"d\" }), { type: \"defer\" });",
+    "assert.equal(layerTypeLabel(db, \"armor\"), \"裝甲\");"
+   ],
+   "native_tests": "descriptions.gd: feedback/14-keys-and-layer-label",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/keymap.test:1",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 5,
+   "case": "keymap：預設鍵位合法",
+   "original_assertions": [
+    ", () => { assert.deepEqual(validateKeymap(DEFAULT_KEYMAP), []); });"
+   ],
+   "native_tests": "tests/godot/ui/battle/key_spec.gd",
+   "completeness": "source-assertions",
+   "status": "previous-evidence",
+   "evidence": "headless-20261208-125118-024399500: key_spec passed; full runner effective1 elsewhere",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/keymap.test:2",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 6,
+   "case": "keymap：修飾鍵順序固定、字母小寫",
+   "original_assertions": [
+    "assert.equal(normalizeKey({ key: \"X\", shiftKey: true, altKey: true, ctrlKey: true }), \"Ctrl+Alt+Shift+x\");",
+    "assert.equal(normalizeKey({ key: \"ArrowUp\", shiftKey: true }), \"Shift+ArrowUp\");"
+   ],
+   "native_tests": "tests/godot/ui/battle/key_spec.gd",
+   "completeness": "source-assertions",
+   "status": "previous-evidence",
+   "evidence": "headless-20261208-125118-024399500: key_spec passed; full runner effective1 elsewhere",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/keymap.test:3",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 10,
+   "case": "keymap：e／1／Shift+ArrowUp／Escape 解析操作",
+   "original_assertions": [
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, { key: \"e\" }), { type: \"endTurn\" });",
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, { key: \"1\" }), { type: \"abilitySlot\", n: 1 });",
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, { key: \"ArrowUp\", shiftKey: true }), { type: \"scroll\", dx: 0, dy: -10 });",
+    "assert.deepEqual(resolveKey(DEFAULT_KEYMAP, { key: \"Escape\" }), { type: \"cancel\" });"
+   ],
+   "native_tests": "tests/godot/ui/battle/key_spec.gd",
+   "completeness": "source-assertions",
+   "status": "previous-evidence",
+   "evidence": "headless-20261208-125118-024399500: key_spec passed; full runner effective1 elsewhere",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/keymap.test:4",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 16,
+   "case": "keymap：未綁定鍵回 null",
+   "original_assertions": [
+    ", () => { assert.equal(resolveKey(DEFAULT_KEYMAP, { key: \"F12\" }), null); });"
+   ],
+   "native_tests": "tests/godot/ui/battle/key_spec.gd",
+   "completeness": "source-assertions",
+   "status": "previous-evidence",
+   "evidence": "headless-20261208-125118-024399500: key_spec passed; full runner effective1 elsewhere",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/keymap.test:5",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 17,
+   "case": "keymap：重複鍵與未知操作被攔下",
+   "original_assertions": [
+    "assert.equal(validateKeymap(map).length, 2);",
+    "assert.equal(parseAction(\"cursor:NaN,1\"), null);"
+   ],
+   "native_tests": "tests/godot/ui/battle/key_spec.gd",
+   "completeness": "source-assertions",
+   "status": "previous-evidence",
+   "evidence": "headless-20261208-125118-024399500: key_spec passed; full runner effective1 elsewhere",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/keymap.test:6",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 23,
+   "case": "keymap：結束回合鍵標為 E",
+   "original_assertions": [
+    ", () => { assert.equal(keyLabel(DEFAULT_KEYMAP, \"endTurn\"), \"E\"); });"
+   ],
+   "native_tests": "tests/godot/ui/battle/key_spec.gd",
+   "completeness": "source-assertions",
+   "status": "previous-evidence",
+   "evidence": "headless-20261208-125118-024399500: key_spec passed; full runner effective1 elsewhere",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/session.test:1",
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 16,
+   "case": "session：建立後輪到玩家或已分勝負",
+   "original_assertions": [
+    "const s = session(); assert.ok(s.isPlayerTurn() || s.outcome());"
+   ],
+   "native_tests": "session_full.gd: session-full/default-human-or-outcome",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/session.test:2",
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 19,
+   "case": "session：玩家結束回合後 AI 跑到玩家",
+   "original_assertions": [
+    "for (let i = 0; i < 4 && !s.outcome(); i++) { end(s); assert.ok(s.isPlayerTurn() || s.outcome()); }",
+    "assert.ok(s.commands.some(c => s.state.units[c.actor]!.owner !== s.playerSlot));"
+   ],
+   "native_tests": "session_full.gd: session-full/auto-advance-after-end",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/session.test:3",
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 24,
+   "case": "session：非玩家回合拒絕 submit",
+   "original_assertions": [
+    "assert.deepEqual(result, { ok: false, rejection: { code: \"not-active\" } });",
+    "assert.equal(s.commands.length, count); assert.equal(hashLog(s.state.log), before);"
+   ],
+   "native_tests": "session_full.gd: session-full/nonhuman-submit-rejected",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/session.test:4",
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 32,
+   "case": "session：spectate 全 AI 經 controller 的 step／skip 打完，hash 與指令等於 runBattle",
+   "original_assertions": [
+    "assert.equal(s.isPlayerTurn(), false); assert.ok(c.snapshot().busy);",
+    "assert.ok(s.commands.length > 0, \"step 應推進 AI\");",
+    "assert.ok(s.batches.length === s.commands.length && s.batches.every((b, i) => b.command === s.commands[i]));",
+    "assert.ok(s.outcome()); assert.equal(c.snapshot().busy, null);",
+    "assert.equal(hashLog(s.state.log), expected.hash);",
+    "assert.deepEqual(s.commands, expected.commands);"
+   ],
+   "native_tests": "session_replay.gd: session-full/spectate-step-skip-replay",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/session.test:5",
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 47,
+   "case": "controllerForScenario：spectate 選項建出全 AI controller，step 後有輸出",
+   "original_assertions": [
+    "assert.equal(c.session.spectate, true); assert.equal(c.snapshot().playerTurn, false); assert.ok(c.snapshot().busy);",
+    "assert.ok(c.session.commands.length > before, \"step 應推進 AI\");",
+    "assert.ok(c.snapshot().log.length > 0);"
+   ],
+   "native_tests": "session_replay.gd: session-full/controller-for-scenario-spectate",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/text.test:1",
+   "source": "src/ui-adapter/vm/text.test.ts",
+   "line": 20,
+   "case": "text：指定十三種事件各產生中文",
+   "original_assertions": [
+    "assert.ok(line, type); assert.match(line.text, /\\p{Script=Han}/u); assert.equal(line.seq, 1);",
+    "assert.equal(eventText(db, state, event(\"PoolChanged\")), null);"
+   ],
+   "native_tests": "text.gd: text/events-and-neutral-retreat",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Text helper returns String; actual formal Presentation separately verifies original seq/round metadata"
+  },
+  {
+   "id": "vm/text.test:2",
+   "source": "src/ui-adapter/vm/text.test.ts",
+   "line": 30,
+   "case": "BattleEnd：reason或detail擊退補中性撤離說明，平局與非擊退不變",
+   "original_assertions": [
+    "assert.equal(eventText(db, state, evt)!.text, `戰鬥結束，${winner}陣營獲勝——對方判斷戰況不利，撤離戰場`);",
+    "assert.equal(eventText(db, state, evt)!.text, \"戰鬥結束，player陣營獲勝\");",
+    "assert.equal(eventText(db, state, evt)!.text, \"戰鬥結束，平局\");"
+   ],
+   "native_tests": "text.gd: text/events-and-neutral-retreat",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": "Text helper returns String; actual formal Presentation separately verifies original seq/round metadata"
+  },
+  {
+   "id": "vm/viewmodel.test:1",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 18,
+   "case": "viewmodel：viewport 夾在一般與 160×160 地圖內",
+   "original_assertions": [
+    "assert.deepEqual(vm.viewport, { x: 0, y: 0, w: vm.session.state.map.width, h: vm.session.state.map.height });",
+    "assert.deepEqual(large.viewport, { x: 120, y: 135, w: 40, h: 25 });",
+    "assert.equal(sim.setup.units.filter(u => u.owner === \"player\").length, 2);",
+    "assert.ok(sim.setup.units.filter(u => u.owner !== \"player\").length >= 2);",
+    "assert.ok(large.session.query.distance(own.pos, enemy.pos) > 100);",
+    "assert.deepEqual(bigMapSim(db, 160, 1), sim);"
+   ],
+   "native_tests": "viewport.gd: viewmodel/viewport-clamp | viewport.gd: viewmodel/viewport-160",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:2",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 31,
+   "case": "viewmodel：cell 地形取自內容包",
+   "original_assertions": [
+    "assert.deepEqual(cell.terrain, { id: terrain.id, name: terrain.name, glyph: terrain.glyph, color: terrain.color });"
+   ],
+   "native_tests": "viewport.gd: viewmodel/terrain-content",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:3",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 36,
+   "case": "viewmodel：公知出口預先標記，撤離按鈕與正式規則的指定格及邊界一致",
+   "original_assertions": [
+    "assert.deepEqual(vm.cell(0, 2).exit, explicit || !noRetreat ? { kind: explicit ? \"explicit\" : \"boundary\", retreatAllowed: !noRetreat } : undefined);",
+    "assert.equal(vm.cell(1, 1).exit, undefined);",
+    "assert.deepEqual(vm.cell(0, 1).exit, !explicit && !noRetreat ? { kind: \"boundary\", retreatAllowed: true } : undefined);",
+    "assert.equal(command.enabled, official.result.ok, `${explicit}/${noRetreat}/${pos.x},${pos.y}`);"
+   ],
+   "native_tests": "exits.gd: viewmodel/public-exits-and-command",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/public-exits-and-command",
+      "passed": 48
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:4",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 55,
+   "case": "目標出口：reachExit／escort 交叉明列出口與禁撤，對照正式輪末 objectiveDone",
+   "original_assertions": [
+    "assert.match(text, /抵達明列出口格/);",
+    "assert.match(text, noRetreat ? /本場禁止撤離/ : /或使用「撤離」/);",
+    "assert.doesNotMatch(text, /抵達明列出口格/);",
+    "assert.match(text, noRetreat ? /無明列出口且禁止撤離.*無法達成/ : /邊界撤離點使用「撤離」.*僅抵達邊界不算完成/);",
+    "assert.equal(preview.result.ok, true);",
+    "assert.ok(preview.result.ok && preview.result.events.some(e => e.type === \"RoundEnd\"));",
+    "assert.equal(preview.state.rt!.outcome?.reason ?? null, done ? kind : null, `${kind}/${explicit}/${noRetreat}/${status}`);",
+    "if (done) assert.equal(preview.state.rt!.outcome!.winner, \"player\");"
+   ],
+   "native_tests": "exits.gd: viewmodel/objective-exit-matrix",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/objective-exit-matrix",
+      "passed": 124
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:5",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 87,
+   "case": "目標姓名：己方具名駕駛保留、可見與公知敵機只露機型、未知敵機遮名且不建 unit 快照",
+   "original_assertions": [
+    "assert.notEqual(ownName, enemyName, \"敵方具名駕駛與己方須可分辨\");",
+    "assert.ok(visible.objectives[0]!.text.includes(ownName));",
+    "assert.equal(visible.objectives[1]!.text, `擊殺${frame}（所有指定目標均須死亡）`);",
+    "assert.ok(!JSON.stringify(visible).includes(enemyName));",
+    "assert.equal(vm.mission().objectives[1]!.text, \"擊殺指定目標（所有指定目標均須死亡）\");",
+    "assert.deepEqual(knowledge, before, \"讀目標不改寫可見／最後所見情報\");",
+    "assert.equal(vm.mission().objectives[1]!.text, `擊殺${frame}（所有指定目標均須死亡）`);",
+    "assert.ok(!JSON.stringify(vm.mission()).includes(enemyName));"
+   ],
+   "native_tests": "ecology.gd: viewmodel/mission-pilot-disclosure",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:6",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 117,
+   "case": "目標姓名：可見與公知怪獸保留個體名及稱號，非公知未知怪獸遮名",
+   "original_assertions": [
+    "assert.match(vm.mission().objectives[0]!.text, /吉大港的那隻「萬潮葬王」/);",
+    "assert.match(vm.mission().objectives[0]!.text, /擊殺指定目標/);",
+    "assert.match(vm.mission().objectives[0]!.text, /吉大港的那隻「萬潮葬王」/);"
+   ],
+   "native_tests": "ecology.gd: viewmodel/mission-monster-disclosure",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:7",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 127,
+   "case": "viewmodel：未見敵軍不出現在格子",
+   "original_assertions": [
+    "assert.equal(vm.cell(enemy.pos.x, enemy.pos.y).unit, undefined);",
+    "assert.equal(vm.cell(enemy.pos.x, enemy.pos.y).unit?.id, enemy.id);"
+   ],
+   "native_tests": "information.gd: viewmodel/unseen-cell",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/unseen-cell",
+      "passed": 2
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:8",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 134,
+   "case": "viewmodel：移動 dirty 包含起訖格且讀取後清空",
+   "original_assertions": [
+    "assert.ok(reachable.length);",
+    "const path = session.query.pathTo(session.state, actor, to); assert.ok(path);",
+    "assert.equal(session.submit({ kind: \"move\", actor, path }).ok, true);",
+    "const dirty = vm.dirty(); assert.ok(dirty.has(cellKey(from.x, from.y))); assert.ok(dirty.has(cellKey(to.x, to.y)));",
+    "assert.equal(vm.dirty().size, 0);"
+   ],
+   "native_tests": "viewport.gd: viewmodel/move-dirty-start-end",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:9",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 145,
+   "case": "viewmodel：敵方未偵察層 hp 為 null，已偵察值使用知識",
+   "original_assertions": [
+    "assert.ok(unseen.parts.length); assert.ok(unseen.parts.every(p => p.layers.every(l => l.hp === null)));",
+    "assert.deepEqual(unseen.pools, []); assert.deepEqual(unseen.persons, []); assert.deepEqual(unseen.effects, []);",
+    "assert.equal(vm.unit(\"enemy-0\").parts[0]!.layers[0]!.hp, 7);"
+   ],
+   "native_tests": "information.gd: viewmodel/unknown-layers",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/unknown-layers",
+      "passed": 21
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:10",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 157,
+   "case": "B01：成本依 owner 使用宣告池名，特殊池仍顯示中文",
+   "original_assertions": [
+    "assert.equal(vm.poolName(actor, \"person\", \"ap\"), person.pools.find(p => p.id === \"ap\")!.name);",
+    "for (const pool of session.query.poolDecls(session.state, actor)) assert.equal(vm.poolName(actor, \"mech\", pool.id), pool.name);",
+    "assert.equal(vm.poolName(actor, \"mech\", \"rune-round\"), \"符文彈\");",
+    "assert.equal(/\\b(?:ap|charge|fatigue|rune-round|ammo-30)\\b/u.test(command.tooltip), false);"
+   ],
+   "native_tests": "descriptions.gd: viewmodel/declared-pool-names",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:11",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 169,
+   "case": "B02：五種移動與機體類別用中文，地形成本是靜態宣告",
+   "original_assertions": [
+    "assert.deepEqual([\"leg\", \"track\", \"hover\", \"flight\", \"burrow\"].map(movementLabel), [\"步行\", \"履帶\", \"潮行\", \"飛行\", \"掘進\"]);",
+    "assert.deepEqual([\"mechanical\", \"bio\", \"ancient\"].map(frameClassLabel), [\"機械\", \"生體\", \"古代機\"]);",
+    "assert.equal(vm.unit(actor).frameClassName, frame.cls === \"bio\" ? \"生體\" : frame.cls === \"ancient\" ? \"古代機\" : \"機械\");",
+    "assert.ok(vm.unit(actor).movementName);",
+    "assert.match(vm.cell(0, 0, actor).travelNote!, cost == null ? /不可通行/ : new RegExp(`成本 ${cost}`));",
+    "assert.match(vm.cell(0, 0, actor).travelNote!, /基礎通行.*實際可達格依移動預覽/);",
+    "assert.equal(vm.cell(0, 0).travelNote, undefined);"
+   ],
+   "native_tests": "descriptions.gd: viewmodel/movement-class-terrain-note",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:12",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 183,
+   "case": "B03：能力說明包含傷害、效果、產出、冷卻與五種形狀半徑",
+   "original_assertions": [
+    "assert.ok(text.includes(`範圍：${name}`));",
+    "for (const label of [\"消耗：\", \"射程：\", \"傷害（基礎）：\", \"效果：\", \"產出：\", \"冷卻：\"]) assert.ok(text.includes(label));",
+    "if (a.target.radius !== undefined) assert.match(text, /半徑 .+ 格/);",
+    "assert.ok(vm.abilityDescription(actor, damaging.id).includes(String(damaging.packets.find(p => typeof p.amount === \"number\")!.amount)));",
+    "assert.ok(vm.abilityDescription(actor, effect.id).includes(db.require(\"effect\", typeof ref === \"string\" ? ref : ref.effect).name));"
+   ],
+   "native_tests": "descriptions.gd: viewmodel/ability-shape-and-effects",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:13",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 200,
+   "case": "B04：我方已裝部件與中文功能可見，敵方不洩漏配裝",
+   "original_assertions": [
+    "assert.ok(own);",
+    "assert.deepEqual(part.components?.map(c => c.name), installed.map(id => db.require(\"component\", id!).name));",
+    "assert.ok(component.functions.length);",
+    "assert.equal(/locomotion|weaponMount|cockpit/.test(component.functions.join(\" \")), false);",
+    "assert.ok(vm.unit(\"enemy-0\").parts.every(p => p.components === undefined && p.functions === undefined));",
+    "assert.ok(vm.unit(\"enemy-0\").parts.every(p => p.components === undefined));"
+   ],
+   "native_tests": "information.gd: viewmodel/component-privacy",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/component-privacy",
+      "passed": 33
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:14",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 218,
+   "case": "B05：可見怪獸用個體名與稱號，未見敵軍仍隱藏",
+   "original_assertions": [
+    "assert.equal(vm.unit(enemy.id).name, db.require(\"species\", monster.species).name);",
+    "assert.equal(vm.cell(enemy.pos.x, enemy.pos.y).unit, undefined);",
+    "assert.equal(vm.unit(enemy.id).name, \"吉大港的那隻「萬潮葬王」\");",
+    "assert.equal(vm.cell(enemy.pos.x, enemy.pos.y).unit?.label, \"吉大\");",
+    "assert.equal(vm.cell(enemy.pos.x, enemy.pos.y).unit?.name, vm.unit(enemy.id).name);"
+   ],
+   "native_tests": "ecology.gd: viewmodel/named-monster-visibility",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:15",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 240,
+   "case": "B06：四怪獸家族與三生態說明只在可見時公開",
+   "original_assertions": [
+    "assert.equal(vm.unit(\"named\").familyName, name);",
+    "assert.equal(vm.unit(\"named\").familyName, undefined);",
+    "assert.equal(vm.unit(\"named\").ecologyNotes, undefined);",
+    "assert.ok(text.includes(label));",
+    "if (behavior === \"telegraph\") assert.match(text, /並非當下攻擊意圖/);"
+   ],
+   "native_tests": "ecology.gd: viewmodel/family-and-behavior-visibility",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:16",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 261,
+   "case": "K2：presence 公開標記、不可交戰說明、迎戰灰鈕原因與潮懼光環",
+   "original_assertions": [
+    "assert.equal(lord.selectable, false);",
+    "assert.match(lord.presenceNote!, /不可交戰.*不能攻擊或捕捉/);",
+    "assert.match(lord.auraNotes!.join(\" \"), /滅港潮懼.*全場敵我/);",
+    "assert.equal(badge.status, \"presence\"); assert.equal(badge.selectable, false);",
+    "assert.match(badge.notice!, /不可交戰/); assert.match(badge.notice!, /滅港潮懼/);",
+    "assert.equal(disabled.enabled, false); assert.equal(disabled.reason, \"此戰場不可主動迎戰\");",
+    "assert.ok(disabled.tooltip.includes(disabled.reason!));",
+    "assert.match(snapshot.inspect.unit!.presenceNote!, /不可交戰/);",
+    "assert.match(snapshot.inspect.unit!.auraNotes!.join(\" \"), /滅港潮懼/);",
+    "assert.equal(snapshot.cells.find(c => c.x === pos.x && c.y === pos.y)!.unit!.status, \"presence\");",
+    "assert.equal(vm.commands(actor).find(c => c.id === \"engagePresence:named\")!.enabled, true);",
+    "assert.equal(vm.commands(null).find(c => c.id === \"engagePresence:named\")!.reason, \"尚未選擇棋子\");",
+    "assert.equal(vm.commands(actor).some(c => c.id === \"engagePresence:named\"), false);",
+    "assert.equal(vm.unit(\"named\").presenceNote, undefined);",
+    "assert.ok(vm.unit(\"named\").auraNotes?.length);",
+    "assert.equal(vm.unit(\"named\").auraNotes, undefined);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:17",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 293,
+   "case": "穿透沿共享query顯示盾臂到瞄準部位，只有分散攻擊說盾僅主片",
+   "original_assertions": [
+    "assert.match(text, /可能穿透路徑：左臂 → 軀幹/u);",
+    "assert.match(text, /承傷臂計入上限/u);",
+    "assert.match(text, /僅實際剩餘能量.*無餘量即止/u);",
+    "assert.equal(/盾擋僅保護主片|旁波/u.test(text), false);",
+    "assert.equal(/盾擋只保護主片/u.test(vm.abilityDescription(actor, ability)), false);",
+    "assert.match(vm.abilityDescription(\"player-2\", \"ability/reaper-cleave\"), /盾擋只保護主片/u);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:18",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 309,
+   "case": "移動面板沿共享query顯回合額度與原因，敵方不洩漏spent",
+   "original_assertions": [
+    "assert.deepEqual([own.remaining, own.limit, own.spent], [2, 3, 1]);",
+    "assert.match(own.notes.join(\"\\n\"), /平地約 1 格/u);",
+    "assert.match(own.notes.join(\"\\n\"), /完整度 75%/u);",
+    "assert.match(own.notes.join(\"\\n\"), /機動定位：輕 · 基礎移動上限 5/u);",
+    "assert.match(own.notes.join(\"\\n\"), /負載 13／容量 8；負載扣減 1/u);",
+    "assert.equal(vm.unit(\"enemy-0\").movement, undefined);",
+    "assert.equal(vm.unit(\"enemy-0\").movement, undefined);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:19",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 325,
+   "case": "格旗結構完整度排除甲盾，無結構或未知結構回null",
+   "original_assertions": [
+    "assert.equal(vm.cell(own.pos.x, own.pos.y).unit?.hpRatio, 1);",
+    "assert.equal(vm.cell(own.pos.x, own.pos.y).unit?.hpRatio, 1, \"只有甲盾損失不能降低結構完整度\");",
+    "assert.equal(vm.cell(own.pos.x, own.pos.y).unit?.hpRatio, null);",
+    "assert.equal(vm.cell(own.pos.x, own.pos.y).unit?.hpRatio, null);"
+   ],
+   "native_tests": "information.gd: viewmodel/structural-ratio",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/structural-ratio",
+      "passed": 4
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:20",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 339,
+   "case": "敵格結構只沿最後所見，不讀敵方現時傷害或血池",
+   "original_assertions": [
+    "assert.equal(stale.stale, true); assert.equal(stale.hpRatio, visible.hpRatio);",
+    "assert.equal(stale.blood, undefined);"
+   ],
+   "native_tests": "information.gd: viewmodel/enemy-structure-privacy",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/enemy-structure-privacy",
+      "passed": 5
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:21",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 352,
+   "case": "陣營出口：玩家標記不隨選中敵人，空slot不回退，禁撤仍保留目標出口",
+   "original_assertions": [
+    "assert.deepEqual(vm.cell(right.x, right.y, \"enemy-0\").exit, { kind: \"explicit\", retreatAllowed: true });",
+    "assert.equal(vm.cell(left.x, left.y, \"enemy-0\").exit, undefined);",
+    "assert.equal(vm.commands(actor).find(c => c.id === \"retreat\")!.enabled, false);",
+    "assert.equal(vm.commands(actor).find(c => c.id === \"retreat\")!.enabled, true);",
+    "assert.deepEqual(vm.cell(right.x, right.y).exit, { kind: \"explicit\", retreatAllowed: false });",
+    "assert.equal(vm.commands(actor).find(c => c.id === \"retreat\")!.enabled, false);",
+    "assert.equal(preview.result.ok, true);",
+    "assert.ok(preview.result.ok && preview.result.events.some(e => e.type === \"RoundEnd\"));",
+    "assert.equal(completed(), null, \"站在敵方出口不能完成我方目標\");",
+    "assert.equal(completed(), kind, \"禁止撤離仍可抵達我方明列出口完成目標\");",
+    "assert.match(vm.mission().objectives[0]!.text, /抵達明列出口格.*禁止撤離/u);",
+    "assert.equal(completed(), null, \"刻意空出口不能以邊界完成\");",
+    "assert.equal(completed(), kind, \"空出口仍保留已撤離成功短路\");",
+    "assert.equal(vm.cell(right.x, right.y).exit, undefined);",
+    "assert.match(vm.mission().objectives[0]!.text, /尚未撤離.*無法達成/u);",
+    "assert.match(vm.mission().objectives[0]!.text, /無出口且無可用撤離格/u);",
+    "assert.doesNotMatch(vm.mission().retreat, /地圖邊界/u);",
+    "assert.equal(vm.cell(left.x, left.y).exit, undefined);",
+    "assert.equal(vm.commands(actor).find(c => c.id === \"retreat\")!.enabled, false);"
+   ],
+   "native_tests": "exits.gd: viewmodel/faction-exits",
+   "completeness": "source-assertions",
+   "status": "native-green",
+   "evidence": [
+    {
+     "case": {
+      "failed": 0,
+      "id": "viewmodel/faction-exits",
+      "passed": 45
+     },
+     "run": "headless-20261208-153309-459426900"
+    }
+   ],
+   "gap": "",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:22",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 397,
+   "case": "出口標記：尚無runtime時不以查詢的四邊fallback誤標",
+   "original_assertions": [
+    "assert.equal(vm.cell(0, 2).exit, undefined);"
+   ],
+   "native_tests": "",
+   "completeness": "pending",
+   "status": "pending",
+   "evidence": "",
+   "gap": "Original source assertions still require case-specific native proof",
+   "platform": ""
+  },
+  {
+   "id": "vm/viewmodel.test:23",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 407,
+   "case": "護送跨owner：任務出口與目標撤離能力分開，已撤離仍完成，未知不洩漏",
+   "original_assertions": [
+    "assert.equal(preview.result.ok, true);",
+    "assert.match(text(), /本任務陣營無明列出口/u);",
+    "assert.match(text(), /有可用撤離格/u);",
+    "assert.doesNotMatch(text(), /尚未撤離.*無法達成|地圖邊界/u);",
+    "assert.equal(completed(), null, \"站在目標所屬陣營出口不代表抵達任務出口\");",
+    "assert.equal(completed(), \"escort\", \"目標可依自身owner撤離後完成任務\");",
+    "assert.match(text(), /已撤離的目標仍視為達成/u);",
+    "assert.match(text(), /抵達任務陣營的明列出口格/u);",
+    "assert.match(text(), /無可用撤離格/u);",
+    "assert.match(text(), /任務出口不保證可撤離/u);",
+    "assert.equal(completed(), \"escort\", \"目標不能撤離仍可抵達任務出口\");",
+    "assert.match(unknown, /指定目標/u);",
+    "assert.match(unknown, /未公開目標的撤離能力未知/u);",
+    "assert.doesNotMatch(unknown, /無可用撤離格|無法達成/u);",
+    "assert.equal(text(), unknown, \"隱藏目標的owner出口不可影響公開文字\");"
+   ],
+   "native_tests": "mission_privacy.gd: viewmodel/cross-owner-escort-privacy",
+   "completeness": "source-assertions",
+   "status": "written-not-run",
+   "evidence": "",
+   "gap": "Runtime evidence pending; do not promote from compilation",
+   "platform": ""
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Candidate only: apply after real project addon and gameplay protocol gates.
+# Run from this trusted repository; no global configuration change.
+# Start developer MCP with python -IB scripts/godot/mcp-native.py serve --project .
+[mcp_servers.godot_native]
+url = "http://127.0.0.1:16505/mcp"
+startup_timeout_sec = 30
+tool_timeout_sec = 30
+
+[mcp_servers.mecha_srpg]
+command = "python"
+args = ["-IB", "scripts/godot/game-mcp.py"]

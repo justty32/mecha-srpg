@@ -1,0 +1,1011 @@
+[
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "useAbility",
+        "actor": "enemy-0",
+        "ability": "base:ability/mx-radiant-shot",
+        "target": {
+          "unit": "player-2",
+          "part": "thorax"
+        }
+      },
+      "events": [
+        {
+          "seq": 1222,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 7,
+            "to": 4,
+            "reason": "ability"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1223,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "charge",
+            "from": 20,
+            "to": 5,
+            "reason": "ability"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1224,
+          "round": 13,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "enemy-0",
+            "ability": "base:ability/mx-radiant-shot",
+            "target": "player-2",
+            "part": "thorax"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1225,
+          "round": 13,
+          "type": "Hit",
+          "payload": {
+            "unit": "enemy-0",
+            "target": "player-2",
+            "ability": "base:ability/mx-radiant-shot",
+            "chance": 100,
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "000005782c4b5540"
+            },
+            "part": "thorax",
+            "originalPart": "thorax"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1226,
+          "round": 13,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "player-2",
+            "part": "thorax",
+            "layer": 0,
+            "layerType": "chitin",
+            "damageType": "energy",
+            "amount": {
+              "$opsValue": "binary64",
+              "bits": "9a99999999990140"
+            },
+            "hp": {
+              "$opsValue": "binary64",
+              "bits": "9899999999994040"
+            }
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1227,
+          "round": 13,
+          "type": "PartHit",
+          "payload": {
+            "unit": "player-2",
+            "actor": "enemy-0",
+            "part": "thorax",
+            "amount": {
+              "$opsValue": "binary64",
+              "bits": "9a99999999990140"
+            },
+            "remaining": 0,
+            "damageType": "energy"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1228,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "heat",
+            "from": 75,
+            "to": 90,
+            "reason": "produces"
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/0/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 4
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "charge",
+          "cur"
+        ],
+        "value": 5
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "heat",
+          "cur"
+        ],
+        "value": 90
+      },
+      {
+        "path": [
+          "units",
+          "player-2",
+          "parts",
+          "thorax",
+          "layers",
+          0,
+          "hp"
+        ],
+        "value": {
+          "$opsValue": "binary64",
+          "bits": "9899999999994040"
+        }
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "590fff57b72b649c"
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 178
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:enemy-0:base:ability/mx-radiant-shot"
+        ],
+        "value": 11
+      }
+    ],
+    "eventCount": 1229
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "useAbility",
+        "actor": "enemy-0",
+        "ability": "base:ability/mx-head-vulcan",
+        "target": {
+          "unit": "player-2"
+        }
+      },
+      "events": [
+        {
+          "seq": 1229,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 4,
+            "to": 2,
+            "reason": "ability"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1230,
+          "round": 13,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "enemy-0",
+            "ability": "base:ability/mx-head-vulcan",
+            "target": "player-2",
+            "part": null
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1231,
+          "round": 13,
+          "type": "Hit",
+          "payload": {
+            "unit": "enemy-0",
+            "target": "player-2",
+            "ability": "base:ability/mx-head-vulcan",
+            "chance": 100,
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "000010dc28b23f40"
+            },
+            "part": "abdomen",
+            "originalPart": "abdomen"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1232,
+          "round": 13,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "player-2",
+            "part": "abdomen",
+            "layer": 0,
+            "layerType": "chitin",
+            "damageType": "kinetic",
+            "amount": {
+              "$opsValue": "binary64",
+              "bits": "9a9999999999e93f"
+            },
+            "hp": {
+              "$opsValue": "binary64",
+              "bits": "6666666666663240"
+            }
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1233,
+          "round": 13,
+          "type": "PartHit",
+          "payload": {
+            "unit": "player-2",
+            "actor": "enemy-0",
+            "part": "abdomen",
+            "amount": {
+              "$opsValue": "binary64",
+              "bits": "9a9999999999e93f"
+            },
+            "remaining": 0,
+            "damageType": "kinetic"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1234,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "heat",
+            "from": 90,
+            "to": 95,
+            "reason": "produces"
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/1/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 2
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "heat",
+          "cur"
+        ],
+        "value": 95
+      },
+      {
+        "path": [
+          "units",
+          "player-2",
+          "parts",
+          "abdomen",
+          "layers",
+          0,
+          "hp"
+        ],
+        "value": {
+          "$opsValue": "binary64",
+          "bits": "6666666666663240"
+        }
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "d6cf6c4174472492"
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 179
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:enemy-0:base:ability/mx-head-vulcan"
+        ],
+        "value": 19
+      }
+    ],
+    "eventCount": 1235
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "useAbility",
+        "actor": "enemy-0",
+        "ability": "base:ability/mx-head-vulcan",
+        "target": {
+          "unit": "player-2"
+        }
+      },
+      "events": [
+        {
+          "seq": 1235,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "ap",
+            "from": 2,
+            "to": 0,
+            "reason": "ability"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1236,
+          "round": 13,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "enemy-0",
+            "ability": "base:ability/mx-head-vulcan",
+            "target": "player-2",
+            "part": null
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1237,
+          "round": 13,
+          "type": "Hit",
+          "payload": {
+            "unit": "enemy-0",
+            "target": "player-2",
+            "ability": "base:ability/mx-head-vulcan",
+            "chance": 100,
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "00000c318bfc4740"
+            },
+            "part": "right-scythe",
+            "originalPart": "right-scythe"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1238,
+          "round": 13,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "player-2",
+            "part": "right-scythe",
+            "layer": 0,
+            "layerType": "chitin",
+            "damageType": "kinetic",
+            "amount": {
+              "$opsValue": "binary64",
+              "bits": "9a9999999999e93f"
+            },
+            "hp": {
+              "$opsValue": "binary64",
+              "bits": "cecccccccc4c4040"
+            }
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1239,
+          "round": 13,
+          "type": "PartHit",
+          "payload": {
+            "unit": "player-2",
+            "actor": "enemy-0",
+            "part": "right-scythe",
+            "amount": {
+              "$opsValue": "binary64",
+              "bits": "9a9999999999e93f"
+            },
+            "remaining": 0,
+            "damageType": "kinetic"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1240,
+          "round": 13,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "enemy-0",
+            "pool": "heat",
+            "from": 95,
+            "to": 100,
+            "reason": "produces"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1241,
+          "round": 13,
+          "type": "EffectApplied",
+          "payload": {
+            "uid": 16,
+            "effect": "base:effect/overheat-1",
+            "owner": "enemy-0",
+            "part": null,
+            "source": "band:enemy-0:heat"
+          },
+          "turn": "enemy-0"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/2/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "heat",
+          "cur"
+        ],
+        "value": 100
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "pools",
+          "heat",
+          "band"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "effects"
+        ],
+        "append": [
+          {
+            "uid": 16,
+            "effect": "base:effect/overheat-1",
+            "source": "band:enemy-0:heat",
+            "scope": "mech",
+            "owner": {
+              "unit": "enemy-0"
+            },
+            "remaining": null,
+            "magnitude": 1,
+            "stacks": 1,
+            "contribIds": []
+          }
+        ]
+      },
+      {
+        "path": [
+          "units",
+          "player-2",
+          "parts",
+          "right-scythe",
+          "layers",
+          0,
+          "hp"
+        ],
+        "value": {
+          "$opsValue": "binary64",
+          "bits": "cecccccccc4c4040"
+        }
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "b8c4c9b683ac1978"
+      },
+      {
+        "path": [
+          "rt",
+          "nextUid"
+        ],
+        "value": 17
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 180
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:enemy-0:base:ability/mx-head-vulcan"
+        ],
+        "value": 20
+      }
+    ],
+    "eventCount": 1242
+  },
+  {
+    "step": {
+      "actor": "enemy-0",
+      "cmd": {
+        "kind": "end",
+        "actor": "enemy-0"
+      },
+      "events": [
+        {
+          "seq": 1242,
+          "round": 13,
+          "type": "TurnEnd",
+          "payload": {
+            "unit": "enemy-0"
+          },
+          "turn": "enemy-0"
+        },
+        {
+          "seq": 1243,
+          "round": 13,
+          "type": "RoundEnd",
+          "payload": {
+            "round": 13
+          }
+        },
+        {
+          "seq": 1244,
+          "round": 14,
+          "type": "RoundStart",
+          "payload": {
+            "round": 14
+          }
+        },
+        {
+          "seq": 1245,
+          "round": 14,
+          "type": "TurnStart",
+          "payload": {
+            "unit": "player-2",
+            "resumed": false
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1246,
+          "round": 14,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2",
+            "pool": "blood",
+            "from": 100,
+            "to": 100,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1247,
+          "round": 14,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2",
+            "pool": "instinct",
+            "from": 85,
+            "to": 90,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1248,
+          "round": 14,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "ap",
+            "from": 0,
+            "to": 6,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1249,
+          "round": 14,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "fatigue",
+            "from": 0,
+            "to": 0,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1250,
+          "round": 14,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "hp",
+            "from": 60,
+            "to": 60,
+            "reason": "regen"
+          },
+          "turn": "player-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/3/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "round"
+        ],
+        "value": 14
+      },
+      {
+        "path": [
+          "units",
+          "player-2",
+          "pools",
+          "instinct",
+          "cur"
+        ],
+        "value": 90
+      },
+      {
+        "path": [
+          "persons",
+          "player-2-pilot",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 6
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 181
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": "player-2"
+      },
+      {
+        "path": [
+          "rt",
+          "acted"
+        ],
+        "value": []
+      }
+    ],
+    "eventCount": 1251
+  },
+  {
+    "step": {
+      "actor": "player-2",
+      "cmd": {
+        "kind": "useAbility",
+        "actor": "player-2",
+        "ability": "base:ability/reaper-cleave",
+        "target": {
+          "unit": "enemy-0",
+          "part": "torso"
+        }
+      },
+      "events": [
+        {
+          "seq": 1251,
+          "round": 14,
+          "type": "PoolChanged",
+          "payload": {
+            "owner": "player-2-pilot",
+            "pool": "ap",
+            "from": 6,
+            "to": 3,
+            "reason": "ability"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1252,
+          "round": 14,
+          "type": "AbilityUsed",
+          "payload": {
+            "unit": "player-2",
+            "ability": "base:ability/reaper-cleave",
+            "target": "enemy-0",
+            "part": "torso"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1253,
+          "round": 14,
+          "type": "Hit",
+          "payload": {
+            "unit": "player-2",
+            "target": "enemy-0",
+            "ability": "base:ability/reaper-cleave",
+            "chance": 100,
+            "roll": {
+              "$opsValue": "binary64",
+              "bits": "00002443409c3640"
+            },
+            "part": "torso",
+            "originalPart": "torso"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1254,
+          "round": 14,
+          "type": "LayerDamaged",
+          "payload": {
+            "unit": "enemy-0",
+            "part": "torso",
+            "layer": 2,
+            "layerType": "cockpit-shell",
+            "damageType": "pierce",
+            "amount": 13,
+            "hp": 0
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1255,
+          "round": 14,
+          "type": "LayerBroken",
+          "payload": {
+            "unit": "enemy-0",
+            "part": "torso",
+            "layer": 2,
+            "layerType": "cockpit-shell"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1256,
+          "round": 14,
+          "type": "PartBroken",
+          "payload": {
+            "unit": "enemy-0",
+            "part": "torso"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1257,
+          "round": 14,
+          "type": "UnitDied",
+          "payload": {
+            "unit": "enemy-0",
+            "killer": "player-2"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1258,
+          "round": 14,
+          "type": "PartHit",
+          "payload": {
+            "unit": "enemy-0",
+            "actor": "player-2",
+            "part": "torso",
+            "amount": 14,
+            "remaining": 1,
+            "damageType": "pierce"
+          },
+          "turn": "player-2"
+        },
+        {
+          "seq": 1259,
+          "round": 14,
+          "type": "BattleEnd",
+          "payload": {
+            "winner": "player",
+            "reason": "eliminate"
+          },
+          "turn": "player-2"
+        }
+      ]
+    },
+    "notification": {
+      "$opsValue": "reference",
+      "path": "/4/step"
+    },
+    "edits": [
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "parts",
+          "torso",
+          "layers",
+          2,
+          "hp"
+        ],
+        "value": 0
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "parts",
+          "torso",
+          "layers",
+          2,
+          "broken"
+        ],
+        "value": true
+      },
+      {
+        "path": [
+          "units",
+          "enemy-0",
+          "parts",
+          "torso",
+          "broken"
+        ],
+        "value": true
+      },
+      {
+        "path": [
+          "persons",
+          "player-2-pilot",
+          "pools",
+          "ap",
+          "cur"
+        ],
+        "value": 3
+      },
+      {
+        "path": [
+          "map",
+          "objects"
+        ],
+        "append": [
+          {
+            "id": "remains:enemy-0",
+            "name": "機體殘骸",
+            "kind": "wreck",
+            "at": {
+              "x": 10,
+              "y": 8
+            },
+            "sourceUnit": "enemy-0",
+            "salvage": {
+              "stock:scrap": 5
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          "rng",
+          "state"
+        ],
+        "value": "2d799539f8bb0285"
+      },
+      {
+        "path": [
+          "rt",
+          "actionSeq"
+        ],
+        "value": 182
+      },
+      {
+        "path": [
+          "rt",
+          "active"
+        ],
+        "value": null
+      },
+      {
+        "path": [
+          "rt",
+          "reactUsed",
+          "uses:player-2:base:ability/reaper-cleave"
+        ],
+        "value": 20
+      },
+      {
+        "path": [
+          "rt",
+          "unitStatus",
+          "enemy-0"
+        ],
+        "value": "dead"
+      },
+      {
+        "path": [
+          "rt",
+          "outcome"
+        ],
+        "value": {
+          "winner": "player",
+          "reason": "eliminate"
+        }
+      }
+    ],
+    "eventCount": 1260
+  }
+]

@@ -1,0 +1,341 @@
+{
+ "contract": "wf-table/1",
+ "source": "REPORT.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "source",
+  "cases",
+  "native",
+  "implemented",
+  "gaps",
+  "evidence"
+ ],
+ "rows": [
+  {
+   "source": "src/ops/content/actor-check.test.ts",
+   "cases": [
+    "行動者表雙向驗證：${field} 壞值被拒、修正通過"
+   ],
+   "native": "content/check_cases.gd",
+   "implemented": "原kind/mp兩項mutation均有reject/repair native",
+   "gaps": "等待完整重驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/content/cond.test.ts",
+   "cases": [
+    "cond：core 表達式與營運 ref 根共同求值",
+    "opseffect：帳本、聲望、旗標、心情與工時",
+    "opseffect：節點、裂縫、命名、核心效果與延後生成佇列",
+    "opseffect：person def 只改最早實例，實例 id 只改指定人物"
+   ],
+   "native": "content/suite.gd",
+   "implemented": "原4例：ops roots/ref/ledger/rep/flag/mood/工時；core effect/節點rift/name/queues；同def最早人物與實例目標",
+   "gaps": "等待完整重驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/content/encounter-check.test.ts",
+   "cases": [
+    "遭遇檢查雙向：${label}",
+    "契約 encounter 引用雙向：${id}"
+   ],
+   "native": "content/check_cases.gd",
+   "implemented": "原11種遭遇＋2種contract ref mutation均有reject/repair native",
+   "gaps": "等待完整重驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/content/load.test.ts",
+   "cases": [
+    "load/check：base world 零錯且 pack 覆寫順序一致",
+    "check：壞航道端點被抓",
+    "check：舊地點鍵與引用拒絕，修回 place 後通過",
+    "check：事件 next 斷點被抓",
+    "check：OpsEffect 非法 account 被抓",
+    "grid check 雙向：${example.name}",
+    "grid check：港可在潮海、不同圖 footprint 可同座標",
+    "grid check CLI：壞圖 exit 1、修正後 exit 0"
+   ],
+   "native": "content/check_cases.gd;content/cli_entry.gd;tests/godot/ops/content_cli_regression.py --case check",
+   "implemented": "base/override/immutability與4錯誤原regex；grid40全部18種破壞/修復原regex與loader零error、港潮海/跨圖同座標正例。原CLI bad row1/repair0已映射真headless child與check.main。",
+   "gaps": "全部修訂native待驗，CLI subprocess兩案例尚未啟動；不把靜態/既有helper計綠。",
+   "evidence": "2026-12-08 complete source assertion mapping prepared; actual native pending"
+  },
+  {
+   "source": "src/ops/content/start.test.ts",
+   "cases": [
+    "開局裝備含部件層與彈藥，舊字串合法，錯槽／缺部件能被檢查擋下",
+    "ops 情境有內容輪數上限，部署欄與出口不重疊",
+    "start：JSON 往返相等、帳本不變量與 seeded 開局",
+    "開場劇情：第 0 天就是待選事件，處理前不能出擊，處理完不在第一天重抽"
+   ],
+   "native": "content/suite.gd;world/oracle_cases.gd;time/suite.gd _opening_story;sortie/oracle_suite.gd anchored clear scenario",
+   "implemented": "seed7真開局完整state/events/RNG與TS canonical hash parity consumer",
+   "gaps": "opening funeral/credit-call/阻sortie/選擇/次日不重抽、scenario round/deploy/exits 已由integration加入明確label；全部等待動態綠；legacy loadout/錯槽專例尚缺",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/content/worldgen.test.ts",
+   "cases": [
+    "RLE 往返：單字元省略數字、空白區域、長列與不合法輸入",
+    "同設定同種子逐位元相同；交界雜訊不擴散，地點 footprint 不被覆蓋",
+    "--check 實際 CLI：樣本內容通過、壞輸入非零，修回後重新通過"
+   ],
+   "native": "content/worldgen_cases.gd;content/cli_entry.gd;tests/godot/ops/content_cli_regression.py --case worldgen",
+   "implemented": "RLE全原向量、兩樣本逐byte生成、鄰格噪訊/site鎖定/base checker；原CLI10 mutation+overlap/repair與base/clean共14 child case完整映射，輸入/output/log只在.gitignored .godot-tools/ops。",
+   "gaps": "CLI實際退出碼/輸出regex待跑；worldgen native生成也未實跑。",
+   "evidence": "2026-12-08 true process regression prepared, AST valid; no engine executed"
+  },
+  {
+   "source": "src/ops/state/clock.test.ts",
+   "cases": [
+    "clock：dom 與潮相對照",
+    "clock：改 calendar 週期生效",
+    "clock：蝕曆年由 epochMonth／monthsPerYear 算，元年為 1"
+   ],
+   "native": "state/suite.gd",
+   "implemented": "dom/phase/epoch/year、替代10日週期、跨年與非法day均有native",
+   "gaps": "等待完整重驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/state/ids.test.ts",
+   "cases": [
+    "ids：跨前綴唯一，存檔後決定性續號"
+   ],
+   "native": "state/suite.gd",
+   "implemented": "跨prefix唯一、clone保存counter續號、非法prefix不改counter",
+   "gaps": "等待完整重驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/state/ledger.test.ts",
+   "cases": [
+    "ledger：折疊相等，外源 ref 必須存在",
+    "ledger：負存量拒絕且不記帳不發事件",
+    "ledger：買賣兩筆互填 counter",
+    "ledger：竄改 balances 被抓"
+   ],
+   "native": "state/suite.gd",
+   "implemented": "原四項行為均有native正反例; source post-before-emit failed callback observer",
+   "gaps": "待完整重驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/state/omens.test.ts",
+   "cases": [
+    "stage：潮前三日、漲潮、退潮三日、小潮、平潮",
+    "tide：潮級基本值與漲潮日的天象修正（delta 上限 3、set 優先、多 set 取最大）",
+    "omens：cycle 相位自蝕曆元年起、排定型與湧現型",
+    "omen 旗：寫入 `omen:<名>`、窗外刪除、不碰其他旗",
+    "base 蝕曆：連珠潮只在開局第 40 蝕月初一排定、之後十年內不湧現；大潮每年兩三次",
+    "日結：tick 寫 omen 旗與潮級，事件 when 可用 omen／tide tag 與 calendar.tide",
+    "check：天象週期驗證能擋壞資料、base 全過",
+    "base 迫月週期 7.5 蝕月（210 日）：大潮輪流落在朔潮與望潮"
+   ],
+   "native": "state/suite.gd;content/check_cases.gd",
+   "implemented": "stage/tide/cycle/emerge/flag/210日、十年20..30大潮/唯一40月連珠、40年迫月朔望、5種omen週期validator反例",
+   "gaps": "完整tick寫旗/事件Cond tag跨線整合待驗",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/actors.test.ts",
+   "cases": [
+    "行動者地形不變量雙向：永不進不可進格，地面永不在深蝕",
+    "行動者卡死偵測：沒有連續十天同goal且未移動；開局與每日數量40至200",
+    "行動者同seed重播相同，選目標不修改輸入且每天最多重算一次",
+    "行動者生成上限200不再生"
+   ],
+   "native": "world/actor_cases.gd;world/actor_long_cases.gd;world/oracle_cases.gd",
+   "implemented": "原4案已完整斷言映射actor_long：seed7連續35日地形/invariant正反、seed1連續35日10日卡死/40..200人口、seed2兩次14日全actors/RNG/events與plan無修改、真實swarm逐個生到200封頂；原短case與day1 TS trace保留。",
+   "gaps": "新actor_long尚未編譯/實跑。可按--ops-world-case=actor_long --ops-actor-case=terrain|stuck|replay|cap自然分段；原長日數不刪減。",
+   "evidence": "2026-12-08 world-regression 親讀來源/fixture/Result靜態稽核；native仍pending，逐案見 ../godot-ops-world-regression/audit.json"
+  },
+  {
+   "source": "src/ops/world/blight.test.ts",
+   "cases": [
+    "蝕塊：每塊 7–12 格且連通，地形受限時允許不足 7 格",
+    "蝕塊：深度與 sinceDay 的潮月門檻一致",
+    "蝕塊：LIFO 收縮後 patches 仍為開裂順序前綴，最後才退核",
+    "蝕塊：城邦 footprint 任一格被蝕 iff 裂獸 ownerOverride，乾淨後恢復一潮月",
+    "蝕塊：菌絲最年輕塊未 burned 不退，燃燒後退且不跳過核",
+    "蝕塊：開裂 1 格、錨到 3×3，核塊永遠含 at",
+    "蝕塊：同 seed 開局及擴散結果完全相同",
+    "蝕塊：rebuildBlightIndex 後索引與 patches 完全一致，壞索引驗證會紅",
+    "天象掛鉤：spreadDelta 被呼叫且改變當潮擴散塊數",
+    "天象掛鉤：anchorInstant 被呼叫且當日跳過 opening 剩餘天數",
+    "蝕核城：孟買 5×5 全核、半徑 15–25 格且三 seed 可重播",
+    "裂縫口：落格建動態地點、契約指 site，閉合只保留遺跡或移除"
+   ],
+   "native": "world/blight_cases.gd;world/oracle_cases.gd",
+   "implemented": "連通/地形/size/depth/LIFO/index正反、patch完整TS trace consumer; failure_cases exact missing/overlap error and written prefix",
+   "gaps": "mycelium burned、城市恢復、兩種天象hook、3seed孟買、rift-site關閉兩分支需補",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "cases": [
+    "停泊安全：敵對接觸不開遭遇且 AI 不追船，失守城例外",
+    "巡邏敵意：初始聲望與 hostile 外交不停船，rep −30 或 war 才攔截",
+    "wary 只發 Sighted：商隊與獵團依 stance、不停船且 AI 繞船",
+    "actors：逐格接觸停船，pendingEncounter 凍結 pos 並保留 pendingTicks，同一對一天只一次",
+    "actors：迴避速度恰為 1.2 倍自動成功、不耗 RNG；未達門檻擲骰，燃料乘二",
+    "actors：sail actor 每天追新位置，速度相等即下令拒絕 cannot-catch",
+    "actors：四選 prompt 列出禁用理由，交涉讀表，航 @名解析到行動者，政策只選合法項",
+    "actors：AI aiChoice 使用表權重，swarm 禁交涉，逃跑失敗產生 ambush",
+    "actors：同 seed 接觸與四選事件重播相同",
+    "actors：intercept 由 force 展開、swarm 預算生成，第三方敵對 third、友軍 ally 可載入"
+   ],
+   "native": "world/actor_cases.gd;world/encounter_fixture.gd;world/encounter_contact_cases.gd;world/encounter_choice_cases.gd;world/encounter_battle_cases.gd;world/encounter_cases.gd",
+   "implemented": "原10案已逐斷言映射：停泊失守、patrol四門檻、wary避船、逐格/冷卻/無油/終局、1.2速度/燃料、追位置、prompt/policy/parley、swarm ambush/helpless劫掠、同seed全圖、force/swarm/third/ally真scenario與傷亡結算。入口--ops-world-case=encounter，另--ops-encounter-case自然分案。保既有短case。",
+   "gaps": "新增完整10案尚未編譯/實跑；不可將靜態映射當原生通過。speed另含JSON float1.0與int1的真choose結果/全state一致反例。",
+   "evidence": "2026-12-08 world-regression 親讀來源/fixture/Result靜態稽核；原undefined/truthiness斷言已按原語義校準，完整graph不放寬；native仍pending，逐案見 ../godot-ops-world-regression/audit.json"
+  },
+  {
+   "source": "src/ops/world/fog.test.ts",
+   "cases": [
+    "迷霧：known 是觀測當日真值子集，移動後舊情報不洩漏新位置",
+    "行動者效果：spawnActor、setGoal、reveal 通過已載入資料與拒絕錯誤目標"
+   ],
+   "native": "world/fog_cases.gd;world/oracle_cases.gd",
+   "implemented": "原兩案例全部斷言已映射：真add_rift/far來源、known timestamp/visible/actor snapshots與blight逐格真值、舊/新seen位置與reveal期滿；獨立fixture真spawnActor→setGoal→missing拒絕→reveal成功→days0拒絕。保fog TS trace consumer。",
+   "gaps": "新增完整兩案尚未編譯/實跑；world七trace尚未錄製，不能列綠。",
+   "evidence": "2026-12-08 world-regression 親讀來源並補完整兩案；native pending，詳 ../godot-ops-world-regression/audit.json"
+  },
+  {
+   "source": "src/ops/world/grid.test.ts",
+   "cases": [
+    "已知最短成本：${example.name}",
+    "無路徑回 undefined；原地為零成本",
+    "A* 成本等於 Dijkstra：固定 seed 隨機 200 張小圖",
+    "RLE、八鄰、視野、frontier 與座標幾何",
+    "floodFill 連通、恰 size、可達上限與相同 seed 可重播",
+    "footprint 預設、奇數 size 與顯式 footprint 優先",
+    "fixture 兩張圖、六地點、兩航道、各層與每個 WorldDB 的快取"
+   ],
+   "native": "world/suite.gd;content/check_cases.gd",
+   "implemented": "原12已知最短成本、200張seed40200獨立Dijkstra成本/path不變量、RLE/幾何/frontier/flood可達上限/footprint、grid40 raster與alias跨WorldDBcache均已寫native",
+   "gaps": "完整動態pending；暗區全圖fog專例尚待逐項核對",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "cases": [
+    "開局不建事件塊，北岸新建永久淺蝕；去重、索引、pressure 排除；占格不覆寫、不連通取最大塊、無可用格記事件",
+    "北岸七格深蝕轉淺：保留殘格、刪空塊、拆斷塊，去重且 pressure 排除事件塊",
+    "王跡啟用範圍、候選日與三條 RNG 獨立；無合約也依日四站北行；重送不重發、三約五消息與王跡失效",
+    "批次逐日同結果；北郊最近有效裂縫同距取字典序，封閉不抬，cap A且不疊第二級",
+    "checkWorld 以真實資料驗正反例：空候選、越界、不連通與錯引用",
+    "presence：不入隊列／不行動、阻格，單體／部位／AoE 與偽造指令均不能傷牠",
+    "presence：敵我沿用潮懼 -10，wait resumed 不重施；勝負與戰果忽略在場者",
+    "迎戰：拍二拒絕，gate 顯式命令只插隊一次、不扣 AP、不搶目前回合",
+    "捕捉：保留潮脊原部位條件，首次成功即 runtime 鎖定並停止光環",
+    "presence／迎戰指令：save snapshot 與 replay hash 相等",
+    "UI：presence 公開標記不可點選／循環選取，確認迎戰後才送命令，auto 不迎戰",
+    "邀請可拒可接，拒絕不出戰；灣內遠端援防船不傳送，未明確迎戰仍不可打",
+    "捕捉戰果只入庫一次；不同sortie／非gate偽造拒絕；wallOutcome不改城市歸屬",
+    "營運存讀：北行、gate待選、接受與capture鎖沿指令重播，不重跑戰鬥"
+   ],
+   "native": "world/lord_shift_cases.gd;world/lord_route_cases.gd;world/lord_check_cases.gd;world/presence_battle.gd;world/presence_save.gd;sim/lord_replay.gd;tests/godot/ui/battle/presence_spec.gd",
+   "implemented": "前5個E4/E2原斷言已逐項映射lord_shift/lord_route/lord_check：永久淺蝕/深塊拆分、RNG/北行/合約/最近rift/驗證器6變異；中間5個Battle案例映射presence_battle/save，正式Rules/AI query/Save/Replay與原termination條件。E5兩案與長replay在sim/lord_replay；UI presence295由UI battle頁presence_spec承接。",
+   "gaps": "新增10案的原生測試尚未編譯/實跑；E5與長replay及UI映射同樣未綠。不得將靜態映射當14案完整驗收。",
+   "evidence": "2026-12-08 world-regression 親讀來源/fixture/Result靜態稽核；原undefined/truthiness斷言已按原語義校準，完整graph不放寬；native仍pending，逐案見 ../godot-ops-world-regression/audit.json"
+  },
+  {
+   "source": "src/ops/world/market.test.ts",
+   "cases": [
+    "market：基價乘狀態、聲望及節點局勢；弦月固定 seed 刷新",
+    "market：每次買賣兩筆帳、批次拒絕原子性與帳本守恆",
+    "market：篩選器排除未開放機型，流出後刷新可售且不改內容",
+    "market：新型上市一潮月內乘 1.5，之後回到基價",
+    "market：restricted 機甲轉賣成功才流出，maker rep 扣 15，拒絕交易保持原子性",
+    "market：護航補貨並解除加價、scarcity 一潮月、封港停止交易刷新",
+    "market：trade 互列夥伴已釋出可售機型並折價，restricted 不因條約外流",
+    "marketReputation 唯讀查詢沿用動態與固定機架的最低門檻及通用豁免"
+   ],
+   "native": "world/economy_cases.gd;world/oracle_cases.gd",
+   "implemented": "價格/雙帳原子/neap/blockade/護航scarcity/轉售latest雙分支rep−15/leakmodel與immutable content",
+   "gaps": "上市月倍率、SS/SSS篩選、trade import、唯讀rep最小門檻尚缺",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/move.test.ts",
+   "cases": [
+    "move：連續航行總天數等於 ceil(Σcost/mp)，sail 不耗 tick 或燃料",
+    "move：直達不慢於中途懸停一天再走，停船清空 carry",
+    "move：每個移動日恰扣一次燃料，經過深蝕格當日乘二",
+    "move：航行中等7與七次等1事件序列相同",
+    "move：pendingBattle與pendingChoices凍結位置與燃料",
+    "move：船永不進不可進格，不能到達時不改狀態",
+    "move：跨圖航道估計包含等船天數，到站收票價",
+    "move：燃料不足與未知行動者拒絕，野外不能停泊"
+   ],
+   "native": "world/move_cases.gd;world/oracle_cases.gd",
+   "implemented": "sail不tick/fuel、總成本ceil、雙燃料/單日一次、pending凍結、no-route/unknown actor/no-place、move TS trace consumer",
+   "gaps": "直達vs拆段、wait7vs七wait1、跨圖lane等待票價、insufficient-fuel專例尚缺",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/places.test.ts",
+   "cases": [
+    "places：地點蝕深、距離鄰接、城邦失守與收復"
+   ],
+   "native": "world/blight_cases.gd;world/oracle_cases.gd",
+   "implemented": "placeDaily2經patch與rift真正調用",
+   "gaps": "城市失守/收復/鄰接單獨斷言尚缺",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/pressure.test.ts",
+   "cases": [
+    "pressure：每日與蝕域月累積；平日不開裂縫",
+    "pressure：大潮泊松與落點可重播、落點不重疊"
+   ],
+   "native": "world/pressure_cases.gd",
+   "implemented": "兩原案例全部斷言已映射：非spring每日與蝕域月累積、RNG不變、Poisson零/負值；高壓雙run完整graph相等、rift落點不重疊/存在/phase/width。",
+   "gaps": "尚未實跑；只新增映射不列綠。",
+   "evidence": "2026-12-08 world-regression 親讀來源/fixture/Result靜態稽核；native仍pending，逐案見 ../godot-ops-world-regression/audit.json"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "cases": [
+    "聲望門檻：原規則可見的勢力機拒買原子性，達門檻可買（a、b）",
+    "通用三系在聲望 0 可買；流出與 maker generic 不設門檻（c）",
+    "restricted 國家機聲望達標才列出；快取列表用同一規則（e）",
+    "固定 frame 清單按最低門檻；任一通用登記即可公開；maker 地盤也擋",
+    "presence 發包不佔地，未指定 issuer 時有領地勢力優先",
+    "內容檢查拒絕不存在的 override model、越界值與不存在的 presence"
+   ],
+   "native": "world/rep_gate_cases.gd",
+   "implemented": "六原案例全部斷言已映射：批買原子性/通用與流出/受限列表快取/最低門檻與maker地盤/presence發包/override與presence內容錯誤。WorldView保原get/all/require個別spread覆寫語義。",
+   "gaps": "尚未編譯或實跑，不能列綠。",
+   "evidence": "2026-12-08 world-regression 親讀來源/fixture/Result靜態稽核；native仍pending，逐案見 ../godot-ops-world-regression/audit.json"
+  },
+  {
+   "source": "src/ops/world/resupply.test.ts",
+   "cases": [
+    "停泊時逐台補滿，總價入帳且帳本守恆",
+    "現金不足時只補可支付的發數且現金非負",
+    "航行途中不補彈且 state 不變"
+   ],
+   "native": "world/economy_cases.gd",
+   "implemented": "原3案例逐台補滿/affordable parcial/航行不補均對應",
+   "gaps": "尚未實跑",
+   "evidence": "static mapping; complete native verification pending"
+  },
+  {
+   "source": "src/ops/world/rifts.test.ts",
+   "cases": [
+    "rifts：大潮轉移表與非大潮不轉移",
+    "rifts：殺捕錨、養裂保留錨齡且 fedCount 只加一次",
+    "rifts：兩次大潮防守封印、潮月退區到 closed",
+    "rifts：selfClose 一個大潮後關閉，不產生錨"
+   ],
+   "native": "world/blight_cases.gd;world/oracle_cases.gd",
+   "implemented": "殺捕錨/重複日fed與age、opening→anchor→unanchor→sealing→sealed→recede TS trace consumer; failure_cases phase/pressure/ruin partial failure order",
+   "gaps": "selfClose與完整轉移表/守軍契約整合未獨驗",
+   "evidence": "static mapping; complete native verification pending"
+  }
+ ]
+}

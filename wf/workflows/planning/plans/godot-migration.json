@@ -17,7 +17,7 @@
    "dependency": "工具準備驗收後",
    "contract": "僅領導整合共享入口、資源排程、完整suite、建置/退役；各工人不可碰",
    "gate": "全功能矩陣與無Node主入口；文件lint；git身份/大小",
-   "status": "proposed-not-dispatched"
+   "status": "latest-windows-ready-passed-web-export-pck-passed-latest-web-ready-unverified-cdp-handshake-timeout"
   },
   {
    "id": "foundation",
@@ -25,7 +25,7 @@
    "dependency": "工具準備驗收",
    "contract": "凍結資料形狀、PCG32/JSON/FNV/NumExpr；不改內容id與值",
    "gate": "原core全語義與已知向量；scalar/clone/JSON正反例",
-   "status": "proposed-not-dispatched"
+   "status": "verified-3b07a37a"
   },
   {
    "id": "content",
@@ -33,7 +33,7 @@
    "dependency": "foundation的ids/hash型別",
    "contract": "loader/pack/registry/schema；檔案I/O只在platform；content來源唯讀",
    "gate": "全包counts/ids/hash與負例；匯出manifest完整",
-   "status": "proposed-not-dispatched"
+   "status": "combat-loader-verified-world-pending"
   },
   {
    "id": "rules",
@@ -41,7 +41,7 @@
    "dependency": "foundation/content綠",
    "contract": "全rules單一擁有者；外部try_command/preview_command與BattleResult固定",
    "gate": "每步事件狀態等價、6黃金與原回歸",
-   "status": "proposed-not-dispatched"
+   "status": "173-source-recorded-150-native-fully-verified-d2-15-effects8-pending"
   },
   {
    "id": "ai_sim",
@@ -49,7 +49,7 @@
    "dependency": "rules查詢與command契約",
    "contract": "ai只用query/preview；session為全部呼叫端入口；保存JSON外形",
    "gate": "AI決定性、拒絕0、搜索/撤退正反例、save/replay",
-   "status": "proposed-not-dispatched"
+   "status": "ai66-old-consumer-six-joint-goldens-save-and-async-two-paths-verified-full-coverage-pending"
   },
   {
    "id": "ops_foundation",
@@ -57,7 +57,7 @@
    "dependency": "foundation/content",
    "contract": "WorldDB/Clock/Ledger/Loc與純world函式，供其他ops線使用",
    "gate": "對應原world/state/content所有測試與圖生成資料一致",
-   "status": "proposed-not-dispatched"
+   "status": "in-progress-godot-ops-foundation"
   },
   {
    "id": "ops_services",
@@ -65,7 +65,7 @@
    "dependency": "ops_foundation的state/content凍結",
    "contract": "不改共享型別；需求由ops整合者仲裁；原資料規則不變",
    "gate": "crew/contracts/war單元、帳本/戰爭/成長不變量",
-   "status": "proposed-not-dispatched"
+   "status": "in-progress-godot-ops-services"
   },
   {
    "id": "ops_integration",
@@ -73,15 +73,15 @@
    "dependency": "ops_foundation/services與battle session",
    "contract": "八段日循環、命令交易、出戰結果、戰役重播只有一線整合",
    "gate": "6戰役黃金、campaign fixture、begin/finish/cancel與互動/自動等價",
-   "status": "proposed-not-dispatched"
+   "status": "representative-opening-sortie-result-save-load-flow-17-0-full-coverage-pending"
   },
   {
    "id": "ui",
    "write_scope": "game/ui/battle/、game/ui/ops/、game/ui/shared/、scenes/battle/、scenes/ops/、scenes/shared/、tests/godot/ui/",
    "dependency": "battle/ops session接口凍結",
-   "contract": "shared/grid/input/theme單一擁有者；如再拆battle/ops先列精確領地；不得直連rules/ai",
+   "contract": "shared/grid/input/theme單一owner；三頁真場景與122原戰鬥案例對照，完整原設定15案；早期213/0僅小fixture部分assert，已補原setup/assert父審及來源37/0，正式9案348/0；先遷移，美化延後，非阻塞AI仍必要",
    "gate": "原e2e相關案例與真場景輸入；大地圖只渲染可視區",
-   "status": "proposed-not-dispatched"
+   "status": "frozen-routes-and-battle-necessary-gates-passed-ops-first-page-timeout-unverified"
   },
   {
    "id": "wiki",
@@ -89,15 +89,15 @@
    "dependency": "content raw file API凍結；shared UI由UI線提供",
    "contract": "完整百科索引卡片與可見度；不可寫game/ui/shared",
    "gate": "現有wiki單元與e2e語義；hidden不可經搜尋/引用洩露",
-   "status": "proposed-not-dispatched"
+   "status": "native-wiki-ast-and-small-scene-gates-verified-full-regression-pending"
   },
   {
    "id": "tooling",
    "write_scope": "game/tools/、tests/godot/tools/",
    "dependency": "sim/ops API凍結",
-   "contract": "遊戲MCP協定與CLI/probe/fuzz/health；上游開發MCP外掛獨立",
+   "contract": "遊戲MCP/CLI/probe/fuzz/health；fuzz最多caller+Python+2workers同2CPU/低priority/repoenv，一件sole workload；deadline含初始化，全join/wait；zero與2000ms初始化中止、seed2218/random/jobs1真trial終局已驗；場內中止/同seed來源等價未驗",
    "gate": "實際headless程序協定／CLI smoke；無Node執行；非法輸入失敗",
-   "status": "proposed-not-dispatched"
+   "status": "necessary-mcp-campaign-smoke-11-0-stdio-loopback-root-readonly-verified-fuzz-init-deadline-and-one-trial-passed-full-coverage-pending"
   }
  ]
 }

@@ -1,0 +1,1045 @@
+[
+  {
+    "name": "battle_list_scenarios",
+    "title": "列出戰鬥情境、地圖、陣營與目標",
+    "description": "列出戰鬥情境、地圖、陣營與目標。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_new",
+    "title": "建立戰鬥",
+    "description": "建立戰鬥。預設玩家 player、自動推進 AI；spectate 為全 AI 觀戰。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "playerSlot": {
+          "type": "string"
+        },
+        "spectate": {
+          "type": "boolean"
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "autoAdvance": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_observe",
+    "title": "觀察戰況",
+    "description": "觀察戰況。brief 每台一行，full 含部位層；map 顯示 ASCII 地圖，未知格為 ?。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "detail": {
+          "enum": [
+            "brief",
+            "full"
+          ]
+        },
+        "map": {
+          "type": "boolean"
+        },
+        "window": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "w": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "w",
+            "h"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_legal_actions",
+    "title": "列出可執行動作；unit=all 列本輪尚可輪到的玩家單位，非當前單位尚無合法動作",
+    "description": "列出可執行動作；unit=all 列本輪尚可輪到的玩家單位，非當前單位尚無合法動作。maxMoves／maxTargets 限制每台可達格／每能力目標數。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "maxMoves": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "maxTargets": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_act",
+    "title": "執行 action",
+    "description": "執行 action。actor 可省略；move 可用 to 座標簡寫。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "move"
+                  ]
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "move"
+                  ]
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "to"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "useAbility"
+                  ]
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "ability": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string"
+                    },
+                    "part": {
+                      "type": "string"
+                    },
+                    "cell": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "y": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "ability"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "wait",
+                    "end",
+                    "retreat",
+                    "eject"
+                  ]
+                },
+                "actor": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_act_many",
+    "title": "依序執行 actions；預設拒絕即停，遇戰鬥結束或非人類回合必停",
+    "description": "依序執行 actions；預設拒絕即停，遇戰鬥結束或非人類回合必停。observe=true 附精簡戰況。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "move"
+                    ]
+                  },
+                  "actor": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "y": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "move"
+                    ]
+                  },
+                  "actor": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "useAbility"
+                    ]
+                  },
+                  "actor": {
+                    "type": "string"
+                  },
+                  "ability": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "object",
+                    "properties": {
+                      "unit": {
+                        "type": "string"
+                      },
+                      "part": {
+                        "type": "string"
+                      },
+                      "cell": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "y": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "ability"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "wait",
+                      "end",
+                      "retreat",
+                      "eject"
+                    ]
+                  },
+                  "actor": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "stopOnReject": {
+          "type": "boolean",
+          "default": true
+        },
+        "observe": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "id",
+        "actions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_step_ai",
+    "title": "推進 AI：command 一指令、unit 一台、human／player 到玩家、end 到結束（遇玩家仍停止）",
+    "description": "推進 AI：command 一指令、unit 一台、human／player 到玩家、end 到結束（遇玩家仍停止）。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "until": {
+          "enum": [
+            "command",
+            "unit",
+            "human",
+            "player",
+            "end"
+          ]
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_auto",
+    "title": "全 AI 跑完戰鬥，回勝負、存活、事件計數與 sim 相同的 hash",
+    "description": "全 AI 跑完戰鬥，回勝負、存活、事件計數與 sim 相同的 hash。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "scenario"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_save",
+    "title": "保存戰鬥",
+    "description": "保存戰鬥。path 相對專案根或絕對；省略則回存檔字串。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_load",
+    "title": "從 save 字串或 path 重播存檔，驗證 AI 指令與 hash，建立新 session",
+    "description": "從 save 字串或 path 重播存檔，驗證 AI 指令與 hash，建立新 session。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "save": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_events",
+    "title": "讀可見事件中文行",
+    "description": "讀可見事件中文行。since 是含該序號的游標，next 可供下次查詢。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "since": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "battle_close",
+    "title": "關閉戰鬥並釋放 session",
+    "description": "關閉戰鬥並釋放 session。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_new",
+    "description": "開新戰役，回傳 id 與畫面摘要。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "start": {
+          "type": "string",
+          "default": "default"
+        }
+      },
+      "required": [
+        "seed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_view",
+    "description": "看畫面與自上次 view 以來的新 log；log 為最多行數（預設 20），較早的省略行數另列；map=true 附世界圖（航行天數／燃料）。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "log": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 20
+        },
+        "map": {
+          "type": "boolean",
+          "description": "附世界圖：可達節點的航行天數與燃料"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_actions",
+    "description": "列出 cmd（傳 campaign_act.command）或 tool＋args（呼叫指定工具）；verbs=true 另附文字指令動詞表。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "verbs": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_sortie_preview",
+    "description": "唯讀出戰情報：地圖、敵軍、目標、輪數與裂縫；sortie 與 begin 相同。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "sortie": {
+          "type": "object",
+          "properties": {
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mech": {
+                    "type": "string"
+                  },
+                  "seats": {
+                    "type": "object"
+                  },
+                  "controlMode": {
+                    "type": "string"
+                  },
+                  "crew": {
+                    "type": "string",
+                    "enum": [
+                      "ai"
+                    ],
+                    "description": "AI 自駕或輔駕；空座位時以 scripted 控制"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_sortie_begin",
+    "description": "建立戰役互動出戰；用 battle_* 指揮，結束後 campaign_sortie_finish 回寫，或 campaign_sortie_cancel 取消。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "sortie": {
+          "type": "object",
+          "properties": {
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mech": {
+                    "type": "string"
+                  },
+                  "seats": {
+                    "type": "object"
+                  },
+                  "controlMode": {
+                    "type": "string"
+                  },
+                  "crew": {
+                    "type": "string",
+                    "enum": [
+                      "ai"
+                    ],
+                    "description": "AI 自駕或輔駕；空座位時以 scripted 控制"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "spectate": {
+          "type": "boolean"
+        },
+        "autoAdvance": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_sortie_finish",
+    "description": "把已結束的互動出戰戰果回寫戰役，保留戰鬥供 battle_events 查閱。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_sortie_cancel",
+    "description": "取消互動出戰並關閉戰鬥，戰役狀態不變。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_act",
+    "description": "送 command 或 text，二擇一；出戰由 AI 結算並保存重播紀錄。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "command": {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "string",
+              "enum": [
+                "look",
+                "talk",
+                "go",
+                "map",
+                "sail",
+                "dock",
+                "drift",
+                "wait",
+                "board",
+                "accept",
+                "drop",
+                "sortie",
+                "assign",
+                "queue",
+                "reorder",
+                "devour",
+                "accompany",
+                "trade",
+                "hire",
+                "fire",
+                "explore",
+                "wake",
+                "choose",
+                "pay",
+                "borrow",
+                "save",
+                "load",
+                "help"
+              ]
+            }
+          },
+          "required": [
+            "v"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_advance",
+    "description": "等待 days 天；遇待選事件暫停，choose 後接續剩餘天數。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "days"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_auto",
+    "description": "全自動跑 N 蝕月，回每月摘要、最終帳本與 hash；不建立互動 session。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "months": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "greedy",
+            "random"
+          ]
+        },
+        "start": {
+          "type": "string",
+          "default": "default"
+        },
+        "battles": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "seed",
+        "months",
+        "policy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_save",
+    "description": "回傳可重播的 blob；可選 path 寫入檔案（相對專案根或絕對路徑）。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_load",
+    "description": "從 blob（物件或 JSON 字串）或 path 二擇一重播，成功後回新 id。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blob": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "campaign_close",
+    "description": "關閉一個戰役 session。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "campaign_new／load 回傳的 id"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ui_screenshot",
+    "title": "網頁戰場截圖",
+    "description": "用 headless Chromium 開網頁版戰場並截圖（PNG）。query 為 URL 查詢字串，例 scenario=scenario/skirmish-whitegloves&seed=1&spectate=1（自動補 anim=off）；spectate=1 為全 AI 觀戰，steps 每次呼叫 window.__battle.settle() 並等 settleMs 毫秒，讓 AI 往下跑。回傳圖片＋回合／行動者／勝負摘要。",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "URL 查詢字串（不含 ?）"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840,
+          "default": 1280
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 2160,
+          "default": 800
+        },
+        "settleMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000,
+          "default": 300,
+          "description": "載入後（及每個 step 後）等待毫秒"
+        },
+        "rebuild": {
+          "type": "boolean",
+          "description": "先重跑 vite build（dist 不存在時一定會跑）"
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200,
+          "default": 0,
+          "description": "載入後呼叫 settle() 的次數"
+        }
+      }
+    }
+  }
+]

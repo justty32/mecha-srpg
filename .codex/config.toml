@@ -1,6 +1,12 @@
-# 先於專案根執行 python -IB scripts/godot/mcp-native.py serve。
+# 先於專案根執行 python -IB scripts/godot/mcp-native.py serve --project .。
 # 僅此受信任 repo；不修改使用者全域設定。
 [mcp_servers.godot_native]
 url = "http://127.0.0.1:16505/mcp"
 startup_timeout_sec = 30
 tool_timeout_sec = 30
+
+[mcp_servers.mecha_srpg]
+command = "python"
+args = ["-IB", "scripts/godot/game-mcp.py"]
+startup_timeout_sec = 60
+tool_timeout_sec = 180

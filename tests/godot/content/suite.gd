@@ -1,6 +1,8 @@
 extends RefCounted
 
 const FileBoundaries = preload("res://tests/godot/content/file_boundaries.gd")
+const NumberParsing = preload("res://tests/godot/content/number_parsing_suite.gd")
+const ContentClone = preload("res://tests/godot/content/content_clone_spec.gd")
 const Files = preload("res://game/platform/content_files.gd")
 const Loader = preload("res://game/content/loader.gd")
 const Schema = preload("res://game/content/schema.gd")
@@ -12,6 +14,7 @@ const Ids = preload("res://game/core/ids.gd")
 
 
 static func run(t) -> bool:
+	print("CONTENT_SUITE reading schema and base")
 	var schema := Files.read_schema_defs()
 	t.eq(schema.errors, [], "schema file parses")
 	if not schema.errors.is_empty():
@@ -25,15 +28,45 @@ static func run(t) -> bool:
 	t.ok(vectors.ok, "content oracle parsed")
 	if not vectors.ok:
 		return false
-	t.ok(_check_base(t, base, schema.defs, vectors.value.base), "complete base comparison finished")
+	var args := Array(OS.get_cmdline_user_args())
+	if not "--content-skip-base" in args:
+		print("CONTENT_SUITE comparing complete base")
+		t.ok(_check_base(t, base, schema.defs, vectors.value.base), "complete base comparison finished")
+		print("CONTENT_SUITE complete base compared")
 	t.ok(vectors.value.cases.size() > 64, "legacy oracle covers parameterized positive and negative inputs")
-	for entry in vectors.value.cases:
+	var bounds := _case_bounds(args, vectors.value.cases.size())
+	t.ok(not bounds.is_empty(), "valid content case slice")
+	if bounds.is_empty():
+		return false
+	print("CONTENT_SELECTION start=", bounds[0], " stop=", bounds[1], " total=", vectors.value.cases.size())
+	for index in range(bounds[0], bounds[1]):
+		var entry: Dictionary = vectors.value.cases[index]
+		var started := Time.get_ticks_usec()
+		var failures: int = t.failed
+		print("CONTENT_CASE BEGIN index=", index, " ", entry.label)
 		t.ok(_check_case(t, entry, base, schema.defs), "case completed: " + entry.label)
+		print("CONTENT_CASE END index=", index, " failed=", t.failed - failures, " elapsed_us=", Time.get_ticks_usec() - started)
+	print("CONTENT_FOOTER begin")
 	t.ok(_check_immutable(t, schema.defs), "immutable DB checks completed")
 	t.ok(not Files.read_json("res://tests/godot/content/trailing-comma.txt").ok, "malformed JSON is rejected")
 	t.ok(not Files.read_json("res://tests/godot/content/nonexistent.json").ok, "missing JSON is reported")
 	t.ok(FileBoundaries.run(t), "JSON file boundary checks completed")
+	t.ok(NumberParsing.run(t), "exact JSON number parsing checks completed")
+	t.ok(ContentClone.run(t), "ContentDB and registry clone checks completed")
+	print("CONTENT_FOOTER end")
 	return true
+
+
+static func _case_bounds(args: Array, total: int) -> Array:
+	for arg: String in args:
+		if arg.begins_with("--content-cases="):
+			var limits := arg.trim_prefix("--content-cases=").split(":")
+			if limits.size() != 2 or not limits[0].is_valid_int() or not limits[1].is_valid_int():
+				return []
+			var first := int(limits[0])
+			var stop := int(limits[1])
+			return [first, stop] if first >= 0 and first <= stop and stop <= total else []
+	return [0, total]
 
 
 static func _view(db: ContentDB) -> Dictionary:

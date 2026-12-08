@@ -17,9 +17,9 @@
   {
    "id": "DN-M-01",
    "source": "../../design-notes/mechanics.md#2026-10-23-裁示含當晚多次補充",
-   "constraint": "形態：整個遊戲是網頁遊戲、無美術資源；SRPG 機甲戰場也用網頁做；網頁不好用才改 Godot-mono headless（UI 形式 2026-10-24 改為一般網頁遊戲元件＋快捷鍵，不走 MUD 風，見 USR-C01）",
+   "constraint": "形態：Godot 4.7／GDScript 的文字SRPG，Windows與Web共用Control主場景；保留按鈕、列表、面板、tooltip與快捷鍵，不走MUD。2026-12-08使用者要求替換技術棧，覆寫原網頁DOM與備選Godot條件。",
    "spec_section": "architecture.md#ui-adapter-的介面契約",
-   "note": ""
+   "note": "；原裁示文字：形態：整個遊戲是網頁遊戲、無美術資源；SRPG 機甲戰場也用網頁做；網頁不好用才改 Godot-mono headless（UI 形式 2026-10-24 改為一般網頁遊戲元件＋快捷鍵，不走 MUD 風，見 USR-C01）；技術選型覆寫來源：[Godot遷移](../godot-migration.md)。"
   },
   {
    "id": "DN-M-02",
@@ -31,9 +31,9 @@
   {
    "id": "DN-M-03",
    "source": "../../design-notes/mechanics.md",
-   "constraint": "地圖呈現用真方格（DOM／CSS 畫），不要字元格；格內用 CSS 形狀、顏色、文字",
+   "constraint": "地圖呈現保留真方格，不用字元格；Godot Control／繪圖顯示形狀、顏色、文字，以可視區限制工作量。DOM／CSS實作方式由2026-12-08遷移裁示取代。",
    "spec_section": "architecture.md#ui-adapter-的介面契約",
-   "note": ""
+   "note": "；原裁示文字：地圖呈現用真方格（DOM／CSS 畫），不要字元格；格內用 CSS 形狀、顏色、文字；技術選型覆寫來源：[Godot遷移](../godot-migration.md)。"
   },
   {
    "id": "DN-M-04",
@@ -241,9 +241,9 @@
   {
    "id": "DC-02",
    "source": "../../../decisions.md#2026-10-23-技術棧純-typescriptvite邏輯與-dom-分離",
-   "constraint": "純 TS＋Vite 無框架；邏輯純 TS 與 DOM 分離；node test runner＋happy-dom、Playwright headless（版本釘本機）；地圖 >120×120 用可視區渲染",
+   "constraint": "Godot 4.7／typed GDScript；純邏輯與Control場景分離；原生SceneTree headless測試與真場景輸入，Windows／Web發行；地圖>120×120用可視區。遊戲與預設原生測試/CI不執行Node／TS。",
    "spec_section": "architecture.md#模組與允許的依賴只能往下；architecture.md#architecture--模組邊界事件日誌與重播rng存檔headless-測試可視區介面；architecture.md#ui-adapter-的介面契約",
-   "note": ""
+   "note": "；原裁示文字：純 TS＋Vite 無框架；邏輯純 TS 與 DOM 分離；node test runner＋happy-dom、Playwright headless（版本釘本機）；地圖 >120×120 用可視區渲染；技術選型覆寫來源：[Godot遷移](../godot-migration.md)。"
   },
   {
    "id": "DC-C01",
@@ -416,9 +416,9 @@
   {
    "id": "USR-C01",
    "source": "../../../decisions/2026-10-24-bio-ui.md#2026-10-24-生物系兩類沒有餵養ui-走一般網頁遊戲元件使用者裁示fable-代決",
-   "constraint": "UI 走一般網頁遊戲標準：按鈕、列表、面板、tooltip；主要操作配快捷鍵（keymap 資料驅動、可改綁、按鈕與 tooltip 顯示鍵）；不做文字指令列；戰場是 DOM／CSS 真方格",
+   "constraint": "UI保留按鈕、列表、面板、tooltip；主要操作配資料驅動快捷鍵，按鈕與tooltip顯示鍵；不做文字指令列；戰場是真方格。2026-12-08轉Godot Control，追加美化延後，先完成遷移。",
    "spec_section": "architecture.md#ui-adapter-的介面契約",
-   "note": "2026-10-24 裁示；lead-impl-ui 已照此實作"
+   "note": "2026-10-24 裁示；lead-impl-ui 已照此實作；原裁示文字：UI 走一般網頁遊戲標準：按鈕、列表、面板、tooltip；主要操作配快捷鍵（keymap 資料驅動、可改綁、按鈕與 tooltip 顯示鍵）；不做文字指令列；戰場是 DOM／CSS 真方格；技術選型覆寫來源：[Godot遷移](../godot-migration.md)。"
   },
   {
    "id": "USR-C02",
@@ -447,6 +447,13 @@
    "constraint": "RulesRuntime.globals：battle.tide／battle.light 可求值；destructible 格依 feature hp 初始化（無則地形預設）；地物受損機制由 spec 提案一版",
    "spec_section": "data-model-world/scenario.md#地物受損提案待實作",
    "note": "2026-10-24；地物受損是 Fable 提案，待實作線；來源：lead-fix-scenario-ai REPORT（原文見 git 3fad8aea）"
+  },
+  {
+   "id": "USR-GODOT-01",
+   "source": "../godot-migration.md",
+   "constraint": "2026-12-08完整替換為Godot GDScript；先準備skills/MCP，保留玩法/資料相容，只做headless驗證；UI追加美化延後。完整功能、工具、發行、文件與舊入口退役均須驗收。",
+   "spec_section": "architecture.md",
+   "note": "舊tracked刪除需末端明確批准；歷史裁示保留於原source，不改寫歷史。"
   }
  ]
 }

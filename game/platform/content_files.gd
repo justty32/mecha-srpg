@@ -28,14 +28,32 @@ static func read_json(path: String) -> Dictionary:
 	return _read_json(path, _grammar())
 
 
+static func parse_json(source: String) -> Dictionary:
+	return _parse_json(source, _grammar())
+
+
 static func _read_json(path: String, grammar: RegEx) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return {"ok": false, "error": error_string(FileAccess.get_open_error())}
 	var source := file.get_as_text()
 	file.close()
+	return _parse_json(source, grammar)
+
+
+static func _parse_json(source: String, grammar: RegEx) -> Dictionary:
 	if grammar.search(source) == null:
 		return {"ok": false, "error": "SyntaxError: invalid JSON"}
+	# Godot String 無法保留 U+0000，不能讓合法 JSON 靜默換成 U+FFFD。
+	# 先走過完整跳脫單位；\\u0000 的字面反斜線不會被誤判。
+	var cursor := 0
+	while cursor < source.length():
+		cursor = source.find("\\", cursor)
+		if cursor < 0:
+			break
+		if source.substr(cursor, 6) == "\\u0000":
+			return {"ok": false, "error": "Unsupported Unicode: U+0000 cannot be represented by Godot String"}
+		cursor += 6 if source[cursor + 1] == "u" else 2
 	var parser := JSON.new()
 	if parser.parse(source) != OK:
 		return {"ok": false, "error": "SyntaxError: %s (line %d)" % [parser.get_error_message(), parser.get_error_line()]}

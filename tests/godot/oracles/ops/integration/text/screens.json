@@ -1,0 +1,1031 @@
+{
+  "default": {
+    "room": {
+      "id": "bridge",
+      "title": "艦橋",
+      "desc": [
+        "艦橋內傳來候鳥號引擎的低鳴。",
+        "終端的綠光落在你的手背上；契約、世界圖與帳本擠在同一面螢幕。",
+        "債務欄還亮著：24000 幣。",
+        "王跡　吉大港外灘：在。（最後目擊第 0 天）"
+      ],
+      "exits": [
+        "hangar",
+        "cargo"
+      ]
+    },
+    "log": [],
+    "panels": {
+      "namedLords": [
+        {
+          "lord": "base:monster/tidespine-chittagong",
+          "text": "吉大港外灘：在。",
+          "sinceDay": 0,
+          "status": "present"
+        }
+      ],
+      "ledger": [
+        {
+          "account": "cash",
+          "balance": 1200
+        },
+        {
+          "account": "debt",
+          "balance": 24000
+        },
+        {
+          "account": "stock:flesh",
+          "balance": 0
+        },
+        {
+          "account": "stock:fuel",
+          "balance": 40
+        }
+      ],
+      "roster": [
+        {
+          "id": "person-1",
+          "name": "阿九",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-2",
+          "name": "阿金",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-3",
+          "name": "伊爾瑟・布蘭特",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-4",
+          "name": "瑪拉・奧可耶",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-5",
+          "name": "盤古",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-6",
+          "name": "女媧",
+          "role": "technician",
+          "owed": 0
+        },
+        {
+          "id": "person-7",
+          "name": "手套",
+          "role": "crew",
+          "owed": 0
+        }
+      ],
+      "rifts": [
+        {
+          "id": "rift-11",
+          "place": "base:place/mumbai",
+          "map": "base:map/longland",
+          "x": 111,
+          "y": 101,
+          "name": "孟買",
+          "patches": 41,
+          "cells": 362,
+          "phase": "anchored",
+          "width": "A"
+        }
+      ],
+      "queue": [
+        {
+          "id": "job-21",
+          "kind": "repair",
+          "target": "mech-8",
+          "done": 0,
+          "need": 10,
+          "priority": 0
+        }
+      ],
+      "ship": [
+        {
+          "place": "base:place/dhaka",
+          "map": "base:map/longland",
+          "x": 132,
+          "y": 94,
+          "destination": null,
+          "daysLeft": 0,
+          "fuel": 40,
+          "hull": 70
+        }
+      ]
+    },
+    "actions": [
+      {
+        "id": "look:{\"v\":\"look\"}",
+        "label": "環顧四周",
+        "cmd": {
+          "v": "look"
+        },
+        "group": "bridge",
+        "key": "l",
+        "tooltip": "環顧四周（l）"
+      },
+      {
+        "id": "save:{\"v\":\"save\"}",
+        "label": "存檔",
+        "cmd": {
+          "v": "save"
+        },
+        "group": "system",
+        "key": "s",
+        "tooltip": "存檔（s）"
+      },
+      {
+        "id": "help:{\"v\":\"help\"}",
+        "label": "指令說明",
+        "cmd": {
+          "v": "help"
+        },
+        "group": "system",
+        "key": "Escape",
+        "tooltip": "指令說明（Escape）"
+      },
+      {
+        "id": "go:hangar:{\"v\":\"go\",\"room\":\"hangar\"}",
+        "label": "走到機庫",
+        "cmd": {
+          "v": "go",
+          "room": "hangar"
+        },
+        "group": "rooms",
+        "key": "F2",
+        "tooltip": "走到機庫（F2）"
+      },
+      {
+        "id": "go:cargo:{\"v\":\"go\",\"room\":\"cargo\"}",
+        "label": "走到貨艙",
+        "cmd": {
+          "v": "go",
+          "room": "cargo"
+        },
+        "group": "rooms",
+        "key": "F6",
+        "tooltip": "走到貨艙（F6）"
+      },
+      {
+        "id": "map:{\"v\":\"map\"}",
+        "label": "查看世界圖",
+        "cmd": {
+          "v": "map"
+        },
+        "group": "bridge",
+        "key": "m",
+        "tooltip": "查看世界圖（m）"
+      },
+      {
+        "id": "board:{\"v\":\"board\"}",
+        "label": "查看契約板",
+        "cmd": {
+          "v": "board"
+        },
+        "group": "bridge",
+        "tooltip": "查看契約板"
+      },
+      {
+        "id": "board:{\"v\":\"board\",\"contract\":\"contract-20\"}",
+        "label": "查看清剿：達卡",
+        "cmd": {
+          "v": "board",
+          "contract": "contract-20"
+        },
+        "group": "bridge",
+        "tooltip": "查看清剿：達卡"
+      },
+      {
+        "id": "accept:{\"v\":\"accept\",\"contract\":\"contract-20\"}",
+        "label": "承接清剿：達卡",
+        "cmd": {
+          "v": "accept",
+          "contract": "contract-20"
+        },
+        "group": "bridge",
+        "tooltip": "承接清剿：達卡"
+      },
+      {
+        "id": "wait:{\"v\":\"wait\",\"days\":1}",
+        "label": "等待一天",
+        "cmd": {
+          "v": "wait",
+          "days": 1
+        },
+        "group": "bridge",
+        "key": "w",
+        "tooltip": "等待一天（w）"
+      }
+    ]
+  },
+  "map": {
+    "room": {
+      "id": "bridge",
+      "title": "艦橋",
+      "desc": [
+        "艦橋內傳來候鳥號引擎的低鳴。",
+        "終端的綠光落在你的手背上；契約、世界圖與帳本擠在同一面螢幕。",
+        "債務欄還亮著：24000 幣。",
+        "王跡　吉大港外灘：在。（最後目擊第 0 天）"
+      ],
+      "exits": [
+        "hangar",
+        "cargo"
+      ]
+    },
+    "log": [],
+    "panels": {
+      "map": [
+        {
+          "id": "base:place/chittagong",
+          "name": "吉大港",
+          "map": "base:map/longland",
+          "x": 136,
+          "y": 97,
+          "blight": "clean",
+          "days": 1,
+          "travel": "1 天"
+        },
+        {
+          "id": "base:place/delta",
+          "name": "三角洲",
+          "map": "base:map/longland",
+          "x": 130,
+          "y": 100,
+          "blight": "clean",
+          "days": 1,
+          "travel": "1 天"
+        },
+        {
+          "id": "base:place/dhaka",
+          "name": "達卡",
+          "map": "base:map/longland",
+          "x": 132,
+          "y": 94,
+          "blight": "clean",
+          "days": 0,
+          "travel": "0 天"
+        },
+        {
+          "id": "base:place/mumbai",
+          "name": "孟買",
+          "map": "base:map/longland",
+          "x": 111,
+          "y": 101,
+          "blight": "core",
+          "days": 4,
+          "travel": "4 天"
+        },
+        {
+          "id": "base:place/old-array",
+          "name": "舊陣列遺跡",
+          "map": "base:map/longland",
+          "x": 140,
+          "y": 91,
+          "blight": "clean",
+          "days": 2,
+          "travel": "2 天"
+        },
+        {
+          "id": "base:place/reed-marsh",
+          "name": "蘆葦澤",
+          "map": "base:map/longland",
+          "x": 133,
+          "y": 104,
+          "blight": "clean",
+          "days": 2,
+          "travel": "2 天"
+        },
+        {
+          "id": "base:place/ridge",
+          "name": "北方山脊",
+          "map": "base:map/longland",
+          "x": 134,
+          "y": 87,
+          "blight": "clean",
+          "days": 2,
+          "travel": "2 天"
+        },
+        {
+          "id": "base:place/salt-flat",
+          "name": "鹽灘",
+          "map": "base:map/longland",
+          "x": 126,
+          "y": 99,
+          "blight": "clean",
+          "days": 1,
+          "travel": "1 天"
+        },
+        {
+          "id": "base:place/selene-city",
+          "name": "靜海市",
+          "map": "base:map/lunar",
+          "x": 28,
+          "y": 60,
+          "blight": "clean",
+          "days": null,
+          "travel": "無法抵達"
+        },
+        {
+          "id": "base:place/singapore",
+          "name": "新加坡渡輪港",
+          "map": "base:map/longland",
+          "x": 150,
+          "y": 131,
+          "blight": "clean",
+          "days": 5,
+          "travel": "5 天"
+        }
+      ],
+      "namedLords": [
+        {
+          "lord": "base:monster/tidespine-chittagong",
+          "text": "吉大港外灘：在。",
+          "sinceDay": 0,
+          "status": "present"
+        }
+      ],
+      "ledger": [
+        {
+          "account": "cash",
+          "balance": 1200
+        },
+        {
+          "account": "debt",
+          "balance": 24000
+        },
+        {
+          "account": "stock:flesh",
+          "balance": 0
+        },
+        {
+          "account": "stock:fuel",
+          "balance": 40
+        }
+      ],
+      "roster": [
+        {
+          "id": "person-1",
+          "name": "阿九",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-2",
+          "name": "阿金",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-3",
+          "name": "伊爾瑟・布蘭特",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-4",
+          "name": "瑪拉・奧可耶",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-5",
+          "name": "盤古",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-6",
+          "name": "女媧",
+          "role": "technician",
+          "owed": 0
+        },
+        {
+          "id": "person-7",
+          "name": "手套",
+          "role": "crew",
+          "owed": 0
+        }
+      ],
+      "rifts": [
+        {
+          "id": "rift-11",
+          "place": "base:place/mumbai",
+          "map": "base:map/longland",
+          "x": 111,
+          "y": 101,
+          "name": "孟買",
+          "patches": 41,
+          "cells": 362,
+          "phase": "anchored",
+          "width": "A"
+        }
+      ],
+      "queue": [
+        {
+          "id": "job-21",
+          "kind": "repair",
+          "target": "mech-8",
+          "done": 0,
+          "need": 10,
+          "priority": 0
+        }
+      ],
+      "ship": [
+        {
+          "place": "base:place/dhaka",
+          "map": "base:map/longland",
+          "x": 132,
+          "y": 94,
+          "destination": null,
+          "daysLeft": 0,
+          "fuel": 40,
+          "hull": 70
+        }
+      ]
+    },
+    "actions": [
+      {
+        "id": "look:{\"v\":\"look\"}",
+        "label": "環顧四周",
+        "cmd": {
+          "v": "look"
+        },
+        "group": "bridge",
+        "key": "l",
+        "tooltip": "環顧四周（l）"
+      },
+      {
+        "id": "save:{\"v\":\"save\"}",
+        "label": "存檔",
+        "cmd": {
+          "v": "save"
+        },
+        "group": "system",
+        "key": "s",
+        "tooltip": "存檔（s）"
+      },
+      {
+        "id": "help:{\"v\":\"help\"}",
+        "label": "指令說明",
+        "cmd": {
+          "v": "help"
+        },
+        "group": "system",
+        "key": "Escape",
+        "tooltip": "指令說明（Escape）"
+      },
+      {
+        "id": "go:hangar:{\"v\":\"go\",\"room\":\"hangar\"}",
+        "label": "走到機庫",
+        "cmd": {
+          "v": "go",
+          "room": "hangar"
+        },
+        "group": "rooms",
+        "key": "F2",
+        "tooltip": "走到機庫（F2）"
+      },
+      {
+        "id": "go:cargo:{\"v\":\"go\",\"room\":\"cargo\"}",
+        "label": "走到貨艙",
+        "cmd": {
+          "v": "go",
+          "room": "cargo"
+        },
+        "group": "rooms",
+        "key": "F6",
+        "tooltip": "走到貨艙（F6）"
+      },
+      {
+        "id": "map:{\"v\":\"map\"}",
+        "label": "查看世界圖",
+        "cmd": {
+          "v": "map"
+        },
+        "group": "bridge",
+        "key": "m",
+        "tooltip": "查看世界圖（m）"
+      },
+      {
+        "id": "board:{\"v\":\"board\"}",
+        "label": "查看契約板",
+        "cmd": {
+          "v": "board"
+        },
+        "group": "bridge",
+        "tooltip": "查看契約板"
+      },
+      {
+        "id": "board:{\"v\":\"board\",\"contract\":\"contract-20\"}",
+        "label": "查看清剿：達卡",
+        "cmd": {
+          "v": "board",
+          "contract": "contract-20"
+        },
+        "group": "bridge",
+        "tooltip": "查看清剿：達卡"
+      },
+      {
+        "id": "accept:{\"v\":\"accept\",\"contract\":\"contract-20\"}",
+        "label": "承接清剿：達卡",
+        "cmd": {
+          "v": "accept",
+          "contract": "contract-20"
+        },
+        "group": "bridge",
+        "tooltip": "承接清剿：達卡"
+      },
+      {
+        "id": "wait:{\"v\":\"wait\",\"days\":1}",
+        "label": "等待一天",
+        "cmd": {
+          "v": "wait",
+          "days": 1
+        },
+        "group": "bridge",
+        "key": "w",
+        "tooltip": "等待一天（w）"
+      }
+    ]
+  },
+  "hangar": {
+    "room": {
+      "id": "hangar",
+      "title": "機庫",
+      "desc": [
+        "機庫內傳來候鳥號引擎的低鳴。",
+        "你踩過油漬。固定架上的機甲沒有動，魂核架傳來細小的流光嗡鳴。",
+        "工作台還留著  發拘束矢。"
+      ],
+      "exits": [
+        "restraint",
+        "bridge"
+      ]
+    },
+    "log": [],
+    "panels": {
+      "namedLords": [
+        {
+          "lord": "base:monster/tidespine-chittagong",
+          "text": "吉大港外灘：在。",
+          "sinceDay": 0,
+          "status": "present"
+        }
+      ],
+      "ledger": [
+        {
+          "account": "cash",
+          "balance": 1200
+        },
+        {
+          "account": "debt",
+          "balance": 24000
+        },
+        {
+          "account": "stock:flesh",
+          "balance": 0
+        },
+        {
+          "account": "stock:fuel",
+          "balance": 40
+        }
+      ],
+      "roster": [
+        {
+          "id": "person-1",
+          "name": "阿九",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-2",
+          "name": "阿金",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-3",
+          "name": "伊爾瑟・布蘭特",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-4",
+          "name": "瑪拉・奧可耶",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-5",
+          "name": "盤古",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-6",
+          "name": "女媧",
+          "role": "technician",
+          "owed": 0
+        },
+        {
+          "id": "person-7",
+          "name": "手套",
+          "role": "crew",
+          "owed": 0
+        }
+      ],
+      "rifts": [
+        {
+          "id": "rift-11",
+          "place": "base:place/mumbai",
+          "map": "base:map/longland",
+          "x": 111,
+          "y": 101,
+          "name": "孟買",
+          "patches": 41,
+          "cells": 362,
+          "phase": "anchored",
+          "width": "A"
+        }
+      ],
+      "queue": [
+        {
+          "id": "job-21",
+          "kind": "repair",
+          "target": "mech-8",
+          "done": 0,
+          "need": 10,
+          "priority": 0
+        }
+      ],
+      "ship": [
+        {
+          "place": "base:place/dhaka",
+          "map": "base:map/longland",
+          "x": 132,
+          "y": 94,
+          "destination": null,
+          "daysLeft": 0,
+          "fuel": 40,
+          "hull": 70
+        }
+      ]
+    },
+    "actions": [
+      {
+        "id": "look:{\"v\":\"look\"}",
+        "label": "環顧四周",
+        "cmd": {
+          "v": "look"
+        },
+        "group": "hangar",
+        "key": "l",
+        "tooltip": "環顧四周（l）"
+      },
+      {
+        "id": "save:{\"v\":\"save\"}",
+        "label": "存檔",
+        "cmd": {
+          "v": "save"
+        },
+        "group": "system",
+        "key": "s",
+        "tooltip": "存檔（s）"
+      },
+      {
+        "id": "help:{\"v\":\"help\"}",
+        "label": "指令說明",
+        "cmd": {
+          "v": "help"
+        },
+        "group": "system",
+        "key": "Escape",
+        "tooltip": "指令說明（Escape）"
+      },
+      {
+        "id": "go:restraint:{\"v\":\"go\",\"room\":\"restraint\"}",
+        "label": "走到拘束艙",
+        "cmd": {
+          "v": "go",
+          "room": "restraint"
+        },
+        "group": "rooms",
+        "key": "F3",
+        "tooltip": "走到拘束艙（F3）"
+      },
+      {
+        "id": "go:bridge:{\"v\":\"go\",\"room\":\"bridge\"}",
+        "label": "走到艦橋",
+        "cmd": {
+          "v": "go",
+          "room": "bridge"
+        },
+        "group": "rooms",
+        "key": "F1",
+        "tooltip": "走到艦橋（F1）"
+      },
+      {
+        "id": "talk:{\"v\":\"talk\",\"who\":\"person-6\"}",
+        "label": "與女媧談話",
+        "cmd": {
+          "v": "talk",
+          "who": "person-6"
+        },
+        "group": "hangar",
+        "tooltip": "與女媧談話"
+      },
+      {
+        "id": "look:{\"v\":\"look\",\"target\":\"mech-10\"}",
+        "label": "查看獵犬-II型 1 號",
+        "cmd": {
+          "v": "look",
+          "target": "mech-10"
+        },
+        "group": "hangar",
+        "tooltip": "查看獵犬-II型 1 號"
+      },
+      {
+        "id": "look:{\"v\":\"look\",\"target\":\"mech-8\"}",
+        "label": "查看犬一",
+        "cmd": {
+          "v": "look",
+          "target": "mech-8"
+        },
+        "group": "hangar",
+        "tooltip": "查看犬一"
+      },
+      {
+        "id": "look:{\"v\":\"look\",\"target\":\"mech-9\"}",
+        "label": "查看犬二",
+        "cmd": {
+          "v": "look",
+          "target": "mech-9"
+        },
+        "group": "hangar",
+        "tooltip": "查看犬二"
+      },
+      {
+        "id": "wait:{\"v\":\"wait\",\"days\":1}",
+        "label": "等待一天",
+        "cmd": {
+          "v": "wait",
+          "days": 1
+        },
+        "group": "hangar",
+        "key": "w",
+        "tooltip": "等待一天（w）"
+      }
+    ]
+  },
+  "restraint": {
+    "room": {
+      "id": "restraint",
+      "title": "拘束艙",
+      "desc": [
+        "拘束架的鐵鍊從天花板垂下，鉚釘承受著持續的拉扯。",
+        "拘束架是空的，鐵鍊靜靜垂著。"
+      ],
+      "exits": [
+        "medbay",
+        "hangar"
+      ]
+    },
+    "log": [],
+    "panels": {
+      "namedLords": [
+        {
+          "lord": "base:monster/tidespine-chittagong",
+          "text": "吉大港外灘：在。",
+          "sinceDay": 0,
+          "status": "present"
+        }
+      ],
+      "ledger": [
+        {
+          "account": "cash",
+          "balance": 1200
+        },
+        {
+          "account": "debt",
+          "balance": 24000
+        },
+        {
+          "account": "stock:flesh",
+          "balance": 0
+        },
+        {
+          "account": "stock:fuel",
+          "balance": 40
+        }
+      ],
+      "roster": [
+        {
+          "id": "person-1",
+          "name": "阿九",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-2",
+          "name": "阿金",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-3",
+          "name": "伊爾瑟・布蘭特",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-4",
+          "name": "瑪拉・奧可耶",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-5",
+          "name": "盤古",
+          "role": "pilot",
+          "owed": 0
+        },
+        {
+          "id": "person-6",
+          "name": "女媧",
+          "role": "technician",
+          "owed": 0
+        },
+        {
+          "id": "person-7",
+          "name": "手套",
+          "role": "crew",
+          "owed": 0
+        }
+      ],
+      "rifts": [
+        {
+          "id": "rift-11",
+          "place": "base:place/mumbai",
+          "map": "base:map/longland",
+          "x": 111,
+          "y": 101,
+          "name": "孟買",
+          "patches": 41,
+          "cells": 362,
+          "phase": "anchored",
+          "width": "A"
+        }
+      ],
+      "queue": [
+        {
+          "id": "job-21",
+          "kind": "repair",
+          "target": "mech-8",
+          "done": 0,
+          "need": 10,
+          "priority": 0
+        }
+      ],
+      "ship": [
+        {
+          "place": "base:place/dhaka",
+          "map": "base:map/longland",
+          "x": 132,
+          "y": 94,
+          "destination": null,
+          "daysLeft": 0,
+          "fuel": 40,
+          "hull": 70
+        }
+      ],
+      "beasts": [],
+      "names": [
+        {
+          "mech": "person-1",
+          "name": "葛西 蓮",
+          "by": "person-1",
+          "day": 0,
+          "kind": "registry"
+        },
+        {
+          "mech": "person-2",
+          "name": "陳小海",
+          "by": "person-2",
+          "day": 0,
+          "kind": "registry"
+        },
+        {
+          "mech": "person-3",
+          "name": "伊爾瑟・布蘭特",
+          "by": "person-3",
+          "day": 0,
+          "kind": "registry"
+        },
+        {
+          "mech": "person-4",
+          "name": "瑪拉・奧可耶",
+          "by": "person-4",
+          "day": 0,
+          "kind": "registry"
+        },
+        {
+          "mech": "person-5",
+          "name": "盤古",
+          "by": "person-5",
+          "day": 0,
+          "kind": "registry"
+        },
+        {
+          "mech": "person-6",
+          "name": "女媧",
+          "by": "person-6",
+          "day": 0,
+          "kind": "registry"
+        },
+        {
+          "mech": "person-7",
+          "name": "手套",
+          "by": "person-7",
+          "day": 0,
+          "kind": "registry"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "id": "look:{\"v\":\"look\"}",
+        "label": "環顧四周",
+        "cmd": {
+          "v": "look"
+        },
+        "group": "restraint",
+        "key": "l",
+        "tooltip": "環顧四周（l）"
+      },
+      {
+        "id": "save:{\"v\":\"save\"}",
+        "label": "存檔",
+        "cmd": {
+          "v": "save"
+        },
+        "group": "system",
+        "key": "s",
+        "tooltip": "存檔（s）"
+      },
+      {
+        "id": "help:{\"v\":\"help\"}",
+        "label": "指令說明",
+        "cmd": {
+          "v": "help"
+        },
+        "group": "system",
+        "key": "Escape",
+        "tooltip": "指令說明（Escape）"
+      },
+      {
+        "id": "go:medbay:{\"v\":\"go\",\"room\":\"medbay\"}",
+        "label": "走到醫務艙",
+        "cmd": {
+          "v": "go",
+          "room": "medbay"
+        },
+        "group": "rooms",
+        "key": "F4",
+        "tooltip": "走到醫務艙（F4）"
+      },
+      {
+        "id": "go:hangar:{\"v\":\"go\",\"room\":\"hangar\"}",
+        "label": "走到機庫",
+        "cmd": {
+          "v": "go",
+          "room": "hangar"
+        },
+        "group": "rooms",
+        "key": "F2",
+        "tooltip": "走到機庫（F2）"
+      },
+      {
+        "id": "wait:{\"v\":\"wait\",\"days\":1}",
+        "label": "等待一天",
+        "cmd": {
+          "v": "wait",
+          "days": 1
+        },
+        "group": "restraint",
+        "key": "w",
+        "tooltip": "等待一天（w）"
+      }
+    ]
+  }
+}

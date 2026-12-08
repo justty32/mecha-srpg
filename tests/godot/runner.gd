@@ -4,6 +4,10 @@ const Support = preload("res://tests/godot/test_support.gd")
 const SUITES: Array[String] = [
 	"res://tests/godot/core/basic/suite.gd",
 	"res://tests/godot/core/canonical/suite.gd",
+	"res://tests/godot/core/js_json/suite.gd",
+	"res://tests/godot/core/number_text.gd",
+	"res://tests/godot/core/js_value.gd",
+	"res://tests/godot/core/collation/suite.gd",
 	"res://tests/godot/content/suite.gd",
 ]
 
@@ -28,7 +32,7 @@ func _initialize() -> void:
 		for path: String in paths:
 			print("SUITE ", path)
 			var suite: Variant = load(path)
-			if suite == null or not suite.has_method("run"):
+			if not suite is GDScript or not suite.can_instantiate() or not suite.has_method("run"):
 				t.ok(false, "suite loads: " + path)
 				continue
 			t.eq(suite.run(t), true, "suite completed: " + path)

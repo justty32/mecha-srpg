@@ -1,13 +1,23 @@
-# Godot 地基驗證
+# Godot 原生驗證
 
-在 repo 根執行 `python -IB scripts/godot/headless.py`。runner 只啟動 Windows console Godot 的 headless 模式，user data、暫存與 log 都在 .godot-tools/foundation；每次只跑一個 suite workload。可指定 suite，例如 `python -IB scripts/godot/headless.py res://tests/godot/core/basic/suite.gd`。
+在 repo 根執行 `python -IB scripts/godot/headless.py`，預設跑 core 與 content。Windows console Godot 全程 headless，user data、暫存、log 與逐次退出證據都在 `.godot-tools/foundation`。每次僅一個測試工作負載；長套件依既有自然案例旗標分片，完成段落不因後段逾時重跑。
 
-runner 的正反控制分別為 `python -IB scripts/godot/headless.py -- --self-test` 與 `python -IB scripts/godot/headless.py -- --self-test-fail`。後者預期退出 1。Python runner 也掃描 SCRIPT ERROR/ERROR，沒有 RESULT 標記視為失敗，以防 Godot runtime 錯誤退出 0。
+共用 runner 載入提供 `run(t)` 的 suite，例如：
 
-遷移來源基準用 `python -IB tests/godot/source_baseline.py`，只跑既有 core/content 七個測試檔、concurrency=1。此步需本機既有 WSL Node 24.19.0；它是建立期望值的遷移工具，不是 Godot 遊戲或測試執行期依賴。oracle 重現使用同一腳本的 `--oracle basic`、`--oracle canonical` 或 `--oracle content`。各次命令、HEAD 與來源檔案 SHA256 記錄到 repo 內 runtime；原黃金不改寫。
+```powershell
+python -IB scripts/godot/headless.py --timeout 60 -- res://tests/godot/core/collation/suite.gd
+```
 
-若 PATH 已有 Windows Node 24，可加 `--native` 避免 WSL 掛載 I/O；不下載或安裝任何執行器。本次原基準用 WSL 24.19，oracle 用 Windows 24.16；來源清單與 SHA256 在 [source-manifest.json](source-manifest.json)，兩邊來源 aggregate hash 相同。Node oracle 僅由人工重現時執行，普通 headless 測試直接讀已提交向量。
+自行繼承 SceneTree 的 runner 必須指定 `--script`，例如：
 
-地基使用 explicit preload，沒有 class_name 或匯入資產，直接跑 script 不需要 editor import。之後加入場景與資產時須另設 headless import gate；本階段不以根目錄 --import 掃描未授權的 art 試作並新增 sidecar。沒有主場景是階段邊界，不能當成整體遷移完成。
+```powershell
+python -IB scripts/godot/headless.py --timeout 60 --script res://tests/godot/ui/async_runner.gd
+```
 
-正式 MCP/editor 接入根專案前，須由主線核定非遊戲目錄的 .gdignore 或明確匯入範圍，尤其 node_modules、art、wf 與舊 src。不能直接首次 editor import 掃完整棵樹；本階段沒有啟動根 editor，也未擅自新增這些目錄的忽略檔。
+`--` 後是傳給 Godot 測試的參數；不能把 SceneTree runner 當作共用 suite。各領域的案例旗標與 API 見 [rules](../../game/rules/README.md)、[AI](../../game/ai/README.md)、[sim](../../game/sim/README.md)、[ops](../../game/ops/README.md)、[UI](../../game/ui/README.md)。底層資料語義見 [core](../../game/core/README.md)。完整覆蓋狀態保存在各遷移交接，入口存在不代表整套已綠。
+
+正反控制使用 `python -IB scripts/godot/headless.py -- --self-test` 與 `-- --self-test-fail`；後者預期退出 1。監督器同時記錄 engine exit、effective exit、timeout、實際參數與 log。輸出先去除 ANSI 顏色；即使引擎退出 0，SCRIPT ERROR／ERROR、明確 ObjectDB／resources 未釋放警告或缺 RESULT 仍判失敗，一般 warning 保留。純 Python 正反檢查為 `python -IB tests/godot/test_headless_output.py`。ANSI／獨立 leak warning 閘門是本輪後補；此前的「無 leak」依逐份原 log 人工核讀，不冒稱舊 runner 已自動擋住。逾時只回收自有程序樹。
+
+專案已有正式主場景、字型與資源。首次取得完整專案或新增需匯入資產時，使用 `python -IB scripts/godot/export.py --import-only`，全程 headless；已配置 `.gdignore` 排除非遊戲目錄。一般純 GDScript suite 不需每次重做根 import。匯出與成品驗證另由 export wrapper 執行，不能以 editor 內成功代替成品成功。
+
+原生測試讀取已保存向量與 [原生 fixture](fixtures/README.md)，不需要 Node 執行遊戲邏輯。`source_baseline.py`、`battle_baseline.py` 及各 oracle producer 只在遷移時重現舊 TS 來源；需既有 Node 24、單一低優先權負載與 repo 內暫存，保留來源 SHA、實際 exit、原失敗與未完成案例。原黃金不得改寫。
