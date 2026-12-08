@@ -32,9 +32,9 @@ console.log(JSON.stringify(generate(db,2218,'random')));
 def inventory():
     sys.path.insert(0, str(ROOT / "wf/tools"))
     from tabledb import load
-    path = ROOT / "wf/workflows/dispatch/handoffs/godot-runtime-tools/coverage.json"
+    path = ROOT / "tests/godot/migration/godot-runtime-tools/coverage.json"
     previous = {(row["source"], row["case"]): row for row in load(str(path)).rows} if path.exists() else {}
-    path.write_text(json.dumps({"contract": "wf-table/1", "source": "REPORT.md",
+    path.write_text(json.dumps({"contract": "wf-table/1", "source": "../README.md",
                                "extracted": "2026-12-08", "columns": ["source", "case", "target", "status"],
                                "rows": []}), encoding="utf-8")
     table = load(str(path))

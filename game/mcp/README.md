@@ -10,4 +10,4 @@
 
 `ui_screenshot` 保留原 schema；本次只允許 headless，沒有真實渲染 provider 時回 `isError`。`Ui.new(capture: Callable)` 是未來原生 PNG 擷取的接縫，呼叫前補齊原預設值。不產生假 PNG；成功圖片測項仍為 environment-unverified。
 
-所有驗證負載仍須向排程 owner 申請，不直接啟動。協定單元在 [protocol_runner.gd](../../tests/godot/mcp/protocol_runner.gd)，真程序測項在 [process_test.py](../../tests/godot/mcp/process_test.py)。完整狀態與缺口見 [REPORT](../../wf/workflows/dispatch/handoffs/godot-runtime-tools/REPORT.md)。
+所有驗證負載仍須向排程 owner 申請，不直接啟動。協定單元在 [protocol_runner.gd](../../tests/godot/mcp/protocol_runner.gd)，真程序測項在 [process_test.py](../../tests/godot/mcp/process_test.py)。完整狀態與缺口見 REPORT（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-runtime-tools/REPORT.md`）。

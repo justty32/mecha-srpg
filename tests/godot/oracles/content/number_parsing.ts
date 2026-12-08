@@ -64,7 +64,7 @@ const samples: [string, string][] = [
 const vectors = samples.map(([label, lexical]) => [label, lexical, bits(JSON.parse(lexical))] as const);
 assert.equal(vectors[0][2], "0000024b115b4e40");
 const records = {
-  contract: "wf-table/1", source: "../../../../wf/workflows/dispatch/handoffs/godot-sim/REPORT.md",
+  contract: "wf-table/1", source: "number_parsing.ts",
   extracted: "2026-12-08", columns: ["id", "text", "bits"], link_columns: [],
   rows: vectors.map(([id, text, expected]) => ({ id, text, bits: expected })),
 };

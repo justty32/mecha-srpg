@@ -1,0 +1,984 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-ui-battle/coverage.json",
+ "extracted": "2026-12-08",
+ "link_columns": [],
+ "columns": [
+  "source",
+  "line",
+  "case",
+  "native",
+  "status",
+  "gap"
+ ],
+ "rows": [
+  {
+   "source": "src/ui-adapter/vm/boundary.test.ts",
+   "line": 31,
+   "case": "boundary 自測：rules／ai 的 import、import type、export from 會被擋，sim 放行",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/boundary.test.ts",
+   "line": 42,
+   "case": "boundary：src/ui-adapter/**/*.ts 不 import src/rules、src/ai",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 13,
+   "case": "controller：移動模式高亮可達格，點格移動",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 21,
+   "case": "controller：能力目標模式點合法目標產生命中或未命中文字",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 47,
+   "case": "controller：拒絕指令顯示原因並保留模式",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 53,
+   "case": "controller：E 與 endTurn 結果相同",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 59,
+   "case": "controller：游標移出視窗自動捲動並標全重畫",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 68,
+   "case": "controller：只靠 dispatch 玩到結局或三十輪",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 86,
+   "case": "controller：一般攻擊可點地物，回收拒絕保留狀態",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 101,
+   "case": "controller：物件收益與地物HP可查看，遠距回收清楚禁用",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 112,
+   "case": "controller：補給滿池拒絕不扣AP，成功回收後格標記及按鈕消失",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 131,
+   "case": "controller：不可撤離情境標題明示正面交戰，一般情境保留原名",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 139,
+   "case": "controller：普通與部位命中率沿原預覽，防護遵循已知快照",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 179,
+   "case": "回收戰場支援彈正常選能力再點牆一次即扣AP並拆牆，無第二確認",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 193,
+   "case": "controller：任務依runtime列出真目標、陣營後果與數值，未知敵人不洩名",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 218,
+   "case": "controller：空目標沿用各陣營預設殲滅，撤離文字依實際出口與時限",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "line": 231,
+   "case": "controller：任務只讀目前觀戰視角，無己方目標顯示保底擊退且禁撤不提示撤離過關",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 44,
+   "case": "回饋 1：stepAi 與 advanceAi 同 seed 同指令逐筆一致",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 60,
+   "case": "回饋 2：autoAdvance false 保留 AI busy，逐步推進至玩家",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 66,
+   "case": "回饋 3：step 先聚焦進 viewport，第二次才執行 AI",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 74,
+   "case": "回饋 4：skip 與 busy cancel 清除 busy／fx 並增加 epoch",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 82,
+   "case": "回饋 5：移動合成單一路徑與單行記錄，記錄可聚焦",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 95,
+   "case": "回饋 6：攻擊線與命中部位傷害／未命中浮字",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 127,
+   "case": "回饋 7：指令成功保留選取與下一步待機選單",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 135,
+   "case": "回饋 8：idle 可達格高亮且直接移動",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 142,
+   "case": "回饋 9：移動與能力用盡時自動待機並提示",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 151,
+   "case": "回饋 10：結束回合先確認台數，其他操作清除，確認後本輪我方全待機",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 164,
+   "case": "回饋 11：固定指令恆在；敵方回合原因與結束回合仍可用",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 178,
+   "case": "回饋 12：可見敵方即時 hp，離開視野保留快照與殘影",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 188,
+   "case": "回饋 13：瞄準部位與 part 目標可選取，取消回 target，數字鍵送出部位",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "line": 212,
+   "case": "回饋 14：新快捷鍵、加號與層種類中文名",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 5,
+   "case": "keymap：預設鍵位合法",
+   "native": "tests/godot/ui/battle/key_spec.gd",
+   "status": "verified-native",
+   "gap": "原6案涵蓋於key_spec：headless-20261208-125118-024399500已執行，合法/非法鍵圖均符合；整runner仍effective1（另一presence錯誤）。"
+  },
+  {
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 6,
+   "case": "keymap：修飾鍵順序固定、字母小寫",
+   "native": "tests/godot/ui/battle/key_spec.gd",
+   "status": "verified-native",
+   "gap": "原6案涵蓋於key_spec：headless-20261208-125118-024399500已執行，合法/非法鍵圖均符合；整runner仍effective1（另一presence錯誤）。"
+  },
+  {
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 10,
+   "case": "keymap：e／1／Shift+ArrowUp／Escape 解析操作",
+   "native": "tests/godot/ui/battle/key_spec.gd",
+   "status": "verified-native",
+   "gap": "原6案涵蓋於key_spec：headless-20261208-125118-024399500已執行，合法/非法鍵圖均符合；整runner仍effective1（另一presence錯誤）。"
+  },
+  {
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 16,
+   "case": "keymap：未綁定鍵回 null",
+   "native": "tests/godot/ui/battle/key_spec.gd",
+   "status": "verified-native",
+   "gap": "原6案涵蓋於key_spec：headless-20261208-125118-024399500已執行，合法/非法鍵圖均符合；整runner仍effective1（另一presence錯誤）。"
+  },
+  {
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 17,
+   "case": "keymap：重複鍵與未知操作被攔下",
+   "native": "tests/godot/ui/battle/key_spec.gd",
+   "status": "verified-native",
+   "gap": "原6案涵蓋於key_spec：headless-20261208-125118-024399500已執行，合法/非法鍵圖均符合；整runner仍effective1（另一presence錯誤）。"
+  },
+  {
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "line": 23,
+   "case": "keymap：結束回合鍵標為 E",
+   "native": "tests/godot/ui/battle/key_spec.gd",
+   "status": "verified-native",
+   "gap": "原6案涵蓋於key_spec：headless-20261208-125118-024399500已執行，合法/非法鍵圖均符合；整runner仍effective1（另一presence錯誤）。"
+  },
+  {
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 16,
+   "case": "session：建立後輪到玩家或已分勝負",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 19,
+   "case": "session：玩家結束回合後 AI 跑到玩家",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 24,
+   "case": "session：非玩家回合拒絕 submit",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 32,
+   "case": "session：spectate 全 AI 經 controller 的 step／skip 打完，hash 與指令等於 runBattle",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "line": 47,
+   "case": "controllerForScenario：spectate 選項建出全 AI controller，step 後有輸出",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/text.test.ts",
+   "line": 20,
+   "case": "text：指定十三種事件各產生中文",
+   "native": "game/ui/battle/text.gd",
+   "status": "partial-unverified",
+   "gap": "事件已逐類翻譯；完整中文文本與物件/人物細節對照未執行。"
+  },
+  {
+   "source": "src/ui-adapter/vm/text.test.ts",
+   "line": 30,
+   "case": "BattleEnd：reason或detail擊退補中性撤離說明，平局與非擊退不變",
+   "native": "game/ui/battle/text.gd",
+   "status": "partial-unverified",
+   "gap": "事件已逐類翻譯；完整中文文本與物件/人物細節對照未執行。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 18,
+   "case": "viewmodel：viewport 夾在一般與 160×160 地圖內",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 31,
+   "case": "viewmodel：cell 地形取自內容包",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 36,
+   "case": "viewmodel：公知出口預先標記，撤離按鈕與正式規則的指定格及邊界一致",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 55,
+   "case": "目標出口：reachExit／escort 交叉明列出口與禁撤，對照正式輪末 objectiveDone",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 87,
+   "case": "目標姓名：己方具名駕駛保留、可見與公知敵機只露機型、未知敵機遮名且不建 unit 快照",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 117,
+   "case": "目標姓名：可見與公知怪獸保留個體名及稱號，非公知未知怪獸遮名",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 127,
+   "case": "viewmodel：未見敵軍不出現在格子",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 134,
+   "case": "viewmodel：移動 dirty 包含起訖格且讀取後清空",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 145,
+   "case": "viewmodel：敵方未偵察層 hp 為 null，已偵察值使用知識",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 157,
+   "case": "B01：成本依 owner 使用宣告池名，特殊池仍顯示中文",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 169,
+   "case": "B02：五種移動與機體類別用中文，地形成本是靜態宣告",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 183,
+   "case": "B03：能力說明包含傷害、效果、產出、冷卻與五種形狀半徑",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 200,
+   "case": "B04：我方已裝部件與中文功能可見，敵方不洩漏配裝",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 218,
+   "case": "B05：可見怪獸用個體名與稱號，未見敵軍仍隱藏",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 240,
+   "case": "B06：四怪獸家族與三生態說明只在可見時公開",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 261,
+   "case": "K2：presence 公開標記、不可交戰說明、迎戰灰鈕原因與潮懼光環",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 293,
+   "case": "穿透沿共享query顯示盾臂到瞄準部位，只有分散攻擊說盾僅主片",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 309,
+   "case": "移動面板沿共享query顯回合額度與原因，敵方不洩漏spent",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 325,
+   "case": "格旗結構完整度排除甲盾，無結構或未知結構回null",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 339,
+   "case": "敵格結構只沿最後所見，不讀敵方現時傷害或血池",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 352,
+   "case": "陣營出口：玩家標記不隨選中敵人，空slot不回退，禁撤仍保留目標出口",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 397,
+   "case": "出口標記：尚無runtime時不以查詢的四邊fallback誤標",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "line": 407,
+   "case": "護送跨owner：任務出口與目標撤離能力分開，已撤離仍完成，未知不洩漏",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 8,
+   "case": "最近6筆去重移首；最愛8筆滿額不擅自取代，取消釘選不改最近",
+   "native": "game/ui/shared/preferences.gd + storage.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用scope/store由父驗證；本頁shortcut場景測試仍待完整映射。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 20,
+   "case": "持久化隔離scope，重新掛載保留；只寫版本與id陣列",
+   "native": "game/ui/shared/preferences.gd + storage.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用scope/store由父驗證；本頁shortcut場景測試仍待完整映射。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 28,
+   "case": "storage讀寫及property getter拋錯仍能操作並通知；state不可外改",
+   "native": "game/ui/shared/preferences.gd + storage.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用scope/store由父驗證；本頁shortcut場景測試仍待完整映射。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "line": 39,
+   "case": "空字串、損毀來源與錯誤版本在record後修復；惡意id與危險操作不進偏好",
+   "native": "game/ui/shared/preferences.gd + storage.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用scope/store由父驗證；本頁shortcut場景測試仍待完整映射。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "line": 9,
+   "case": "戰鬥allowlist核對action、end仍走endTurn；busy/confirm/選部位不能啟用",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "line": 26,
+   "case": "營運只取當前分頁導航／安全世界動作，prompt禁用",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "line": 32,
+   "case": "釘選不執行或記最近；live catalog重解、缺席保留取消、額滿可讀",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/grid-view.test.ts",
+   "line": 6,
+   "case": "18×21 真平移只搬動與重畫進出邊界，保留重疊格及委派事件",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/grid-view.test.ts",
+   "line": 39,
+   "case": "dirty 格、全圖內容切換、大跳轉與可視區尺寸變化均正確重畫",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 22,
+   "case": "點格傳出絕對座標的 clickCell",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 29,
+   "case": "點指令按鈕傳出對應 action",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 36,
+   "case": "按 e 呼叫 onKey，回 true 時阻止預設行為",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 44,
+   "case": "input 有焦點時不攔截快捷鍵",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "line": 55,
+   "case": "滾輪傳出 scroll，Shift 改為水平捲動",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/integration.test.ts",
+   "line": 9,
+   "case": "鍵盤快捷鍵經 keymap → controller → DOM：M 顯示可達格、Esc 取消、E（確認）結束回合、K 跳過演出",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "line": 16,
+   "case": "閾值以起點距離判斷；微抖輕點保留，拖後吞click/dblclick但下一次輕點恢復",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "line": 28,
+   "case": "cancel、多指、未capture離開與外部取消均清理，控制不啟動手勢",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "line": 40,
+   "case": "邊界clamp後同一手勢立即反向，不累積越界距離",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 20,
+   "case": "格數等於 viewport 面積且座標為絕對座標",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 30,
+   "case": "格子顯示地形色與單位徽章 label、side class",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 39,
+   "case": "dirty 只更新指定格並重用其他格與子節點",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 57,
+   "case": "viewport 移動後重用格節點並更新絕對座標",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 67,
+   "case": "指令顯示 data-cmd、快捷鍵、disabled 與含 reason 的 tooltip",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 83,
+   "case": "獨立部位面板未知 hp 顯示問號",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 91,
+   "case": "戰鬥記錄行數與 kind 對應快照且新行在下",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 100,
+   "case": "結算面板依 outcome 顯示結語",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 110,
+   "case": "showHelp 顯示 keyHints 表與 kbd",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 121,
+   "case": "B02／B04／B06：單位卡與格子呈現 VM 提供的中文資料",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 137,
+   "case": "K2：在場棋盤標記與查看卡說明、潮懼光環及灰鈕原因",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 157,
+   "case": "地物HP與各類回收標記有可讀提示",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 170,
+   "case": "部位選單顯示命中率、防護、功能、後果與幾何因素",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 193,
+   "case": "我方單位面板清楚顯本回合移動剩餘、上限與已花",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 203,
+   "case": "結構未知格顯空心標記，血量獨立且部位區常駐",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 219,
+   "case": "操作者摘要預設收合原因與非AP人物池，主要資源和AP常駐",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 235,
+   "case": "已知血量25%即使結構100%也顯瀕危，無blood不造流血提示",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 255,
+   "case": "戰鬥目標共用頂區：保留實際數字與我方結果，無任務時隱藏",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 286,
+   "case": "出口與目標：正式快照四種配置的標記、title、tooltip 與 aria 語義一致",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "line": 312,
+   "case": "出口：舊快照未帶 kind 仍呈明列出口",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 24,
+   "case": "縮放後錨格留在可視區內並維持相對位置",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 35,
+   "case": "Ctrl 滾輪改格大小並回報設定，一般滾輪仍捲動",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 49,
+   "case": "confirm 顯示文字，確定與取消分別送 endTurn 與 cancel",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 64,
+   "case": "fx path 與 float 進疊層，同 id 不重播，epoch 改變與 skip 清空計時器",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "line": 93,
+   "case": "格內裝飾在按下與放開間hover重繪，仍只派一個正常格子click",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 41,
+   "case": "載入：戰場方格、回合、固定指令面板與快捷鍵標示都在",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 59,
+   "case": "行動後浮出下一步選單：點可達格移動後仍選取同一台，選單含待機",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 87,
+   "case": "結束回合：還有未行動機體時第一次 E 出確認，再按 E 才推進；按鈕同樣可用",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 113,
+   "case": "縮放：+ 放大、− 縮小、0 回自動貼合；設定存進 localStorage，重新載入後保留",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 136,
+   "case": "跳過動畫：敵方回合播放中按 Esc，立刻跳到輪回我方",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 155,
+   "case": "大地圖 160×160：快捷鍵與滾輪捲動可視區，只渲染可視區的格",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 176,
+   "case": "觀戰：?spectate=1&anim=off 載入後經 settle 回合或事件有前進、無頁面錯誤",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 188,
+   "case": "正式情境選單可進混合兵種並返回回收戰場",
+   "native": "tests/godot/ui/battle/runner.gd + contracts.gd",
+   "status": "partial-unverified",
+   "gap": "原案例斷言尚未全部逐項原生重建；目前只能算部分覆蓋，待完整驗證。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 327,
+   "case": "戰場安全拖曳：mouse、邊界反向、取消、縮放與輕點",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "e2e/battle.spec.ts",
+   "line": 327,
+   "case": "戰場安全拖曳：touch、邊界反向、取消、縮放與輕點",
+   "native": "game/ui/shared/grid.gd + tests/godot/ui/shared_suite.gd（父整合）",
+   "status": "partial-unverified",
+   "gap": "共用grid由父驗證；需另核大地圖與page整合，不以來源DOM節點策略當原生等價。"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "line": 295,
+   "case": "UI：presence 公開標記不可點選／循環選取，確認迎戰後才送命令，auto 不迎戰",
+   "native": "tests/godot/ui/battle/presence_spec.gd",
+   "status": "partial-unverified",
+   "gap": "完整原案例原生controller與真pageButton路由測項已寫，待實跑。"
+  }
+ ]
+}

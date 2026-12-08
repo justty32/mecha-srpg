@@ -1,0 +1,288 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-ui/e2e-plan.json",
+ "extracted": "2026-12-08",
+ "link_columns": [
+  "source"
+ ],
+ "columns": [
+  "id",
+  "source",
+  "case",
+  "area",
+  "initial_url",
+  "web_contract",
+  "native_mapping",
+  "status",
+  "remaining",
+  "evidence"
+ ],
+ "rows": [
+  {
+   "id": 1,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "載入：戰場方格、回合、固定指令面板與快捷鍵標示都在",
+   "area": "battle",
+   "initial_url": "/?anim=off",
+   "web_contract": "initial query anim",
+   "native_mapping": "battle/scene + planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "真Page面板/方格/回合/固定按鈕與標示完整檢查",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 2,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "行動後浮出下一步選單：點可達格移動後仍選取同一台，選單含待機",
+   "area": "battle",
+   "initial_url": "/?anim=off",
+   "web_contract": "initial query anim",
+   "native_mapping": "planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "真Grid點可達格→移動→相同selected與待機quickMenu",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 3,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "結束回合：還有未行動機體時第一次 E 出確認，再按 E 才推進；按鈕同樣可用",
+   "area": "battle",
+   "initial_url": "/?anim=off",
+   "web_contract": "initial query anim",
+   "native_mapping": "planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "同Page原生E事件兩次確認與Button訊號對照",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 4,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "縮放：+ 放大、− 縮小、0 回自動貼合；設定存進 localStorage，重新載入後保留",
+   "area": "battle",
+   "initial_url": "/?anim=off",
+   "web_contract": "URL anim + Web userfs persistence",
+   "native_mapping": "planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "加減0錨點/12..96與重新建頁偏好持久化；Web存儲另必要成品驗",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 5,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "跳過動畫：敵方回合播放中按 Esc，立刻跳到輪回我方",
+   "area": "battle",
+   "initial_url": "/?anim=on",
+   "web_contract": "initial anim on",
+   "native_mapping": "async_runner + planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "17/0只證planning時Escape可處理，尚須真skip到human並驗動畫設定",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 6,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "大地圖 160×160：快捷鍵與滾輪捲動可視區，只渲染可視區的格",
+   "area": "battle",
+   "initial_url": "/?scenario=debug-big&size=160&anim=off",
+   "web_contract": "scenario,size,anim",
+   "native_mapping": "grid_input_spec + planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "真160地圖/可視查詢範圍/鍵與滾輪位移；原生單draw替代DOM格數",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 7,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "觀戰：?spectate=1&anim=off 載入後經 settle 回合或事件有前進、無頁面錯誤",
+   "area": "battle",
+   "initial_url": "/?spectate=1&anim=off",
+   "web_contract": "spectate + anim",
+   "native_mapping": "planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "觀戰初始query建立真全AI、settle以async排程推進事件/回合",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 8,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "正式情境選單可進混合兵種並返回回收戰場",
+   "area": "battle",
+   "initial_url": "/?anim=off",
+   "web_contract": "scenario selection updates URL",
+   "native_mapping": "planned e2e/battle_scene + Web bridge",
+   "status": "mapped-pending-full-case",
+   "remaining": "情境選單混合兵種→回收場，保原scenario query及#/battle更新",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 9,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "正式default觀戰與node同seed命令、hash及逐單位真終局一致",
+   "area": "battle",
+   "initial_url": "/?seed=1&spectate=1&anim=off",
+   "web_contract": "seed,spectate,anim",
+   "native_mapping": "battle/parity/session_replay + planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "原正式default逐commands/hash/全單位終局與數值對source同seed；不能用小fixture替代",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 10,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "戰場安全拖曳：mouse、邊界反向、取消、縮放與輕點",
+   "area": "battle",
+   "initial_url": "/?scenario=debug-big&size=160&anim=off",
+   "web_contract": "scenario,size,anim",
+   "native_mapping": "grid_input_spec + planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "原生mouse InputEvent拖曳/邊界反向/取消/縮放/輕點，須真戰場非單grid",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 11,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/battle.spec.ts"
+   },
+   "case": "戰場安全拖曳：touch、邊界反向、取消、縮放與輕點",
+   "area": "battle",
+   "initial_url": "/?scenario=debug-big&size=160&anim=off",
+   "web_contract": "scenario,size,anim",
+   "native_mapping": "grid_input_spec + planned e2e/battle_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "同原touch矩陣，真戰場InputEventScreenTouch/Drag",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 12,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/ops-campaign.spec.ts"
+   },
+   "case": "營運：從戰鬥導航進入，再切頁返回保留戰役",
+   "area": "ops",
+   "initial_url": "/?seed=3&anim=off#/battle",
+   "web_contract": "seed + page route/history",
+   "native_mapping": "app_suite",
+   "status": "mapped-pending-full-case",
+   "remaining": "真Nav Button/F1切頁，完整campaign state前後一致；app_suite尚未跑",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 13,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/ops-campaign.spec.ts"
+   },
+   "case": "營運：開新戰役 → 推進 → 接約 → 航行 → 出戰 → 返回營運看戰果",
+   "area": "ops",
+   "initial_url": "/?seed=3&spectate=1&anim=off#/ops",
+   "web_contract": "seed,spectate + direct ops hash",
+   "native_mapping": "ops/campaign_run",
+   "status": "mapped-pending-full-case",
+   "remaining": "正式開場prompt阻頁→接約/航行/整備/出戰/背景AI→只結算一次；來源完整捷徑與偏好還須逐斷言補",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 14,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/ops-map.spec.ts"
+   },
+   "case": "大地圖：開局 → 世界分頁 → 游標到地點 → Enter → 抵達 → 泊",
+   "area": "ops",
+   "initial_url": "/?seed=3&anim=off#/ops",
+   "web_contract": "seed + direct ops hash",
+   "native_mapping": "ops/run + planned e2e/ops_map",
+   "status": "mapped-pending-full-case",
+   "remaining": "真世界Page ShiftTab選不同地點/Enter航行/遭遇prompt/w推進/d泊，保原60步界",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 15,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/ops-map.spec.ts"
+   },
+   "case": "世界安全拖曳：mouse、連拖無航行、取消與縮放後點格",
+   "area": "ops",
+   "initial_url": "/?seed=3&anim=off#/ops",
+   "web_contract": "seed + direct ops hash",
+   "native_mapping": "planned e2e/ops_map",
+   "status": "mapped-pending-full-case",
+   "remaining": "真世界mouse連拖不能航行/取消/縮放後點格；單grid反例不算全案",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 16,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/ops-map.spec.ts"
+   },
+   "case": "世界安全拖曳：touch、連拖無航行、取消與縮放後點格",
+   "area": "ops",
+   "initial_url": "/?seed=3&anim=off#/ops",
+   "web_contract": "seed + direct ops hash",
+   "native_mapping": "planned e2e/ops_map",
+   "status": "mapped-pending-full-case",
+   "remaining": "同原touch矩陣，真世界InputEvent，不開實體鍵鼠",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 17,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/wiki.spec.ts"
+   },
+   "case": "F1 從戰鬥進百科再返回，保留戰鬥回合",
+   "area": "wiki",
+   "initial_url": "/?anim=off",
+   "web_contract": "page navigation",
+   "native_mapping": "app_suite",
+   "status": "mapped-pending-full-case",
+   "remaining": "真F1進出wiki且battle round保持；app_suite未跑",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 18,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/wiki.spec.ts"
+   },
+   "case": "直接進百科搜尋內容中的 frame 名稱並開啟詳情",
+   "area": "wiki",
+   "initial_url": "/#/wiki",
+   "web_contract": "direct wiki hash, lazy battle",
+   "native_mapping": "wiki/external_runner + planned e2e/wiki_scene",
+   "status": "mapped-pending-full-case",
+   "remaining": "初始只建wiki不建battle、搜尋內容frame→真Button詳情key；split18/0不涵此全案",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  },
+  {
+   "id": 19,
+   "source": {
+    "$fmt": "${gitRoot}/e2e/wiki.spec.ts"
+   },
+   "case": "詳情交叉連結與瀏覽器返回，再由導航回戰場",
+   "area": "wiki",
+   "initial_url": "/?anim=off#/wiki/e/<encodedKey>",
+   "web_contract": "deep entry hash + browser Back",
+   "native_mapping": "wiki/external_runner + planned e2e/wiki_scene + Web bridge",
+   "status": "mapped-pending-full-case",
+   "remaining": "真交叉連結/完整route push/back回原entry，再導航battle；內部history不能代Web Back",
+   "evidence": "來源Playwright本輪未執行；既有split gate只按remaining明列範圍，不認整案通過"
+  }
+ ]
+}

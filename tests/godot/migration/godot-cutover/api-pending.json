@@ -1,0 +1,56 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-cutover/api-pending.json",
+ "extracted": "2026-12-08",
+ "columns": [
+  "owner",
+  "command",
+  "required_result",
+  "not_verified_reason",
+  "next_action"
+ ],
+ "rows": [
+  {
+   "owner": "godot_runtime_tools",
+   "command": "python -IB scripts/godot/game-tools.py --godot EXE --project ROOT -- check-content ABS_PACK；check-world同形",
+   "required_result": "actual/effective exit 0，無SCRIPT ERROR/ANSI ERROR，摘要OK 0 errors；正式stdout不要求RESULT",
+   "not_verified_reason": "正式launcher介面已讀且wrapper相容；本線未啟真Godot",
+   "next_action": "僅按必要變更由排程owner驗真CLI；content_accept用同validator讀BASE/WT"
+  },
+  {
+   "owner": "godot_runtime_tools",
+   "command": "python -IB scripts/godot/game-tools.py --godot EXE --project ROOT -- check-lore ABS_LORE",
+   "required_result": "actual/effective exit 0，errors=0 warnings=N；保原WARN/counts語義",
+   "not_verified_reason": "lore移植及strict JSON接線待正式CLI來源對照",
+   "next_action": "用小合法/非法lore fixture證明新鏈能紅能綠，不必先跑完整批次"
+  },
+  {
+   "owner": "godot_export",
+   "command": "python -IB scripts/godot/export/ci.py --godot EXE --project SNAPSHOT --import-only",
+   "required_result": "exit 0，無engine error，恰一行NATIVE_IMPORT_RESULT JSON且ok:true",
+   "not_verified_reason": "API已落地；本線真ci.main參數/marker配合mock Runner短契約已過，未跑真import",
+   "next_action": "需要內容批次真鏈時再排必要import；本輪不建新大型snapshot"
+  },
+  {
+   "owner": "godot_export",
+   "command": "python -IB scripts/godot/export/ci.py --godot EXE --project SNAPSHOT --test-only",
+   "required_result": "所選profile全部stage實際/有效exit0及RESULT，唯一NATIVE_TESTS_RESULT JSON且ok:true/profile/stageCount；不下載/匯出",
+   "not_verified_reason": "API與唯一native-stages.json已落：預設release13/full66；原短契約通過後profile介面有增量，mock已補相容但依指示不重跑",
+   "next_action": "wrapper沿用預設release；full完整嚴格回歸由root明確排程，缺services來源等仍失敗，不冒全回歸綠"
+  },
+  {
+   "owner": "godot_runtime_tools",
+   "command": "python -IB scripts/godot/game-mcp.py --project SNAPSHOT",
+   "required_result": "battle_list_scenarios返回fixture唯一marker，battle/campaign共讀選定project，runtime留該project內",
+   "not_verified_reason": "--project已實作；stdio12邊界/共享battle loopback已過，指定project唯一marker真fixture尚未跑",
+   "next_action": "不能以argv或固定main服務冒充WT新內容試玩"
+  },
+  {
+   "owner": "godot_cutover（root followup）",
+   "command": "python -IB wf/tools/content_accept_native.py WT MANIFEST --godot EXE [--record]",
+   "required_result": "gate/eval規則保持；成功完整verdict、失敗非零；原WT與golden不變；完整logs保留",
+   "not_verified_reason": "先前20項短測試及本次1項真CI路由契約分開通過；lore/指定project/真內容驗收鏈未跑",
+   "next_action": "本輪只交最小契約/文件收口；其餘由root依必要性排程，不新增大型快照或audit"
+  }
+ ]
+}

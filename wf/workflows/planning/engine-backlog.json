@@ -641,6 +641,96 @@
    "影響": "月面地點與勢力內容只能當 lore，不能營運",
    "建議做法": "",
    "規模": "大"
+  },
+  {
+   "序": "98",
+   "優先": "P1",
+   "項目": "Godot 營運完整opening及最新UI發行快照",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "最後basic 55/0、73.579秒，首畫面0.529秒及真choiceButton0.666秒已通過；完整opening/e2e仍未驗，最後UI兩行修未重export。",
+   "建議做法": "保basic成功與完整opening未驗區別；後續必要發行時納入最後UI兩行並驗同成品，不將此前Windows/Web READY背書新來源。",
+   "規模": "中"
+  },
+  {
+   "序": "99",
+   "優先": "P1",
+   "項目": "Godot 完整來源案例與聯合圖回歸",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "rules 尚有未完成原案例；AI66/mixed/formal新聯合身份consumer未全驗。",
+   "建議做法": "按 tests/godot/migration 的 rules/ai/sim coverage 續跑原斷言、RNG與引用身份；維持release/full分離。",
+   "規模": "大"
+  },
+  {
+   "序": "100",
+   "優先": "P1",
+   "項目": "Godot 營運完整來源與黃金回歸",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "原基準15/59檔94案；services146/world34/time八階段/sortie全部分支/八campaign七golden尚未全驗。",
+   "建議做法": "沿 migration/godot-ops baseline-sequence/coverage及各域表續作，保歷史紅燈；長戰役不以短gate冒充。",
+   "規模": "大"
+  },
+  {
+   "序": "101",
+   "優先": "P2",
+   "項目": "Godot UI 來源與19個e2e對應",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "原UI31檔僅部分source實跑，battle122與DOM/e2e全量映射未驗。",
+   "建議做法": "沿UI各coverage/pending/e2e-plan續作，真正場景InputEvent；原案例不能刪去縮短。",
+   "規模": "大"
+  },
+  {
+   "序": "102",
+   "優先": "P2",
+   "項目": "Godot 遊玩MCP指定project及26工具行為",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "stdio12/loopback通過，但指定project唯一scenario marker及26工具內容未全驗。",
+   "建議做法": "執行已備受驗repo fixture辨識，補battle/campaign各工具必要原斷言，保傳輸與玩法證據分開。",
+   "規模": "中"
+  },
+  {
+   "序": "103",
+   "優先": "P2",
+   "項目": "Godot lore與內容批次真鏈",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "lore嚴格JSON/date/equality增量及content_accept BASE/WT完整真鏈未驗。",
+   "建議做法": "依 game-tools 與 content_accept 入口驗合法/非法小資料、warning差異、golden/probe/verdict；不可把mock契約當engine成功。",
+   "規模": "中"
+  },
+  {
+   "序": "104",
+   "優先": "P2",
+   "項目": "Godot fuzz場內deadline與跨平台工具",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "初始化硬deadline/一個真trial已驗，場內硬截止及Linux/WSL程序分支未完整證實。",
+   "建議做法": "保Win32 Job能力界線，補必要場內終止與清理證據；Linux不以純GD CI替代真stdio/Job測試。",
+   "規模": "中"
+  },
+  {
+   "序": "105",
+   "優先": "P2",
+   "項目": "Godot 背景AI與載入效能",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "最新Web真READY成功但worker約69.561秒，主線start曾11–46ms；不代表效能達標。",
+   "建議做法": "保存Windows/Web READY證據與profiling範圍，按實際瓶頸處理，保非阻塞與安全join。",
+   "規模": "中"
+  },
+  {
+   "序": "106",
+   "優先": "P3",
+   "項目": "Godot UI人工視覺與實體操作驗收",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "使用者將美化延後；headless字形/路由不代表美觀、截斷或觸控手感已驗。",
+   "建議做法": "另獲時間後做人工視覺/實機評閱，保原玩法與操作。",
+   "規模": "中"
+  },
+  {
+   "序": "107",
+   "優先": "P3",
+   "項目": "Godot 舊技術棧逐檔退役與歷史再生",
+   "來源": "Godot 2026-12-08 closeout; checkpoint 5fca534e; tests/godot/migration/README.md",
+   "影響": "舊TS/測試/Node入口仍保留唯讀；810清單不是刪除批准。",
+   "建議做法": "依 migration/godot-cutover/retirement.json 最新逐檔核SHA；另授後才退役，frozen source 3b07a37aed1ce7677b88806736294aefdba1f601再生方案尚未實作。",
+   "規模": "中"
   }
  ]
 }

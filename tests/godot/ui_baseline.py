@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'wf/tools'))
 from tabledb import load
 
-DEST = ROOT / 'wf/workflows/dispatch/handoffs/godot-ui/coverage.json'
+DEST = ROOT / 'tests/godot/migration/godot-ui/coverage.json'
 
 
 def collect():
@@ -59,7 +59,7 @@ def main():
         table.rows[:] = rows
         table.save()
     else:
-        DEST.write_text(json.dumps(dict(contract='wf-table/1', source='REPORT.md',
+        DEST.write_text(json.dumps(dict(contract='wf-table/1', source='../README.md',
                                       extracted='2026-12-08',
                                       columns=list(rows[0]), rows=[]), ensure_ascii=False, indent=2), encoding='utf-8')
         table = load(str(DEST))

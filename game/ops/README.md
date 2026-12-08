@@ -1,6 +1,6 @@
 # 營運核心（驗證中）
 
-本目錄移植原 `src/ops`，產品執行不依賴 TypeScript。資料鍵與事件名稱保留原 camelCase；GDScript 函式採 snake_case。完整來源測例與未完成驗收見[營運報告](../../wf/workflows/dispatch/handoffs/godot-ops/REPORT.md)及[覆蓋表](../../wf/workflows/dispatch/handoffs/godot-ops/coverage.json)，不可把腳本可編譯當作完整行為通過。
+本目錄移植原 `src/ops`，產品執行不依賴 TypeScript。資料鍵與事件名稱保留原 camelCase；GDScript 函式採 snake_case。完整來源測例與未完成驗收見營運報告（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-ops/REPORT.md`）及[覆蓋表](../../tests/godot/migration/godot-ops/coverage.json)，不可把腳本可編譯當作完整行為通過。
 
 [內容入口](content/load.gd)的 `load_world_dirs` 回傳原形 `{db, world, errors, warnings}`；先檢查 errors，內部資料庫建構失敗時 world 可以是 null。一般驗證錯誤仍可能附帶部分資料庫。[開局入口](content/start.gd)的 `new_campaign`／`begin_campaign` 回傳核心 Result；[命令入口](time/commands.gd)的 `apply_command` 維持 `{state, events, result}`，其中 result 是原 CmdResult。畫面應採用回傳 state，不能繞過命令交易邊界修改遊戲狀態。
 

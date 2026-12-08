@@ -16,4 +16,4 @@ controller 只公開 CampaignState 複本，沒有 undo。內建命令換狀態�
 
 本機存檔 adapter 只寫正式 codec 字串，預設 `user://campaign-save.json`；JSON 文字框支援手動匯入匯出，匯入錯誤保留原局。戰鬥進行中與自填命名後拒絕序列化。prefs 使用共用 allowlist，與戰役 codec 分開。`dispose()`/離樹冪等釋放頁面 observer 與最後 owned state 的快取，不釋別的 campaign。
 
-動態證據與原案例對應見 [交接報告](../../../wf/workflows/dispatch/handoffs/godot-ui-ops/REPORT.md)。字形、觀感及觸控手感未經人工驗收。
+動態證據與原案例對應見 交接報告（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-ui-ops/REPORT.md`）。字形、觀感及觸控手感未經人工驗收。

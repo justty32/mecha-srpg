@@ -72,7 +72,7 @@
   {
    "領域": "godot-battle",
    "檔案": "game/rules/、game/ai/、game/sim/",
-   "職責": "Godot phase 2 原生戰鬥第一版，行為驗證中：rules index/command/query；AI rules_adapter 與全部 policy；sim run/session/save/replay/cli/probe。snake_case 與 Result 接縫見各 README 及 godot-battle/contract.md；原 TS 入口仍保留，不代表整體替換完成。 async session採主線ticket/worker私有圖與AI policy、rules hook per-thread快照，完整async gate驗證中。",
+   "職責": "Godot phase 2 原生戰鬥第一版，行為驗證中：rules index/command/query；AI rules_adapter 與全部 policy；sim run/session/save/replay/cli/probe。snake_case 與 Result 接縫見各 README 及 game/rules、game/ai、game/sim README（原契約見git 5fca534e）；原 TS 入口仍保留，不代表整體替換完成。 async session採主線ticket/worker私有圖與AI policy、rules hook per-thread快照，完整async gate驗證中。",
    "測試在哪": "tests/godot/{rules,ai,sim}/、oracles/{rules,ai,sim}/；battle_compile.gd 每次現掃 production；battle_baseline.py 保留原 58 檔 361 案來源證據，battle-source-manifest.json 記 hash/exit；共同 runner.gd headless 執行。"
   },
   {

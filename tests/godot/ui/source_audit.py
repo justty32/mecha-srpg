@@ -5,7 +5,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'wf/workflows/dispatch/handoffs/godot-ui/source-audit.json'
+OUT = ROOT / 'tests/godot/migration/godot-ui/source-audit.json'
 EDGE = re.compile(r'^\s*(?:import|export)\s+(?!type\b)[^;]*?\sfrom\s*["\']([^"\']+)["\']', re.MULTILINE)
 RISK = re.compile(r'/tmp|\b(?:writeFile(?:Sync)?|mkdtemp(?:Sync)?|mkdir(?:Sync)?|execFile(?:Sync)?|createServer)\b|node:child_process|GOLDEN_UPDATE|UPDATE_GOLDEN|\.listen\(')
 
@@ -30,7 +30,7 @@ def main():
     sys.path.insert(0, str(ROOT / 'wf/tools'))
     from tabledb import load
     if not OUT.exists():
-        OUT.write_text(json.dumps(dict(contract='wf-table/1', source='REPORT.md', extracted='2026-12-08',
+        OUT.write_text(json.dumps(dict(contract='wf-table/1', source='../README.md', extracted='2026-12-08',
                                      columns=['id', 'sha256', 'findings'], rows=[])), encoding='utf-8')
     table = load(str(OUT))
     table.rows[:] = sorted(rows, key=lambda row: row['id'])

@@ -8,4 +8,4 @@
 
 控制器、命令目錄、目標與部位、單位情報、可視格、任務、中文事件、演出與按鍵各自分檔。地圖共用shared/grid，僅送viewport格資料；overlay僅畫演出，不造全圖Control。按鍵讀取可攜 `assets/ui/battle-keymap.json`；顯示設定與安全指令偏好分開保存，不是戰鬥存檔codec。
 
-驗證入口在 `tests/godot/ui/battle/runner.gd`，須經全隊序列排程用headless runner執行。完整原案例逐項對照與尚缺證據見[交接報告](../../../wf/workflows/dispatch/handoffs/godot-ui-battle/REPORT.md)。視覺、繁中字形與實體觸控尚未人工驗收。
+驗證入口在 `tests/godot/ui/battle/runner.gd`，須經全隊序列排程用headless runner執行。完整原案例逐項對照與尚缺證據見交接報告（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-ui-battle/REPORT.md`）。視覺、繁中字形與實體觸控尚未人工驗收。

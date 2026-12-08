@@ -1,0 +1,1495 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-ops-services/capture-scope-audit.json",
+ "extracted": "2026-12-08",
+ "status": "Root-approved policy implemented; contracts source3/27record exit0; native replay and GridMap adapter evidence pending",
+ "observed_contracts_capture": {
+  "war/loc.locAt": 260,
+  "crew/names.registerPersonName": 28,
+  "war/state.initWar": 4,
+  "war/relations.factionId": 268,
+  "war/loc.placeLoc": 808,
+  "contracts/lifecycle.offerContract": 4,
+  "contracts/lifecycle.cmdAccept": 3,
+  "contracts/lifecycle.cmdDrop": 2,
+  "contracts/lifecycle.contractsDaily7": 1,
+  "war/loc.placeAt": 60,
+  "war/forces.modelPower": 3,
+  "war/forces.strength": 3,
+  "contracts/lifecycle.contractsDaily2": 1,
+  "contracts/negotiate.negotiationPolicy": 1,
+  "contracts/negotiate.negotiate": 3,
+  "contracts/tally.tallyHeads": 2,
+  "contracts/tally.settleContract": 2
+ },
+ "observed_contracts_capture_evidence": "oracle-services-20261208-142435: full interception1453 calls,885 deduplicated records; publication exit2 capacity gate",
+ "first_scoped_recording": {
+  "evidence": "oracle-services-20261208-144305",
+  "original_cases": 3,
+  "records": 27,
+  "exit": 0,
+  "shard_bytes": 1135525,
+  "native": "pending"
+ },
+ "columns": [
+  "source_path",
+  "natural_domain",
+  "original_cases",
+  "imports",
+  "allowlist",
+  "assertion_callsite_audit"
+ ],
+ "rows": [
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/crew/crew.test.ts"
+   },
+   "natural_domain": "crew",
+   "original_cases": 13,
+   "imports": [
+    {
+     "module": "src/ops/content/load.ts",
+     "bindings": "{ loadWorldDirs }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/start.ts",
+     "bindings": "{ createOpsCtx, newCampaign }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/instantiate.ts",
+     "bindings": "{ instantiateMech }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/clock.ts",
+     "bindings": "{ clock }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/events.ts",
+     "bindings": "{ eventRef }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/ledger.ts",
+     "bindings": "{ checkLedger, post }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/types.ts",
+     "bindings": "{ Account, CampaignState }",
+     "type_only": true
+    },
+    {
+     "module": "src/ops/crew/index.ts",
+     "bindings": "{ applyName, cmdAccompany, cmdHire, cmdPay, cmdQueue, cmdReorder, cmdWake, ledgerDaily6, openSoulNode, recruitsDaily7, soulDaily5, workqueueDaily5 }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/shared.ts",
+     "bindings": "{ crew, rules }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/roster.ts",
+     "bindings": "{ leave }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/move.ts",
+     "bindings": "{ isDocked }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "content/instantiate": [
+     "instantiateMech"
+    ],
+    "state/clock": [
+     "clock"
+    ],
+    "state/events": [
+     "eventRef"
+    ],
+    "state/ledger": [
+     "checkLedger",
+     "post"
+    ],
+    "world/move": [
+     "isDocked"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "content/load.ts",
+     "reason": "readonly pack loader; native content loader suites"
+    },
+    {
+     "module": "content/start.ts",
+     "reason": "newCampaign outer recorded; createOpsCtx explicit emit adapter"
+    },
+    {
+     "module": "content/instantiate.ts",
+     "api": "instantiateMech",
+     "call_lines": [
+      28
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/clock.ts",
+     "api": "clock",
+     "call_lines": [
+      19,
+      58,
+      59,
+      111,
+      123,
+      137,
+      149
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/events.ts",
+     "api": "eventRef",
+     "call_lines": [
+      23
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "checkLedger",
+     "call_lines": [
+      45,
+      54,
+      61,
+      67,
+      80,
+      106,
+      142
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "post",
+     "call_lines": [
+      24
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/move.ts",
+     "api": "isDocked",
+     "call_lines": [
+      139
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/crew/debt.test.ts"
+   },
+   "natural_domain": "crew",
+   "original_cases": 6,
+   "imports": [
+    {
+     "module": "src/ops/world/places.ts",
+     "bindings": "{ requirePlace }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/loc.ts",
+     "bindings": "{ placeAt, placeLoc }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/load.ts",
+     "bindings": "{ loadWorldDirs }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/start.ts",
+     "bindings": "{ createOpsCtx, newCampaign }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/clock.ts",
+     "bindings": "{ clock }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/events.ts",
+     "bindings": "{ eventRef }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/ledger.ts",
+     "bindings": "{ checkLedger, foldBalances, post }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/market.ts",
+     "bindings": "{ cmdTrade }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/time/commands.ts",
+     "bindings": "{ applyCommand }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/debt.ts",
+     "bindings": "{ debtMonth, cmdBorrow, cmdPayDebt }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/wages.ts",
+     "bindings": "{ ledgerDaily6 }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/shared.ts",
+     "bindings": "{ rules }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "world/places": [
+     "requirePlace"
+    ],
+    "war/loc": [
+     "placeAt",
+     "placeLoc"
+    ],
+    "state/clock": [
+     "clock"
+    ],
+    "state/events": [
+     "eventRef"
+    ],
+    "state/ledger": [
+     "checkLedger",
+     "foldBalances",
+     "post"
+    ],
+    "world/market": [
+     "cmdTrade"
+    ],
+    "time/commands": [
+     "applyCommand"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "world/places.ts",
+     "api": "requirePlace",
+     "call_lines": [
+      87
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "war/loc.ts",
+     "api": "placeAt",
+     "call_lines": [
+      73,
+      75
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "war/loc.ts",
+     "api": "placeLoc",
+     "call_lines": [
+      87
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/load.ts",
+     "reason": "readonly pack loader; native content loader suites"
+    },
+    {
+     "module": "content/start.ts",
+     "reason": "newCampaign outer recorded; createOpsCtx explicit emit adapter"
+    },
+    {
+     "module": "state/clock.ts",
+     "api": "clock",
+     "call_lines": [
+      19,
+      42,
+      49,
+      91
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/events.ts",
+     "api": "eventRef",
+     "call_lines": [
+      23
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "checkLedger",
+     "call_lines": [
+      35,
+      52,
+      68,
+      114
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "foldBalances",
+     "call_lines": [
+      35,
+      52
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "post",
+     "call_lines": [
+      24
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/market.ts",
+     "api": "cmdTrade",
+     "call_lines": [
+      90,
+      96
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "time/commands.ts",
+     "api": "applyCommand",
+     "call_lines": [
+      115
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/crew/restraint.test.ts"
+   },
+   "natural_domain": "crew",
+   "original_cases": 8,
+   "imports": [
+    {
+     "module": "src/ops/world/blight.ts",
+     "bindings": "{ rebuildBlightIndex }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/loc.ts",
+     "bindings": "{ placeAt }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/load.ts",
+     "bindings": "{ loadWorldDirs, loadWorldPacks }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/start.ts",
+     "bindings": "{ createOpsCtx, newCampaign }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/instantiate.ts",
+     "bindings": "{ instantiateMech }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/opseffect.ts",
+     "bindings": "{ applyOpsEffects, stiffen }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/clock.ts",
+     "bindings": "{ clock }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/ledger.ts",
+     "bindings": "{ checkLedger, post }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/events.ts",
+     "bindings": "{ eventRef }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/types.ts",
+     "bindings": "{ Account, Sortie }",
+     "type_only": true
+    },
+    {
+     "module": "src/ops/sortie/apply.ts",
+     "bindings": "{ applyBattleResult }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sortie/test-support.ts",
+     "bindings": "{ result }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/time/commands.ts",
+     "bindings": "{ applyCommand }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/check.ts",
+     "bindings": "{ checkWorld }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/restraint.ts",
+     "bindings": "{ admitBeast, cmdDevour, restraintDaily5 }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/crew/workqueue.ts",
+     "bindings": "{ cmdQueue, workqueueDaily5 }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "world/blight": [
+     "rebuildBlightIndex"
+    ],
+    "war/loc": [
+     "placeAt"
+    ],
+    "content/instantiate": [
+     "instantiateMech"
+    ],
+    "content/opseffect": [
+     "applyOpsEffects",
+     "stiffen"
+    ],
+    "state/clock": [
+     "clock"
+    ],
+    "state/ledger": [
+     "checkLedger",
+     "post"
+    ],
+    "state/events": [
+     "eventRef"
+    ],
+    "sortie/apply": [
+     "applyBattleResult"
+    ],
+    "time/commands": [
+     "applyCommand"
+    ],
+    "content/check": [
+     "checkWorld"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "world/blight.ts",
+     "api": "rebuildBlightIndex",
+     "call_lines": [
+      99,
+      101
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "war/loc.ts",
+     "api": "placeAt",
+     "call_lines": [
+      36,
+      93,
+      102
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/load.ts",
+     "reason": "readonly pack loader; native content loader suites"
+    },
+    {
+     "module": "content/start.ts",
+     "reason": "newCampaign outer recorded; createOpsCtx explicit emit adapter"
+    },
+    {
+     "module": "content/instantiate.ts",
+     "api": "instantiateMech",
+     "call_lines": [
+      29,
+      35,
+      91
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/opseffect.ts",
+     "api": "applyOpsEffects",
+     "call_lines": [
+      95
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/opseffect.ts",
+     "api": "stiffen",
+     "call_lines": [
+      80
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/clock.ts",
+     "api": "clock",
+     "call_lines": [
+      27
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "checkLedger",
+     "call_lines": [
+      62,
+      67,
+      90
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "post",
+     "call_lines": [
+      28
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/events.ts",
+     "api": "eventRef",
+     "call_lines": [
+      28
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sortie/apply.ts",
+     "api": "applyBattleResult",
+     "call_lines": [
+      38,
+      93
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sortie/test-support.ts",
+     "reason": "source fixture helper, not product API"
+    },
+    {
+     "module": "time/commands.ts",
+     "api": "applyCommand",
+     "call_lines": [
+      54
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/check.ts",
+     "api": "checkWorld",
+     "call_lines": [
+      113,
+      114
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/crew/cockpit-growth.test.ts"
+   },
+   "natural_domain": "crew",
+   "original_cases": 6,
+   "imports": [
+    {
+     "module": "src/ops/sortie/test-support.ts",
+     "bindings": "{ fixture, result }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sortie/apply.ts",
+     "bindings": "{ applyBattleResult }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/instantiate.ts",
+     "bindings": "{ instantiateMech, instantiatePerson }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sortie/run.ts",
+     "bindings": "{ sortieBattleSetup }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "sortie/apply": [
+     "applyBattleResult"
+    ],
+    "content/instantiate": [
+     "instantiateMech",
+     "instantiatePerson"
+    ],
+    "sortie/run": [
+     "sortieBattleSetup"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "sortie/test-support.ts",
+     "reason": "source fixture helper, not product API"
+    },
+    {
+     "module": "sortie/apply.ts",
+     "api": "applyBattleResult",
+     "call_lines": [
+      32,
+      35,
+      51,
+      57,
+      66,
+      98,
+      120
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/instantiate.ts",
+     "api": "instantiateMech",
+     "call_lines": [
+      95
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/instantiate.ts",
+     "api": "instantiatePerson",
+     "call_lines": [
+      15
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sortie/run.ts",
+     "api": "sortieBattleSetup",
+     "call_lines": [
+      76,
+      80
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/contracts/contracts.test.ts"
+   },
+   "natural_domain": "contracts",
+   "original_cases": 3,
+   "imports": [
+    {
+     "module": "src/ops/state/ledger.ts",
+     "bindings": "{ checkLedger, post }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/events.ts",
+     "bindings": "{ eventRef }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/test-support.ts",
+     "bindings": "{ fixture, day, addRift }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/actions.ts",
+     "bindings": "{ actionsDaily2 }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/contracts/lifecycle.ts",
+     "bindings": "{ offerContract, contractsDaily2, contractsDaily7, cmdAccept, cmdDrop }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/contracts/negotiate.ts",
+     "bindings": "{ negotiate, negotiationPolicy }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/contracts/tally.ts",
+     "bindings": "{ tallyHeads, settleContract }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "state/ledger": [
+     "checkLedger",
+     "post"
+    ],
+    "state/events": [
+     "eventRef"
+    ],
+    "world/actions": [
+     "actionsDaily2"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "state/ledger.ts",
+     "api": "checkLedger",
+     "call_lines": [
+      23,
+      43
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "post",
+     "call_lines": [
+      20
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/events.ts",
+     "api": "eventRef",
+     "call_lines": [
+      20
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/test-support.ts",
+     "reason": "source fixture helper, not product API"
+    },
+    {
+     "module": "world/actions.ts",
+     "api": "actionsDaily2",
+     "call_lines": [
+      24
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/contracts/board.test.ts"
+   },
+   "natural_domain": "contracts",
+   "original_cases": 2,
+   "imports": [
+    {
+     "module": "src/ops/world/places.ts",
+     "bindings": "{ requirePlace }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/load.ts",
+     "bindings": "{ loadWorldDirs }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/start.ts",
+     "bindings": "{ newCampaign, createOpsCtx }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/contracts/lifecycle.ts",
+     "bindings": "{ cmdAccept, contractsDaily2 }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/text/render.ts",
+     "bindings": "{ render }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "world/places": [
+     "requirePlace"
+    ],
+    "text/render": [
+     "render"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "world/places.ts",
+     "api": "requirePlace",
+     "call_lines": [
+      28
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/load.ts",
+     "reason": "readonly pack loader; native content loader suites"
+    },
+    {
+     "module": "content/start.ts",
+     "reason": "newCampaign outer recorded; createOpsCtx explicit emit adapter"
+    },
+    {
+     "module": "text/render.ts",
+     "api": "render",
+     "call_lines": [
+      33
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/war/war.test.ts"
+   },
+   "natural_domain": "war",
+   "original_cases": 57,
+   "imports": [
+    {
+     "module": "src/ops/world/actors.ts",
+     "bindings": "{ actorsDaily2c, actorsDaily3 }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/blight.ts",
+     "bindings": "{ blightAt }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/patches.ts",
+     "bindings": "{ ensureCore }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/load.ts",
+     "bindings": "{ loadWorldDirs }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/start.ts",
+     "bindings": "{ newCampaign, createOpsCtx }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/worlddb.ts",
+     "bindings": "{ createWorldDB }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/worlddb.ts",
+     "bindings": "{ WorldTables }",
+     "type_only": true
+    },
+    {
+     "module": "src/ops/state/clock.ts",
+     "bindings": "{ clock }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/check.ts",
+     "bindings": "{ checkWorld }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/opseffect.ts",
+     "bindings": "{ applyOpsEffect }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/resolve.ts",
+     "bindings": "{ engageFactors, resolveEngage }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/forces.ts",
+     "bindings": "{ strength, modelPower, forcesDaily }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/operations.ts",
+     "bindings": "{ activeOperation, startOperation, operationsDaily2c, operationAllowed, operationTargets }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/grid.ts",
+     "bindings": "{ findPath, gridOf, neighbors, terrainAt }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/places.ts",
+     "bindings": "{ requirePlace, worldRules }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/loc.ts",
+     "bindings": "{ locAt, placeLoc, placeAt, marchPath, marchStep }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/relations.ts",
+     "bindings": "{ nextRelationState, relation, relationKey, changeRelation, flushRelations2, declareWar }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/treaties.ts",
+     "bindings": "{ signTreaty, treatiesDaily, breakTreaty }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/drivers.ts",
+     "bindings": "{ drive, allianceWeight }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/state.ts",
+     "bindings": "{ initWar }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/index.ts",
+     "bindings": "{ warActionsDaily2d }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/rnd.ts",
+     "bindings": "{ factionModelPool }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/types.ts",
+     "bindings": "{ OperationState, Relation, RelState }",
+     "type_only": true
+    }
+   ],
+   "allowlist": {
+    "world/actors": [
+     "actorsDaily2c",
+     "actorsDaily3"
+    ],
+    "world/blight": [
+     "blightAt"
+    ],
+    "world/patches": [
+     "ensureCore"
+    ],
+    "state/clock": [
+     "clock"
+    ],
+    "content/check": [
+     "checkWorld"
+    ],
+    "content/opseffect": [
+     "applyOpsEffect"
+    ],
+    "world/grid": [
+     "findPath",
+     "gridOf",
+     "neighbors",
+     "terrainAt"
+    ],
+    "world/places": [
+     "requirePlace",
+     "worldRules"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "world/actors.ts",
+     "api": "actorsDaily2c",
+     "call_lines": [
+      32
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/actors.ts",
+     "api": "actorsDaily3",
+     "call_lines": [
+      35
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/blight.ts",
+     "api": "blightAt",
+     "call_lines": [
+      74
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/patches.ts",
+     "api": "ensureCore",
+     "call_lines": [
+      72
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/load.ts",
+     "reason": "readonly pack loader; native content loader suites"
+    },
+    {
+     "module": "content/start.ts",
+     "reason": "newCampaign outer recorded; createOpsCtx explicit emit adapter"
+    },
+    {
+     "module": "content/worlddb.ts",
+     "reason": "definition fixture factory; shared WorldDB graph suite"
+    },
+    {
+     "module": "state/clock.ts",
+     "api": "clock",
+     "call_lines": [
+      30
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/check.ts",
+     "api": "checkWorld",
+     "call_lines": [
+      97
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/opseffect.ts",
+     "api": "applyOpsEffect",
+     "call_lines": [],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/grid.ts",
+     "api": "findPath",
+     "call_lines": [
+      65
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/grid.ts",
+     "api": "gridOf",
+     "call_lines": [
+      65,
+      74
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/grid.ts",
+     "api": "neighbors",
+     "call_lines": [
+      74
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/grid.ts",
+     "api": "terrainAt",
+     "call_lines": [
+      74
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/places.ts",
+     "api": "requirePlace",
+     "call_lines": [
+      72,
+      77
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/places.ts",
+     "api": "worldRules",
+     "call_lines": [
+      65
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/war/rnd.test.ts"
+   },
+   "natural_domain": "war",
+   "original_cases": 20,
+   "imports": [
+    {
+     "module": "src/ops/world/places.ts",
+     "bindings": "{ requirePlace }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/load.ts",
+     "bindings": "{ loadWorldDirs, WORLD_KINDS }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/start.ts",
+     "bindings": "{ newCampaign, createOpsCtx }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/worlddb.ts",
+     "bindings": "{ createWorldDB }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/worlddb.ts",
+     "bindings": "{ WorldTables }",
+     "type_only": true
+    },
+    {
+     "module": "src/ops/content/check.ts",
+     "bindings": "{ checkWorld }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/opseffect.ts",
+     "bindings": "{ applyOpsEffect }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/instantiate.ts",
+     "bindings": "{ instantiateMech }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/clock.ts",
+     "bindings": "{ clock }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/world/market.ts",
+     "bindings": "{ cmdTrade }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/rnd.ts",
+     "bindings": "{ initRnd, rndIncome, rndCandidates, rndMonthly2f, modelAvailable, factionModelPool, replenishWeight, leakModel, modelVisibleAt, onOperationSuccess }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/lineages.ts",
+     "bindings": "{ syncLineages }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/relations.ts",
+     "bindings": "{ relation }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/treaties.ts",
+     "bindings": "{ signTreaty, treatiesDaily }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/loc.ts",
+     "bindings": "{ placeLoc }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/types.ts",
+     "bindings": "{ ModelDef, OperationState }",
+     "type_only": true
+    }
+   ],
+   "allowlist": {
+    "world/places": [
+     "requirePlace"
+    ],
+    "content/check": [
+     "checkWorld"
+    ],
+    "content/opseffect": [
+     "applyOpsEffect"
+    ],
+    "content/instantiate": [
+     "instantiateMech"
+    ],
+    "state/clock": [
+     "clock"
+    ],
+    "world/market": [
+     "cmdTrade"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "world/places.ts",
+     "api": "requirePlace",
+     "call_lines": [
+      125,
+      134,
+      185
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/load.ts",
+     "reason": "readonly pack loader; native content loader suites"
+    },
+    {
+     "module": "content/start.ts",
+     "reason": "newCampaign outer recorded; createOpsCtx explicit emit adapter"
+    },
+    {
+     "module": "content/worlddb.ts",
+     "reason": "definition fixture factory; shared WorldDB graph suite"
+    },
+    {
+     "module": "content/check.ts",
+     "api": "checkWorld",
+     "call_lines": [
+      203,
+      204
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/opseffect.ts",
+     "api": "applyOpsEffect",
+     "call_lines": [
+      103,
+      112,
+      119,
+      120
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/instantiate.ts",
+     "api": "instantiateMech",
+     "call_lines": [
+      142
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/clock.ts",
+     "api": "clock",
+     "call_lines": [
+      38
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "world/market.ts",
+     "api": "cmdTrade",
+     "call_lines": [
+      144,
+      145
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    }
+   ]
+  },
+  {
+   "source_path": {
+    "$fmt": "${gitRoot}/src/ops/war/merc.test.ts"
+   },
+   "natural_domain": "war",
+   "original_cases": 31,
+   "imports": [
+    {
+     "module": "src/ops/war/merc-fixture.ts",
+     "bindings": "{ mercFixture, mercResult }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/merc.ts",
+     "bindings": "{ onMuster, playerEngages, joinRejection, dropJoin, joinPay, applyOperationBattle, forceUnitId, mercDaily }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/merc-supply.ts",
+     "bindings": "{ supplyBattle, supplyDaily, lendMechs }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/contracts/lifecycle.ts",
+     "bindings": "{ cmdAccept }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/operations.ts",
+     "bindings": "{ endOperation }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/instantiate.ts",
+     "bindings": "{ instantiateMech }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/state/ledger.ts",
+     "bindings": "{ checkLedger }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sim/invariants.ts",
+     "bindings": "{ checkInvariants }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/war/relations.ts",
+     "bindings": "{ relation }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sortie/validate.ts",
+     "bindings": "{ validateSortie }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sortie/apply.ts",
+     "bindings": "{ applyBattleResult }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/sim/policies.ts",
+     "bindings": "{ merc }",
+     "type_only": false
+    },
+    {
+     "module": "src/ops/content/worlddb.ts",
+     "bindings": "{ createWorldDB }",
+     "type_only": false
+    }
+   ],
+   "allowlist": {
+    "contracts/lifecycle": [
+     "cmdAccept"
+    ],
+    "content/instantiate": [
+     "instantiateMech"
+    ],
+    "state/ledger": [
+     "checkLedger"
+    ],
+    "sim/invariants": [
+     "checkInvariants"
+    ],
+    "sortie/validate": [
+     "validateSortie"
+    ],
+    "sortie/apply": [
+     "applyBattleResult"
+    ],
+    "sim/policies": [
+     "merc"
+    ]
+   },
+   "assertion_callsite_audit": [
+    {
+     "module": "contracts/lifecycle.ts",
+     "api": "cmdAccept",
+     "call_lines": [
+      25,
+      31,
+      35
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/instantiate.ts",
+     "api": "instantiateMech",
+     "call_lines": [
+      59,
+      60
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "state/ledger.ts",
+     "api": "checkLedger",
+     "call_lines": [
+      46,
+      53
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sim/invariants.ts",
+     "api": "checkInvariants",
+     "call_lines": [
+      52
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sortie/validate.ts",
+     "api": "validateSortie",
+     "call_lines": [
+      58
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sortie/apply.ts",
+     "api": "applyBattleResult",
+     "call_lines": [
+      65
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "sim/policies.ts",
+     "api": "merc",
+     "call_lines": [
+      66
+     ],
+     "policy": "full call-output graph in natural source area; original assertions unchanged"
+    },
+    {
+     "module": "content/worlddb.ts",
+     "reason": "definition fixture factory; shared WorldDB graph suite"
+    }
+   ]
+  }
+ ]
+}

@@ -25,7 +25,7 @@ const vectors = cases.map(([name, tags, expected]) => {
 const output = 'tests/godot/oracles/ops/services/model_parameter.json';
 const bytes = Buffer.from(JSON.stringify(encode_oracle_value({codecVersion:VALUE_CODEC_VERSION, source:sourcePath, sourceSha:createHash('sha256').update(source).digest('hex'), vectors}), null, 2)+'\n');
 assert(bytes.length < 1000000, 'one source supplement below 1 MB');
-const roots = ['game/ops/crew','game/ops/contracts','game/ops/war','tests/godot/ops/crew','tests/godot/ops/contracts','tests/godot/ops/war','tests/godot/oracles/ops/services','wf/workflows/dispatch/handoffs/godot-ops-services'];
+const roots = ['game/ops/crew','game/ops/contracts','game/ops/war','tests/godot/ops/crew','tests/godot/ops/contracts','tests/godot/ops/war','tests/godot/oracles/ops/services','tests/godot/migration/godot-ops-services'];
 function files(dir) { return readdirSync(dir, {withFileTypes:true}).flatMap(entry => entry.isDirectory() ? files(dir+'/'+entry.name) : [dir+'/'+entry.name]); }
 const existing = roots.flatMap(files).filter(file => file !== output);
 assert(existing.length+1 <= 100 && existing.reduce((sum,file) => sum+statSync(file).size, bytes.length) <= 6000000, 'services product plus oracle capacity gate');

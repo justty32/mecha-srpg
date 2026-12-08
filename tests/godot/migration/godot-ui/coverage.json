@@ -1,0 +1,811 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-ui/coverage.json",
+ "extracted": "2026-12-08",
+ "columns": [
+  "id",
+  "area",
+  "source",
+  "cases",
+  "sha256",
+  "native",
+  "status",
+  "evidence"
+ ],
+ "rows": [
+  {
+   "id": "src/ui-adapter/dom/command-preferences.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/command-preferences.test.ts",
+   "cases": [
+    "最近6筆去重移首；最愛8筆滿額不擅自取代，取消釘選不改最近",
+    "持久化隔離scope，重新掛載保留；只寫版本與id陣列",
+    "storage讀寫及property getter拋錯仍能操作並通知；state不可外改",
+    "空字串、損毀來源與錯誤版本在record後修復；惡意id與危險操作不進偏好"
+   ],
+   "sha256": "703993299b5617965fee0d5096f6513ed5c858cc6d1ea38930d91f66e3b71657",
+   "native": "tests/godot/ui/preferences_spec.gd",
+   "status": "partial",
+   "evidence": "shared_suite actual exit0 53/0 log123900-102473200；native null/false storage界面取代JS getter throw，頁面快捷列另驗；本輪來源首6檔actual exit0 18/0，.godot-tools/ui-source/20261208-124518.log，SHA未改"
+  },
+  {
+   "id": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/command-shortcuts.test.ts",
+   "cases": [
+    "戰鬥allowlist核對action、end仍走endTurn；busy/confirm/選部位不能啟用",
+    "營運只取當前分頁導航／安全世界動作，prompt禁用",
+    "釘選不執行或記最近；live catalog重解、缺席保留取消、額滿可讀"
+   ],
+   "sha256": "f07b39cd99d1b828e014e125287a75de1835f4250d9f6ea66720931554309e02",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準；本輪來源首6檔actual exit0 18/0，.godot-tools/ui-source/20261208-124518.log，SHA未改"
+  },
+  {
+   "id": "src/ui-adapter/dom/grid-view.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/grid-view.test.ts",
+   "cases": [
+    "18×21 真平移只搬動與重畫進出邊界，保留重疊格及委派事件",
+    "dirty 格、全圖內容切換、大跳轉與可視區尺寸變化均正確重畫"
+   ],
+   "sha256": "e6d1f708427dda77e6be0a5e33a5a8c6b42783beff9aa9ddde155f33723715dc",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準；本輪來源首6檔actual exit0 18/0，.godot-tools/ui-source/20261208-124518.log，SHA未改"
+  },
+  {
+   "id": "src/ui-adapter/dom/input.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/input.test.ts",
+   "cases": [
+    "點格傳出絕對座標的 clickCell",
+    "點指令按鈕傳出對應 action",
+    "按 e 呼叫 onKey，回 true 時阻止預設行為",
+    "input 有焦點時不攔截快捷鍵",
+    "滾輪傳出 scroll，Shift 改為水平捲動"
+   ],
+   "sha256": "daa4ad47c27c03dfa58db6dbabf8f70854079ce98d8141cebc00cc7700e5fec1",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準；本輪來源首6檔actual exit0 18/0，.godot-tools/ui-source/20261208-124518.log，SHA未改"
+  },
+  {
+   "id": "src/ui-adapter/dom/integration.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/integration.test.ts",
+   "cases": [
+    "鍵盤快捷鍵經 keymap → controller → DOM：M 顯示可達格、Esc 取消、E（確認）結束回合、K 跳過演出"
+   ],
+   "sha256": "5991b2cb3093f7e30839d845689c69f156b31d5e5f7ded297cf5bc19997e9f8e",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準；本輪來源首6檔actual exit0 18/0，.godot-tools/ui-source/20261208-124518.log，SHA未改"
+  },
+  {
+   "id": "src/ui-adapter/dom/map-drag.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/map-drag.test.ts",
+   "cases": [
+    "閾值以起點距離判斷；微抖輕點保留，拖後吞click/dblclick但下一次輕點恢復",
+    "cancel、多指、未capture離開與外部取消均清理，控制不啟動手勢",
+    "邊界clamp後同一手勢立即反向，不累積越界距離"
+   ],
+   "sha256": "694a6bfe080ceb0c8a4b68c72332435e5978b39ca2e78eb6d91816326a811755",
+   "native": "tests/godot/ui/grid_input_spec.gd",
+   "status": "partial",
+   "evidence": "shared_suite actual exit0 53/0；clamp立即反向/cancel/multitouch/tap/shift-wheel，正式兩地圖scene整合另驗；本輪來源首6檔actual exit0 18/0，.godot-tools/ui-source/20261208-124518.log，SHA未改"
+  },
+  {
+   "id": "src/ui-adapter/dom/render.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/render.test.ts",
+   "cases": [
+    "格數等於 viewport 面積且座標為絕對座標",
+    "格子顯示地形色與單位徽章 label、side class",
+    "dirty 只更新指定格並重用其他格與子節點",
+    "viewport 移動後重用格節點並更新絕對座標",
+    "指令顯示 data-cmd、快捷鍵、disabled 與含 reason 的 tooltip",
+    "獨立部位面板未知 hp 顯示問號",
+    "戰鬥記錄行數與 kind 對應快照且新行在下",
+    "結算面板依 outcome 顯示結語",
+    "showHelp 顯示 keyHints 表與 kbd",
+    "B02／B04／B06：單位卡與格子呈現 VM 提供的中文資料",
+    "K2：在場棋盤標記與查看卡說明、潮懼光環及灰鈕原因",
+    "地物HP與各類回收標記有可讀提示",
+    "部位選單顯示命中率、防護、功能、後果與幾何因素",
+    "我方單位面板清楚顯本回合移動剩餘、上限與已花",
+    "結構未知格顯空心標記，血量獨立且部位區常駐",
+    "操作者摘要預設收合原因與非AP人物池，主要資源和AP常駐",
+    "已知血量25%即使結構100%也顯瀕危，無blood不造流血提示",
+    "戰鬥目標共用頂區：保留實際數字與我方結果，無任務時隱藏",
+    "出口與目標：正式快照四種配置的標記、title、tooltip 與 aria 語義一致",
+    "出口：舊快照未帶 kind 仍呈明列出口"
+   ],
+   "sha256": "c71fb383c8410a8ce38e2b83165d7590583f58928c6b90bdee546c4052254a80",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/dom/shell.test.ts",
+   "area": "shell",
+   "source": "src/ui-adapter/dom/shell.test.ts",
+   "cases": [
+    "shell：營運瀏覽器依賴圖不帶入 Node CLI",
+    "shell：懶頁載入去重，失敗可重試，成功後保留頁面",
+    "shell：三個導航與頁面，route 切換 hidden 與 aria-current",
+    "shell：隱藏戰鬥頁時 mountBattle 不接收快捷鍵",
+    "shell：百科 input 焦點時 t 不導航，F1 回戰鬥"
+   ],
+   "sha256": "c8e47dd6d670ab9a4df0323704b5e0ed289a67fe240b2cbe372d1059dedb3653",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/dom/uifix.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/dom/uifix.test.ts",
+   "cases": [
+    "縮放後錨格留在可視區內並維持相對位置",
+    "Ctrl 滾輪改格大小並回報設定，一般滾輪仍捲動",
+    "confirm 顯示文字，確定與取消分別送 endTurn 與 cancel",
+    "fx path 與 float 進疊層，同 id 不重播，epoch 改變與 skip 清空計時器",
+    "格內裝飾在按下與放開間hover重繪，仍只派一個正常格子click"
+   ],
+   "sha256": "b53cc290526841aca28f6cb70715abccb685a61281568a270247243e356715db",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/dom/wiki/mount.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/dom/wiki/mount.test.ts",
+   "cases": [
+    "側欄分類導航及抽屜切換，修飾鍵保留預設行為",
+    "搜尋 debounce 120ms replace 導航，重畫保留輸入節點及焦點",
+    "隱藏時鍵盤不處理，說明表切換且輸入欄 Escape 失焦",
+    "靜態限制與 import 邊界，destroy 清空並解除 keydown",
+    "node.innerHTML = input"
+   ],
+   "sha256": "8e5b25df5cef92efb304c6f16cd1a206e983deb624c07e693d5e66bf2710712c",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/dom/wiki/pages.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/dom/wiki/pages.test.ts",
+   "cases": [
+    "詳情繪出所有資料卡、引用、壞引用與分組反向引用",
+    "markdown 各種結構、巢狀清單及對齊正確，標籤只呈現文字",
+    "年表按時代分段，勢力及時代篩選保留 query"
+   ],
+   "sha256": "c00b43acd39e81b386a683853955b5224ed9f4a2557ba4188202b647ebd44b67",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/ops/dom/render.test.ts",
+   "area": "ops",
+   "source": "src/ui-adapter/ops/dom/render.test.ts",
+   "cases": [
+    "全圖contain留白不屬於世界座標：600×450圖在600×240盒的25%位置為220",
+    "全圖真click(220,120)投影為(150,225)，留白不導航",
+    "契約空板提示既有推進一天；進行中與歷史契約不誤導等待",
+    "契約板先列進行中與依期限穩定排序的可接取，終局四態收進原生歷史",
+    "契約選取跨接受與過期保留，轉歷史自動展開且一般重繪尊重手動開關",
+    "契約焦點：歷史列 Enter／空白經 controller 選取並重繪後保留同列",
+    "契約焦點：summary 日期更新、列消失與收合採可見 fallback，外部焦點不搶",
+    "只建立目前頁內容，隱藏頁首開使用最新快照",
+    "按鈕標 kbd 與 tooltip；disabled 按鈕 tooltip 末行寫 reason",
+    "點按鈕送出該按鈕的 action；disabled 不送",
+    "世界方格：格數等於 viewport、切圖層改 class、Enter 送 sail",
+    "prompt 疊層：選項標鍵、disabled 有 reason、點選送 choose",
+    "naming：輸入框＋送出鈕送 nameSubmit；Enter 也送",
+    "鍵盤：交給 onKey；setActive(false) 時不收且隱藏；select 焦點只放 Esc",
+    "快捷安全解析當前snapshot；prompt禁用、釘選不dispatch",
+    "通知分類原生選單：送分類 action，空狀態與模態鎖定保留事件",
+    "所在港口：一般停泊沿用原文，失守停泊在待選事件下仍警示遇襲"
+   ],
+   "sha256": "dfc784f7dd08f3f53732a0feea9424734c41881b1c904189bde9b4356ccf1e53",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/ops/vm/calendar.test.ts",
+   "area": "ops",
+   "source": "src/ui-adapter/ops/vm/calendar.test.ts",
+   "cases": [
+    "nextGreatTide：找最近大潮、包含今日、無天象為 null，搜尋上限恰為 lookahead"
+   ],
+   "sha256": "e5996744a50e7a53192cf3cdb5a991bfa2d72e8c47aca43f8f11c717010316bd",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/ops/vm/contract-selection.test.ts",
+   "area": "ops",
+   "source": "src/ui-adapter/ops/vm/contract-selection.test.ts",
+   "cases": [
+    "契約詳情選取沿用指令驗證，快照與完整建構等價且戰役不變"
+   ],
+   "sha256": "c6571baaf844f1fcd7b2a276574f7af7245c055ebe3a82215202989e27259104",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/ops/vm/controller.test.ts",
+   "area": "ops",
+   "source": "src/ui-adapter/ops/vm/controller.test.ts",
+   "cases": [
+    "快照與快捷鍵共用計算，回傳副本隔離，所有dispatch使快取失效",
+    "首次世界頁沿用非地圖快照，切回船艙恢復快捷鍵且無重複鍵提示",
+    "離開世界頁不公開地圖，隱藏頁地圖動作使模型失效",
+    "編隊 AI 駕駛切換可開關，清空座位後仍可自駕",
+    "快照唯讀、鍵盤 disabled、編成取消與錯誤原因",
+    "ISS-042：spectate 互動出戰回寫含完整事件，計功／耗材與 auto 出戰一致",
+    "營運記錄：先移除地圖日常訊息再限200行，開場與警報不被洗掉",
+    "地圖 hover 沿用格子縮圖與非地圖快照，指令後重新產生",
+    "地圖高頻操作不重驗非地圖契約與市場按鈕",
+    "世界圖說明遮罩中反覆選格不累加快捷鍵提示",
+    "通知篩選不改戰役、待選事件或提示，跨頁與推日保留本次選擇",
+    "所在港口停泊保護依失守規則顯示，待選事件仍可看到警示",
+    "契約詳情快捷鍵只操作明選契約，停用與未選不接別份，艦橋保留原語意"
+   ],
+   "sha256": "b1e4c112b1f17637a106dad481d03c059a1d0c4d44e447c4bd67117dd5a30198",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/ops/vm/viewmodel.test.ts",
+   "area": "ops",
+   "source": "src/ui-adapter/ops/vm/viewmodel.test.ts",
+   "cases": [
+    "鍵表同 context 無重複且能擋衝突；世界圖決定性、留邊及最短距離"
+   ],
+   "sha256": "c6e5e1a3824258187eaabafc38a4a646aabdaa01387b3319068da0c10b201fc4",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/ops/vm/world.test.ts",
+   "area": "ops",
+   "source": "src/ui-adapter/ops/vm/world.test.ts",
+   "cases": [
+    "區域標籤只取最大四連通片內實格，不把凹形中心或孤島當錨點",
+    "區域錨點不隨平移縮放改選，未知anchor不因關閉迷霧洩露",
+    "世界游標到地點 Enter 航向 id；空格 Enter 航向座標",
+    "世界 pathPreview 天數與 findPath 一致；空 blight／actors 可畫",
+    "視窗更新沿用縮圖與索引且可視資料等同全新模型",
+    "地點預覽停在首個城域格，同城域為零天零油",
+    "單圖航程燃料按已知深蝕移動日加倍，不從未知蝕塊補情報",
+    "剩餘直航估算計入carry，新航程仍從零開始",
+    "關閉迷霧不把未知地點格的精確航行命令改成地點",
+    "預估深蝕油不足只警告，航行按鈕最終以真指令合法性為準"
+   ],
+   "sha256": "f46a0e91d9bbbd4d4f0db7702d31c5cf68ad2175d4a3352b6641a0dd215e6563",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/boundary.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/boundary.test.ts",
+   "cases": [
+    "boundary 自測：rules／ai 的 import、import type、export from 會被擋，sim 放行",
+    "boundary：src/ui-adapter/**/*.ts 不 import src/rules、src/ai"
+   ],
+   "sha256": "2ca09a53d99e6e9c7a6c182a0c6788d23bd39c915951e8c38df713cd651d5947",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/controller.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/controller.test.ts",
+   "cases": [
+    "controller：移動模式高亮可達格，點格移動",
+    "controller：能力目標模式點合法目標產生命中或未命中文字",
+    "controller：拒絕指令顯示原因並保留模式",
+    "controller：E 與 endTurn 結果相同",
+    "controller：游標移出視窗自動捲動並標全重畫",
+    "controller：只靠 dispatch 玩到結局或三十輪",
+    "controller：一般攻擊可點地物，回收拒絕保留狀態",
+    "controller：物件收益與地物HP可查看，遠距回收清楚禁用",
+    "controller：補給滿池拒絕不扣AP，成功回收後格標記及按鈕消失",
+    "controller：不可撤離情境標題明示正面交戰，一般情境保留原名",
+    "controller：普通與部位命中率沿原預覽，防護遵循已知快照",
+    "回收戰場支援彈正常選能力再點牆一次即扣AP並拆牆，無第二確認",
+    "controller：任務依runtime列出真目標、陣營後果與數值，未知敵人不洩名",
+    "controller：空目標沿用各陣營預設殲滅，撤離文字依實際出口與時限",
+    "controller：任務只讀目前觀戰視角，無己方目標顯示保底擊退且禁撤不提示撤離過關"
+   ],
+   "sha256": "1991ab8383e5029c81d3d5b75380721cb1696b637f54ec8ed5f93266517e3d8e",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/feedback.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/feedback.test.ts",
+   "cases": [
+    "回饋 1：stepAi 與 advanceAi 同 seed 同指令逐筆一致",
+    "回饋 2：autoAdvance false 保留 AI busy，逐步推進至玩家",
+    "回饋 3：step 先聚焦進 viewport，第二次才執行 AI",
+    "回饋 4：skip 與 busy cancel 清除 busy／fx 並增加 epoch",
+    "回饋 5：移動合成單一路徑與單行記錄，記錄可聚焦",
+    "回饋 6：攻擊線與命中部位傷害／未命中浮字",
+    "回饋 7：指令成功保留選取與下一步待機選單",
+    "回饋 8：idle 可達格高亮且直接移動",
+    "回饋 9：移動與能力用盡時自動待機並提示",
+    "回饋 10：結束回合先確認台數，其他操作清除，確認後本輪我方全待機",
+    "回饋 11：固定指令恆在；敵方回合原因與結束回合仍可用",
+    "回饋 12：可見敵方即時 hp，離開視野保留快照與殘影",
+    "回饋 13：瞄準部位與 part 目標可選取，取消回 target，數字鍵送出部位",
+    "回饋 14：新快捷鍵、加號與層種類中文名"
+   ],
+   "sha256": "0e454c96fe9f81118d47f8a91ea18ea4d48c21401c602f55c28cef58a0111e86",
+   "native": "",
+   "status": "pending",
+   "evidence": "source baseline actual0 37/0 total (viewmodel23, feedback14), 11.344s, source hashes unchanged; .godot-tools/ui-source/20261208-153143.log; native pending exact source mapping"
+  },
+  {
+   "id": "src/ui-adapter/vm/keymap.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/keymap.test.ts",
+   "cases": [
+    "keymap：預設鍵位合法",
+    "keymap：修飾鍵順序固定、字母小寫",
+    "keymap：e／1／Shift+ArrowUp／Escape 解析操作",
+    "keymap：未綁定鍵回 null",
+    "keymap：重複鍵與未知操作被攔下",
+    "keymap：結束回合鍵標為 E"
+   ],
+   "sha256": "92344061519f41713af904bb039fdf196631caaed4e7aae9d08d3442cafa0cfa",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/route.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/route.test.ts",
+   "cases": [
+    "parseHash：契約所有路由、空 hash 與未知頁面",
+    "formatRoute：正規形式往返、key 編碼、分類 sort／desc／facet",
+    "wikiHref 與 formatRoute 一致，中文與空白搜尋可往返",
+    "戰鬥 keymap：F1／Shift+W 導航，W 待機，navigate 不改 snapshot"
+   ],
+   "sha256": "80f51b3499231053244f25693c81bbd37c01ae676b2c766b5f66932d650fc689",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/session.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/session.test.ts",
+   "cases": [
+    "session：建立後輪到玩家或已分勝負",
+    "session：玩家結束回合後 AI 跑到玩家",
+    "session：非玩家回合拒絕 submit",
+    "session：spectate 全 AI 經 controller 的 step／skip 打完，hash 與指令等於 runBattle",
+    "controllerForScenario：spectate 選項建出全 AI controller，step 後有輸出"
+   ],
+   "sha256": "7d7440236f5176c40150b6adf169ed2c0e58b68a11e73c4e35f2b1852f3b0dff",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/text.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/text.test.ts",
+   "cases": [
+    "text：指定十三種事件各產生中文",
+    "BattleEnd：reason或detail擊退補中性撤離說明，平局與非擊退不變"
+   ],
+   "sha256": "b621009a4a42a94fe29d15dda501e7c02cfc1c50706f698b6da070f7ff92472b",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/viewmodel.test.ts",
+   "area": "battle",
+   "source": "src/ui-adapter/vm/viewmodel.test.ts",
+   "cases": [
+    "viewmodel：viewport 夾在一般與 160×160 地圖內",
+    "viewmodel：cell 地形取自內容包",
+    "viewmodel：公知出口預先標記，撤離按鈕與正式規則的指定格及邊界一致",
+    "目標出口：reachExit／escort 交叉明列出口與禁撤，對照正式輪末 objectiveDone",
+    "目標姓名：己方具名駕駛保留、可見與公知敵機只露機型、未知敵機遮名且不建 unit 快照",
+    "目標姓名：可見與公知怪獸保留個體名及稱號，非公知未知怪獸遮名",
+    "viewmodel：未見敵軍不出現在格子",
+    "viewmodel：移動 dirty 包含起訖格且讀取後清空",
+    "viewmodel：敵方未偵察層 hp 為 null，已偵察值使用知識",
+    "B01：成本依 owner 使用宣告池名，特殊池仍顯示中文",
+    "B02：五種移動與機體類別用中文，地形成本是靜態宣告",
+    "B03：能力說明包含傷害、效果、產出、冷卻與五種形狀半徑",
+    "B04：我方已裝部件與中文功能可見，敵方不洩漏配裝",
+    "B05：可見怪獸用個體名與稱號，未見敵軍仍隱藏",
+    "B06：四怪獸家族與三生態說明只在可見時公開",
+    "K2：presence 公開標記、不可交戰說明、迎戰灰鈕原因與潮懼光環",
+    "穿透沿共享query顯示盾臂到瞄準部位，只有分散攻擊說盾僅主片",
+    "移動面板沿共享query顯回合額度與原因，敵方不洩漏spent",
+    "格旗結構完整度排除甲盾，無結構或未知結構回null",
+    "敵格結構只沿最後所見，不讀敵方現時傷害或血池",
+    "陣營出口：玩家標記不隨選中敵人，空slot不回退，禁撤仍保留目標出口",
+    "出口標記：尚無runtime時不以查詢的四邊fallback誤標",
+    "護送跨owner：任務出口與目標撤離能力分開，已撤離仍完成，未知不洩漏"
+   ],
+   "sha256": "27cc6f4fd5f1b927bec4bf425441c0f567e473e4c55f77398b278391e72684fc",
+   "native": "",
+   "status": "pending",
+   "evidence": "source baseline actual0 37/0 total (viewmodel23, feedback14), 11.344s, source hashes unchanged; .godot-tools/ui-source/20261208-153143.log; native pending exact source mapping"
+  },
+  {
+   "id": "src/ui-adapter/vm/wiki/cards.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/vm/wiki/cards.test.ts",
+   "cases": [
+    "人物百科卡以開局年資顯示外貌與實齡",
+    "未知 key 回 null；每頁 raw 排除頂層 id/name 並保存未知欄位與引用",
+    "frame 概要、構型部位層、資源池與固有能力",
+    "缺少構型保留 target null 引用",
+    "ability 成本、產出、射程、傷害包與新增包欄位",
+    "species 與 monster 展開族、等級範圍與二名稱號",
+    "person 屬性、資源池與 growth.tree 引用",
+    "faction 關係表每列的引用帶 rel",
+    "lore 本文、object/array 關係與 gameRefs",
+    "backlinks 依來源分類分組且使用中文分類名",
+    "content/base 每個真實 JSON 都能產生非空資料卡",
+    "nameEn／etymology 有值時百科概要顯示，沒值時不顯示"
+   ],
+   "sha256": "ea024231e8c015c20e6c05e6dcd76febcfe74d8aae224cb628ae310b2c416ee8",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/wiki/index.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/vm/wiki/index.test.ts",
+   "cases": [
+    "1 空輸入產生空索引",
+    "2 id、檔案鍵與分類正確，壞結構記錄 issue",
+    "3 無 name 的怪獸由物種與 grade 推導名稱與族",
+    "4 遞迴收陣列、巢狀值與關係物件 key",
+    "5 不存在的 id 是壞引用，一般文字不是引用",
+    "6 lore 優先同 pack，base 前綴直達並建立反向引用",
+    "7 markdown 兩種內部連結收為 body 引用且去重",
+    "8 年表日期、時代、事件與勢力解析，缺欄位仍可篩選",
+    "12 真實 base 全部 JSON 可建索引、解析引用與搜尋自己"
+   ],
+   "sha256": "458ef322ba96d3b96532c152b4955c3d393b2bf42bd25b81b3b27c3b06d081dc",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/wiki/lore.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/vm/wiki/lore.test.ts",
+   "cases": [
+    "lore 關係陣列保留 rel、note，勢力矩陣提供中文 label 與 tone",
+    "event period 進面向與年表；負年、完整日期、自由年份與未知日期依序排序",
+    "era 段落依條目 from 排序，沒有 era 條目的段落最後",
+    "lore 概要與關係使用正式欄位，ancientMech 是 kv、後果為清單且已用欄位不重複"
+   ],
+   "sha256": "092ba6e66cbcf6269dc5bffb1b3c5190acf2cc2c9fdc7d3ecabb65a409c6f5fe",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/wiki/markdown.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/vm/wiki/markdown.test.ts",
+   "cases": [
+    "標題一至六級、段落合併與明確換行",
+    "粗斜體、行內碼與巢狀，保留字內底線",
+    "跳脫與未閉合標記當文字",
+    "無序、有序清單與二至四格縮排巢狀",
+    "內部連結解析、未知目標降級與 wiki 預設名稱",
+    "僅 http(s) 產生外部連結，其他 scheme 留文字",
+    "表格的表頭、對齊與不齊欄位正規化",
+    "引用內清單及巢狀引用、原樣程式碼塊、分隔線",
+    "原始 HTML 標籤完整保留在文字節點",
+    "混合文件的 plainText 與 extractLinkTargets 保留既有行為"
+   ],
+   "sha256": "09e4b2ae580691e300503f0b46865eb6fcb7fe7688d21ac5af441f133555f8ea",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/wiki/views.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/vm/wiki/views.test.ts",
+   "cases": [
+    "9 分類排序、反序與面向篩選只呈現存在的選項",
+    "10 搜尋名稱排名優先，別名、英文原名、詞源、本文摘要與空查詢正確；hidden 欄不可搜",
+    "11 兩種勢力關係進矩陣且去重，首頁計數與壞引用一致"
+   ],
+   "sha256": "35a27c2285a29e42c4d1088e338881168f2a7592581ff24737d2e5363f0ae140",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "src/ui-adapter/vm/wiki/visibility.test.ts",
+   "area": "wiki",
+   "source": "src/ui-adapter/vm/wiki/visibility.test.ts",
+   "cases": [
+    "可見度讀法：沒標是 public；物件看自己的 visibility，純值欄看 fieldVisibility",
+    "publicFiles：hidden 整筆、整物件、整欄、引用與本文連結都拿掉；rumor 保留；不改輸入；base 不動",
+    "百科索引、搜尋、詳情卡、年表、反向引用都看不到 hidden",
+    "真實 lore：每一則 hidden 真相都不出現在百科任何畫面資料裡（含塞勒涅三層知情）",
+    "occurs: possible 的事件不進年表（含 timeline.json 引用與未列入的事件檔），詳情卡標「可能發生」"
+   ],
+   "sha256": "78acc363c1b82cdaa52bc04db8beda963814fd5888aff79db2ae738def400079",
+   "native": "",
+   "status": "pending",
+   "evidence": "未執行本輪來源基準"
+  },
+  {
+   "id": "e2e/battle.spec.ts:載入：戰場方格、回合、固定指令面板與快捷鍵標示都在",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "載入：戰場方格、回合、固定指令面板與快捷鍵標示都在"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "battle/scene + planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:行動後浮出下一步選單：點可達格移動後仍選取同一台，選單含待機",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "行動後浮出下一步選單：點可達格移動後仍選取同一台，選單含待機"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:結束回合：還有未行動機體時第一次 E 出確認，再按 E 才推進；按鈕同樣可用",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "結束回合：還有未行動機體時第一次 E 出確認，再按 E 才推進；按鈕同樣可用"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:縮放：+ 放大、− 縮小、0 回自動貼合；設定存進 localStorage，重新載入後保留",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "縮放：+ 放大、− 縮小、0 回自動貼合；設定存進 localStorage，重新載入後保留"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:跳過動畫：敵方回合播放中按 Esc，立刻跳到輪回我方",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "跳過動畫：敵方回合播放中按 Esc，立刻跳到輪回我方"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "async_runner + planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:大地圖 160×160：快捷鍵與滾輪捲動可視區，只渲染可視區的格",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "大地圖 160×160：快捷鍵與滾輪捲動可視區，只渲染可視區的格"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "grid_input_spec + planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:觀戰：?spectate=1&anim=off 載入後經 settle 回合或事件有前進、無頁面錯誤",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "觀戰：?spectate=1&anim=off 載入後經 settle 回合或事件有前進、無頁面錯誤"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:正式情境選單可進混合兵種並返回回收戰場",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "正式情境選單可進混合兵種並返回回收戰場"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "planned e2e/battle_scene + Web bridge",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:正式default觀戰與node同seed命令、hash及逐單位真終局一致",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "正式default觀戰與node同seed命令、hash及逐單位真終局一致"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "battle/parity/session_replay + planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:戰場安全拖曳：mouse、邊界反向、取消、縮放與輕點",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "戰場安全拖曳：mouse、邊界反向、取消、縮放與輕點"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "grid_input_spec + planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/battle.spec.ts:戰場安全拖曳：touch、邊界反向、取消、縮放與輕點",
+   "area": "battle",
+   "source": "e2e/battle.spec.ts",
+   "cases": [
+    "戰場安全拖曳：touch、邊界反向、取消、縮放與輕點"
+   ],
+   "sha256": "7f85266f5e6e4d15249284f11e9d72a01a399359dbd251952c36dae281ca3135",
+   "native": "grid_input_spec + planned e2e/battle_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/ops-campaign.spec.ts:營運：從戰鬥導航進入，再切頁返回保留戰役",
+   "area": "ops-campaign",
+   "source": "e2e/ops-campaign.spec.ts",
+   "cases": [
+    "營運：從戰鬥導航進入，再切頁返回保留戰役"
+   ],
+   "sha256": "b32fd2c5fc19a678286f81b0724c6b04ba40d58923a0305b78c512ddaa3f40e8",
+   "native": "app_suite",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/ops-campaign.spec.ts:營運：開新戰役 → 推進 → 接約 → 航行 → 出戰 → 返回營運看戰果",
+   "area": "ops-campaign",
+   "source": "e2e/ops-campaign.spec.ts",
+   "cases": [
+    "營運：開新戰役 → 推進 → 接約 → 航行 → 出戰 → 返回營運看戰果"
+   ],
+   "sha256": "b32fd2c5fc19a678286f81b0724c6b04ba40d58923a0305b78c512ddaa3f40e8",
+   "native": "ops/campaign_run",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/ops-map.spec.ts:大地圖：開局 → 世界分頁 → 游標到地點 → Enter → 抵達 → 泊",
+   "area": "ops-map",
+   "source": "e2e/ops-map.spec.ts",
+   "cases": [
+    "大地圖：開局 → 世界分頁 → 游標到地點 → Enter → 抵達 → 泊"
+   ],
+   "sha256": "698d97825168bd73e1f29601817ce7b118ba50ff976451414214d486942fcce5",
+   "native": "ops/run + planned e2e/ops_map",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/ops-map.spec.ts:世界安全拖曳：mouse、連拖無航行、取消與縮放後點格",
+   "area": "ops-map",
+   "source": "e2e/ops-map.spec.ts",
+   "cases": [
+    "世界安全拖曳：mouse、連拖無航行、取消與縮放後點格"
+   ],
+   "sha256": "698d97825168bd73e1f29601817ce7b118ba50ff976451414214d486942fcce5",
+   "native": "planned e2e/ops_map",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/ops-map.spec.ts:世界安全拖曳：touch、連拖無航行、取消與縮放後點格",
+   "area": "ops-map",
+   "source": "e2e/ops-map.spec.ts",
+   "cases": [
+    "世界安全拖曳：touch、連拖無航行、取消與縮放後點格"
+   ],
+   "sha256": "698d97825168bd73e1f29601817ce7b118ba50ff976451414214d486942fcce5",
+   "native": "planned e2e/ops_map",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/wiki.spec.ts:F1 從戰鬥進百科再返回，保留戰鬥回合",
+   "area": "wiki",
+   "source": "e2e/wiki.spec.ts",
+   "cases": [
+    "F1 從戰鬥進百科再返回，保留戰鬥回合"
+   ],
+   "sha256": "3db777e94762ddb4ebac7f39f2de27dee64c0591e879a3580256a3d194377579",
+   "native": "app_suite",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/wiki.spec.ts:直接進百科搜尋內容中的 frame 名稱並開啟詳情",
+   "area": "wiki",
+   "source": "e2e/wiki.spec.ts",
+   "cases": [
+    "直接進百科搜尋內容中的 frame 名稱並開啟詳情"
+   ],
+   "sha256": "3db777e94762ddb4ebac7f39f2de27dee64c0591e879a3580256a3d194377579",
+   "native": "wiki/external_runner + planned e2e/wiki_scene",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "e2e/wiki.spec.ts:詳情交叉連結與瀏覽器返回，再由導航回戰場",
+   "area": "wiki",
+   "source": "e2e/wiki.spec.ts",
+   "cases": [
+    "詳情交叉連結與瀏覽器返回，再由導航回戰場"
+   ],
+   "sha256": "3db777e94762ddb4ebac7f39f2de27dee64c0591e879a3580256a3d194377579",
+   "native": "wiki/external_runner + planned e2e/wiki_scene + Web bridge",
+   "status": "mapped-pending",
+   "evidence": "逐行計畫見 godot-ui/e2e-plan.json；無完整原案綠證"
+  },
+  {
+   "id": "src/ops/world/lords.test.ts:UI：presence 公開標記不可點選／循環選取，確認迎戰後才送命令，auto 不迎戰",
+   "area": "battle",
+   "source": "src/ops/world/lords.test.ts",
+   "cases": [
+    "UI：presence 公開標記不可點選／循環選取，確認迎戰後才送命令，auto 不迎戰"
+   ],
+   "sha256": "e4fd4c8921bdfd1c6d26910987f09c4a559de10d11d949566c341485ca5212cd",
+   "native": "",
+   "status": "pending",
+   "evidence": "外部領域中的有效UI案例；來源基準待battle owner提供"
+  }
+ ]
+}

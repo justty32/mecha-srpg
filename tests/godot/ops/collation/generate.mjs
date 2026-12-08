@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {encode_oracle_value,VALUE_CODEC_VERSION} from '../../oracles/value_codec.mjs';
 
 const base='tests/godot/ops/collation/';
-const mapping=JSON.parse(readFileSync('wf/workflows/dispatch/handoffs/godot-ops-collation/mapping.json','utf8')).rows;
+const mapping=JSON.parse(readFileSync('tests/godot/migration/godot-ops-collation/mapping.json','utf8')).rows;
 assert.equal(mapping.length,39);
 const hashes={};
 function source(path){const text=readFileSync(path,'utf8');hashes[path]=createHash('sha256').update(text).digest('hex');return text;}
@@ -70,7 +70,7 @@ for(const row of mapping){
 const text=JSON.stringify(encode_oracle_value({version:1,codecVersion:VALUE_CODEC_VERSION,complete:true,locale:Intl.DateTimeFormat().resolvedOptions().locale,sourceHashes:hashes,vectors}))+'\n';
 assert.equal(vectors.length,156);assert(Buffer.byteLength(text)<900000,'source vector file below gate');
 const native=[...new Set(mapping.filter(row=>row.owner==='services').map(row=>row.native))];
-const additions=[base,'wf/workflows/dispatch/handoffs/godot-ops-collation/'].flatMap(dir=>readdirSync(dir,{withFileTypes:true}).filter(item=>item.isFile()).map(item=>dir+item.name)).filter(file=>file!==base+'vectors.json');
+const additions=[base,'tests/godot/migration/godot-ops-collation/'].flatMap(dir=>readdirSync(dir,{withFileTypes:true}).filter(item=>item.isFile()).map(item=>dir+item.name)).filter(file=>file!==base+'vectors.json');
 assert(additions.length+1<=10,'new file gate');
 assert([...native,...additions].reduce((sum,file)=>sum+statSync(file).size,Buffer.byteLength(text))<=1000000,'task total capacity gate');
 writeFileSync(base+'vectors.json',text);

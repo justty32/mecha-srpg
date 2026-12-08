@@ -1,0 +1,319 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-ops-world-regression/audit.json",
+ "extracted": "2026-12-08",
+ "columns": [
+  "source",
+  "case",
+  "native",
+  "contract",
+  "status",
+  "evidence"
+ ],
+ "rows": [
+  {
+   "source": "src/ops/world/actors.test.ts",
+   "case": "行動者地形不變量雙向：永不進不可進格，地面永不在深蝕",
+   "native": "actor_long_cases.gd::_terrain",
+   "contract": "seed7、35日passable+invariants、海格/深蝕mutation",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/actors.test.ts",
+   "case": "行動者卡死偵測：沒有連續十天同goal且未移動；開局與每日數量40至200",
+   "native": "actor_long_cases.gd::_stuck",
+   "contract": "seed1、35日40..200、連續goal/pos原JSON字串<10",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/actors.test.ts",
+   "case": "行動者同seed重播相同，選目標不修改輸入且每天最多重算一次",
+   "native": "actor_long_cases.gd::_replay",
+   "contract": "seed2、14日×2、same-day plan/RNG/input無變",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/actors.test.ts",
+   "case": "行動者生成上限200不再生",
+   "native": "actor_long_cases.gd::_cap",
+   "contract": "真spawn至200後下一次null邊界",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "停泊安全：敵對接觸不開遭遇且 AI 不追船，失守城例外",
+   "native": "encounter_choice_cases.gd::docked",
+   "contract": "seed3真band、泊港/失守、抵港阻blight",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "巡邏敵意：初始聲望與 hostile 外交不停船，rep −30 或 war 才攔截",
+   "native": "encounter_contact_cases.gd::patrol",
+   "contract": "四組rep/diplomacy、原!!pendingEncounter與Sighted",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "wary 只發 Sighted：商隊與獵團依 stance、不停船且 AI 繞船",
+   "native": "encounter_contact_cases.gd::wary",
+   "contract": "caravan/band、Sighted/flee/半徑避船、hostile再接觸",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：逐格接觸停船，pendingEncounter 凍結 pos 並保留 pendingTicks，同一對一天只一次",
+   "native": "encounter_contact_cases.gd::movement",
+   "contract": "逐格4,1停船、ticks/freeze/cooldown、stationary/no-fuel/end",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：迴避速度恰為 1.2 倍自動成功、不耗 RNG；未達門檻擲骰，燃料乘二",
+   "native": "encounter_contact_cases.gd::speed",
+   "contract": "72/60臨界、不耗/耗RNG、fuel×2；追加int1/float1.0全state",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：sail actor 每天追新位置，速度相等即下令拒絕 cannot-catch",
+   "native": "encounter_contact_cases.gd::chase",
+   "contract": "等速拒絕原子、兩日追新位置",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：四選 prompt 列出禁用理由，交涉讀表，航 @名解析到行動者，政策只選合法項",
+   "native": "encounter_choice_cases.gd::prompt",
+   "contract": "四選disabled、真greedy/random/text/parley/apply_command",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：AI aiChoice 使用表權重，swarm 禁交涉，逃跑失敗產生 ambush",
+   "native": "encounter_choice_cases.gd::ambush",
+   "contract": "強度三分支、swarm權重/禁交涉、ambush、兩次helpless與ledger",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：同 seed 接觸與四選事件重播相同",
+   "native": "encounter_choice_cases.gd::replay",
+   "contract": "兩次同seed接觸/選擇，完整雙向graph",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/encounter.test.ts",
+   "case": "actors：intercept 由 force 展開、swarm 預算生成，第三方敵對 third、友軍 ally 可載入",
+   "native": "encounter_battle_cases.gd::run",
+   "contract": "真正sortie fixture/force/swarm/third/ally、部署邊界/人員清理/傷亡",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "開局不建事件塊，北岸新建永久淺蝕；去重、索引、pressure 排除；占格不覆寫、不連通取最大塊、無可用格記事件",
+   "native": "lord_shift_cases.gd::_new_event",
+   "contract": "原E4永久淺蝕、idempotence、占格/最大塊/全占/pressure",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "北岸七格深蝕轉淺：保留殘格、刪空塊、拆斷塊，去重且 pressure 排除事件塊",
+   "native": "lord_shift_cases.gd::_split_deep",
+   "contract": "三組outside保留殘格、刪空/拆斷、core/invariants/pressure",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "王跡啟用範圍、候選日與三條 RNG 獨立；無合約也依日四站北行；重送不重發、三約五消息與王跡失效",
+   "native": "lord_route_cases.gd::_activation",
+   "contract": "真seed1、RNG3流、候選日/4站/3約/消息/過期",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "批次逐日同結果；北郊最近有效裂縫同距取字典序，封閉不抬，cap A且不疊第二級",
+   "native": "lord_route_cases.gd::_rift_choice",
+   "contract": "batch逐日、最近有效同距、cap/不疊、passed",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "checkWorld 以真實資料驗正反例：空候選、越界、不連通與錯引用",
+   "native": "lord_check_cases.gd::run",
+   "contract": "真fullbase/checkWorld、6mutation真WorldDB factory",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "presence：不入隊列／不行動、阻格，單體／部位／AoE 與偽造指令均不能傷牠",
+   "native": "presence_battle.gd::_protected",
+   "contract": "真whitegloves player2、query/隊列/阻格/單體/部位/AoE/forced objective",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "presence：敵我沿用潮懼 -10，wait resumed 不重施；勝負與戰果忽略在場者",
+   "native": "presence_battle.gd::_aura",
+   "contract": "雙方原aura−10、resume不重施、勝負/結果/termination",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "迎戰：拍二拒絕，gate 顯式命令只插隊一次、不扣 AP、不搶目前回合",
+   "native": "presence_battle.gd::_engage",
+   "contract": "phase2拒絕、gate一次入列/AP/回合/objective/capture/body/death",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "捕捉：保留潮脊原部位條件，首次成功即 runtime 鎖定並停止光環",
+   "native": "presence_battle.gd::_capture",
+   "contract": "原tidespine部位capture、一次鎖定/事件/aura/named monster",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "presence／迎戰指令：save snapshot 與 replay hash 相等",
+   "native": "presence_save.gd::run",
+   "contract": "真Save/Replay/hash、engaged/unengaged snapshot、兩形狀tamper",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "UI：presence 公開標記不可點選／循環選取，確認迎戰後才送命令，auto 不迎戰",
+   "native": "../../ui/battle/presence_spec.gd",
+   "contract": "外線UI持有；本線未修改未稽核",
+   "status": "external pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "邀請可拒可接，拒絕不出戰；灣內遠端援防船不傳送，未明確迎戰仍不可打",
+   "native": "../sim/lord_replay.gd",
+   "contract": "外線integration持有E5，未在本線執行",
+   "status": "external pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "捕捉戰果只入庫一次；不同sortie／非gate偽造拒絕；wallOutcome不改城市歸屬",
+   "native": "../sim/lord_replay.gd",
+   "contract": "外線integration持有E5，未在本線執行",
+   "status": "external pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/lords.test.ts",
+   "case": "營運存讀：北行、gate待選、接受與capture鎖沿指令重播，不重跑戰鬥",
+   "native": "../sim/lord_replay.gd",
+   "contract": "外線integration持有長營運save/replay，未在本線執行",
+   "status": "external pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/pressure.test.ts",
+   "case": "pressure：每日與蝕域月累積；平日不開裂縫",
+   "native": "pressure_cases.gd::run",
+   "contract": "ordinary+rifts1/RNG；Poisson0/negative",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/pressure.test.ts",
+   "case": "pressure：大潮泊松與落點可重播、落點不重疊",
+   "native": "pressure_cases.gd::run",
+   "contract": "40000/day14雙run、全graph、唯一有效site/phase/width",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "case": "聲望門檻：原規則可見的勢力機拒買原子性，達門檻可買（a、b）",
+   "native": "rep_gate_cases.gd::_atomic_purchase",
+   "contract": "真war-armory/批買原子/達門檻cash與stock",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "case": "通用三系在聲望 0 可買；流出與 maker generic 不設門檻（c）",
+   "native": "rep_gate_cases.gd::_generic_and_visibility",
+   "contract": "三通用/generic maker/leak nullable Result",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "case": "restricted 國家機聲望達標才列出；快取列表用同一規則（e）",
+   "native": "rep_gate_cases.gd::_generic_and_visibility",
+   "contract": "restricted隱藏/達標/刷新cache/購買/降rep隱藏",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "case": "固定 frame 清單按最低門檻；任一通用登記即可公開；maker 地盤也擋",
+   "native": "rep_gate_cases.gd::_fixed_lists",
+   "contract": "WorldView get/all原spread、最低D/generic/owner地盤",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "case": "presence 發包不佔地，未指定 issuer 時有領地勢力優先",
+   "native": "rep_gate_cases.gd::_presence",
+   "contract": "兩explicit issuer/有地優先/真board8代表/無war與forces undefined",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/rep-gate.test.ts",
+   "case": "內容檢查拒絕不存在的 override model、越界值與不存在的 presence",
+   "native": "rep_gate_cases.gd::_content_checks",
+   "contract": "WorldView get/all/require分開覆寫、4錯/zero合法/原world綠",
+   "status": "static audited; native pending",
+   "evidence": "no runtime executed in this assignment"
+  },
+  {
+   "source": "src/ops/world/fog.test.ts",
+   "case": "迷霧：known 是觀測當日真值子集，移動後舊情報不洩漏新位置",
+   "native": "fog_cases.gd::_known",
+   "contract": "真rift/far.at、所有known格timestamp/visible/actors/blight、seen舊位置/新位置/reveal期滿",
+   "status": "static audited; native pending",
+   "evidence": "original source assertions completed, not runtime verified"
+  },
+  {
+   "source": "src/ops/world/fog.test.ts",
+   "case": "行動者效果：spawnActor、setGoal、reveal 通過已載入資料與拒絕錯誤目標",
+   "native": "fog_cases.gd::_effects",
+   "contract": "獨立base clone按原spawn→setGoal→missing拒絕→reveal成功→0days拒絕",
+   "status": "static audited; native pending",
+   "evidence": "original source assertions completed, not runtime verified"
+  }
+ ]
+}

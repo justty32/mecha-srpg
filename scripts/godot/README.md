@@ -33,4 +33,4 @@ cache SHA-256：`bf896c7c76445314b9baf8d91150f416aedf85cd7df134c3ca8dd0e6931b99b
 
 上游原文逐byte保留於reference：[README](../../reference/godot-mcp-native/README.md)、[中文README](../../reference/godot-mcp-native/README.zh.md)、[MIT LICENSE](../../reference/godot-mcp-native/LICENSE)，來源仍為上述固定revision／archive SHA；addon內原文也保留本地。reference副本未拆寫，屬外部vendor文件。
 
-平台驗證：game-mcp、mcp-native及fuzz的Python程序／Win32 Job gate目前限Windows實證。game-tools具有`--godot`及POSIX affinity／kill分支，可選repo內Linux binary，但Linux／WSL尚未實跑，fuzz supervision仍需Win32 Job。Linux pure-GDScript CI只能代表其實跑的GD項目，不能取代真stdio／loopback／Windows argv／Job deadline驗證；未支援或未驗項必須保留此狀態。必要入口與目前證據見[runtime gates](../../wf/workflows/dispatch/handoffs/godot-runtime-tools/runtime-gates.json)。
+平台驗證：game-mcp、mcp-native及fuzz的Python程序／Win32 Job gate目前限Windows實證。game-tools具有`--godot`及POSIX affinity／kill分支，可選repo內Linux binary，但Linux／WSL尚未實跑，fuzz supervision仍需Win32 Job。Linux pure-GDScript CI只能代表其實跑的GD項目，不能取代真stdio／loopback／Windows argv／Job deadline驗證；未支援或未驗項必須保留此狀態。必要入口與目前證據見[runtime gates](../../tests/godot/migration/godot-runtime-tools/runtime-gates.json)。

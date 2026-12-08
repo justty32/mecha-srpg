@@ -38,7 +38,7 @@
 
 遷移不改玩法：對照完整狀態、事件、RNG、資料鍵缺省及容器引用關係，差異先定位，不能重錄 expected 掩蓋。原生已提交向量可離線執行；Node 只供選用的歷史來源重現，不在原生預設測試／CI 依賴鏈內。舊 `src/`、`test/` 等資料清理前，原生仍用的 fixture 必須複製核 SHA 並改引用。
 
-改勢力營運或世界內容的行為時，仍須在同一 commit 重錄黃金並解釋原因（[既有裁決](decisions/2026-11-05-golden-a3407d97.md)）；純遷移應保留原 hash，不以此規矩合理化差異。來源全套歷史數量不作本次驗收數；舊命令保存在 [遷移對照紀錄](dispatch/handoffs/godot-cutover/legacy-checks.json)，不是現行執行要求。
+改勢力營運或世界內容的行為時，仍須在同一 commit 重錄黃金並解釋原因（[既有裁決](decisions/2026-11-05-golden-a3407d97.md)）；純遷移應保留原 hash，不以此規矩合理化差異。來源全套歷史數量不作本次驗收數；舊命令保存在 [遷移對照紀錄](../../tests/godot/migration/godot-cutover/legacy-checks.json)，不是現行執行要求。
 
 ## 綠燈不等於有檢查
 

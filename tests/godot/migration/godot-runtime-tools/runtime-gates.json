@@ -1,0 +1,204 @@
+{
+ "contract": "wf-table/1",
+ "source": "history:5fca534e:wf/workflows/dispatch/handoffs/godot-runtime-tools/runtime-gates.json",
+ "extracted": "2026-12-08",
+ "columns": [
+  "id",
+  "entry",
+  "args",
+  "platform",
+  "status",
+  "expected_exit"
+ ],
+ "rows": [
+  {
+   "id": "mcp_protocol",
+   "entry": "res://tests/godot/mcp/protocol_runner.gd",
+   "args": [],
+   "platform": "pure-gd",
+   "status": "passed-22",
+   "expected_exit": 0
+  },
+  {
+   "id": "mcp_protocol_negative",
+   "entry": "res://tests/godot/mcp/protocol_runner.gd",
+   "args": [
+    "--negative"
+   ],
+   "platform": "pure-gd",
+   "status": "passed-deliberate-failure",
+   "expected_exit": 1
+  },
+  {
+   "id": "mcp_compile",
+   "entry": "res://tests/godot/mcp/compile_runner.gd",
+   "args": [],
+   "platform": "pure-gd",
+   "status": "passed-no-leak",
+   "expected_exit": 0
+  },
+  {
+   "id": "tools_helper",
+   "entry": "res://tests/godot/tools/runner.gd",
+   "args": [],
+   "platform": "pure-gd",
+   "status": "passed-15-before-lore-increments",
+   "expected_exit": 0
+  },
+  {
+   "id": "mcp_campaign_smoke",
+   "entry": "res://tests/godot/mcp/behavior_runner.gd",
+   "args": [
+    "campaign-smoke"
+   ],
+   "platform": "pure-gd",
+   "status": "passed-11-thin-flow-only",
+   "expected_exit": 0
+  },
+  {
+   "id": "mcp_stdio",
+   "entry": "tests/godot/mcp/process_test.py",
+   "args": [],
+   "platform": "windows-python",
+   "status": "passed-original-and-12-boundaries",
+   "expected_exit": 0
+  },
+  {
+   "id": "mcp_loopback",
+   "entry": "tests/godot/mcp/loopback_test.py",
+   "args": [],
+   "platform": "windows-python",
+   "status": "passed-shared-session",
+   "expected_exit": 0
+  },
+  {
+   "id": "mcp_project",
+   "entry": "tests/godot/mcp/process_test.py",
+   "args": [
+    "--project",
+    "<fixture>",
+    "--marker",
+    "<marker>",
+    "--timeout",
+    "120"
+   ],
+   "platform": "windows-python",
+   "status": "pending-generated-fixture",
+   "expected_exit": 0
+  },
+  {
+   "id": "lore_cli",
+   "entry": "scripts/godot/game-tools.py",
+   "args": [
+    "--timeout",
+    "60",
+    "--",
+    "check-lore",
+    "content/lore"
+   ],
+   "platform": "windows-tested-launcher-linux-unverified",
+   "status": "pending-cli",
+   "expected_exit": 0
+  },
+  {
+   "id": "developer_mcp",
+   "entry": "scripts/godot/mcp-native.py",
+   "args": [
+    "smoke",
+    "--project",
+    ".",
+    "--read-only"
+   ],
+   "platform": "windows-python",
+   "status": "passed-real-root-read-only",
+   "expected_exit": 0
+  },
+  {
+   "id": "fuzz_zero",
+   "entry": "res://tests/godot/tools/fuzz_runtime_runner.gd",
+   "args": [
+    "--runs",
+    "2",
+    "--jobs",
+    "2",
+    "--mode",
+    "random",
+    "--max-ms",
+    "0"
+   ],
+   "platform": "windows-process-required",
+   "status": "passed-zero-only",
+   "expected_exit": 0
+  },
+  {
+   "id": "fuzz_init_deadline",
+   "entry": "res://tests/godot/tools/fuzz_runtime_runner.gd",
+   "args": [
+    "--runs",
+    "2",
+    "--jobs",
+    "2",
+    "--mode",
+    "random",
+    "--max-ms",
+    "2000"
+   ],
+   "platform": "windows-process-required",
+   "status": "passed-init-only",
+   "expected_exit": 0
+  },
+  {
+   "id": "fuzz_trial",
+   "entry": "res://tests/godot/tools/fuzz_runtime_runner.gd",
+   "args": [
+    "--runs",
+    "1",
+    "--seeds",
+    "2218",
+    "--jobs",
+    "1",
+    "--mode",
+    "random"
+   ],
+   "platform": "windows-process-required",
+   "status": "passed-native-seed2218-random-6steps-no-source-comparison",
+   "expected_exit": 0
+  },
+  {
+   "id": "fuzz_jobs2",
+   "entry": "res://tests/godot/tools/fuzz_runtime_runner.gd",
+   "args": [
+    "--runs",
+    "2",
+    "--seeds",
+    "2218,2219",
+    "--jobs",
+    "2",
+    "--mode",
+    "random"
+   ],
+   "platform": "windows-process-required",
+   "status": "unverified-stopped-by-user-scope",
+   "expected_exit": 0
+  },
+  {
+   "id": "fuzz_active_deadline",
+   "entry": "res://tests/godot/tools/fuzz_runtime_runner.gd",
+   "args": [
+    "--runs",
+    "2",
+    "--seeds",
+    "2218,2219",
+    "--jobs",
+    "2",
+    "--mode",
+    "random",
+    "--max-ms",
+    "230000"
+   ],
+   "platform": "windows-process-required",
+   "status": "unverified-must-prove-active-not-init",
+   "expected_exit": 0
+  }
+ ]
+}

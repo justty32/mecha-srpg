@@ -249,7 +249,7 @@ process.on('exit',() => {
   manifest.bytes = bytes;
   const combined=assemble_manifest(root,output,manifest,planned);
   planned.set(path.join(output,'manifest.json'),Buffer.from(JSON.stringify(encode_oracle_value(combined),null,2)+'\n'));
-  const owned = ['game/ops/crew','game/ops/contracts','game/ops/war','tests/godot/ops/crew','tests/godot/ops/contracts','tests/godot/ops/war','tests/godot/oracles/ops/services','wf/workflows/dispatch/handoffs/godot-ops-services'];
+  const owned = ['game/ops/crew','game/ops/contracts','game/ops/war','tests/godot/ops/crew','tests/godot/ops/contracts','tests/godot/ops/war','tests/godot/oracles/ops/services','tests/godot/migration/godot-ops-services'];
   const existing = [];
   function scan(folder,list=existing) { if (!existsSync(folder)) return; for (const entry of readdirSync(folder,{withFileTypes:true})) {const full=path.join(folder,entry.name); if(entry.isDirectory())scan(full,list);else list.push(full);} }
   for (const folder of owned) scan(path.join(root,folder));

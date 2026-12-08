@@ -8,4 +8,4 @@
 
 正式CLI薄launcher（尚待動態驗證）：`python -IB scripts/godot/game-tools.py -- scenario-measure scenario/skirmish-whitegloves --rounds 1 1`。它支援`--godot`、`--project`、`--timeout`、`--quiet`（放在`--`前）；project／執行檔及validator資料根限repo內，runtime/cache/log限選定project的`.godot-tools/cli`。內容驗收使用`-- check-content PACK_DIR`、`-- check-world PACK_DIR`、`-- check-lore LORE_DIR`；probe／measure會選原owner的sim入口。它保留CLI stdout，證據及診斷走stderr，以實際exit／timeout／engine錯誤判定，不要求測試專用RESULT。`scripts/godot/headless.py`仍只用於測試runner。本session所有Godot／Node負載先由battle排程。
 
-既有 `game/sim/headless.gd` 的sim／measure／probe與 `game/ops/sim/cli.gd` 的campaign／health由原owner持有，不重複移植。本目錄新入口與fuzz仍待動態驗證和來源對照，見 [REPORT](../../wf/workflows/dispatch/handoffs/godot-runtime-tools/REPORT.md)。
+既有 `game/sim/headless.gd` 的sim／measure／probe與 `game/ops/sim/cli.gd` 的campaign／health由原owner持有，不重複移植。本目錄新入口與fuzz仍待動態驗證和來源對照，見 REPORT（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-runtime-tools/REPORT.md`）。

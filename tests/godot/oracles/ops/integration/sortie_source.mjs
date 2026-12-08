@@ -70,7 +70,7 @@ console.log(`SORTIE_ORACLE_PREPARED ${[...groups.values()].reduce((n,v)=>n+v.len
 
 // Plan every output before writing; never partially publish an over-gate oracle.
 function publish(){
- const owned=["game/ops/time", "game/ops/sortie", "game/ops/sim", "game/ops/text", "tests/godot/ops/time", "tests/godot/ops/sortie", "tests/godot/ops/sim", "tests/godot/ops/text", "tests/godot/oracles/ops/integration", "wf/workflows/dispatch/handoffs/godot-ops-integration"];
+ const owned=["game/ops/time", "game/ops/sortie", "game/ops/sim", "game/ops/text", "tests/godot/ops/time", "tests/godot/ops/sortie", "tests/godot/ops/sim", "tests/godot/ops/text", "tests/godot/oracles/ops/integration", "tests/godot/migration/godot-ops-integration"];
  const existing=new Set();
  function scan(folder){if(!existsSync(folder))return;for(const e of readdirSync(folder,{withFileTypes:true})){const f=folder+'/'+e.name;if(e.isDirectory())scan(f);else if(e.isFile())existing.add(f);}}
  owned.forEach(scan);let total=0;

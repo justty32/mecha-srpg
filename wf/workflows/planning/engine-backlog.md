@@ -2,11 +2,11 @@
 
 [dispatch](../dispatch/README.md)｜[planning](../planning.md)
 
-各線 REPORT「剩餘工作／需要決定」彙整去重的待辦。**codex 只做新增內容與文字潤飾**；本表是那兩件事以外、要開 Opus 領導線（feature-dev／planning）做的事。已抽到 [engine-backlog.json](engine-backlog.json)（70 列，只放未完成）。
+各線 REPORT「剩餘工作／需要決定」彙整去重的待辦。**codex 只做新增內容與文字潤飾**；本表是那兩件事以外、要開 Opus 領導線（feature-dev／planning）做的事。已抽到 [engine-backlog.json](engine-backlog.json)（80 列，只放未完成）。
 
 欄位：`序`（穩定編號，src 註解以「engine-backlog N」引用，刪列不重編）、`優先`（P1 先做／P2 接著做／P3 有空再做）、`項目`、`來源`（線名＋commit 的純文字）、`影響`（不做會怎樣）、`建議做法`、`規模`（小＝一條 codex 工人、中＝一位領導帶 1–3 工人、大＝多段切線）。查法見資料檔說明。
 
-統計：P1 3 列、P2 29 列、P3 38 列。2026-11-05 刪 27 列已完成（含已查清的第 4 列，結論併入第 5 列）；追加 93–97（lead-bigfill 五項引擎需求）；75–77 註記 Fable 裁決的 E1→E3′ 路線。
+統計：P1 6 列、P2 34 列、P3 40 列。2026-12-08 追加 98–107：Godot 遷移剩餘功能、完整來源回歸、平台與人工驗收；必要 gate 通過不等於全量完成。2026-11-05 刪 27 列已完成（含已查清的第 4 列，結論併入第 5 列）；追加 93–97（lead-bigfill 五項引擎需求）；75–77 註記 Fable 裁決的 E1→E3′ 路線。
 
 ## 怎麼排
 

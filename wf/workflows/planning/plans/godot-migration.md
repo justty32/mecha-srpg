@@ -32,7 +32,7 @@
 
 ### 4．原生 UI 與百科
 
-2026-12-08 使用者先追加畫面美觀需求，後明確調整為「UI美化可以晚一點，先做遷移」。保留已建立的共用樣式與字型，停止追加裝飾；先收完整操作、存讀、原生工具與發行。三頁與主場景已落地，依[UI交接書](../../dispatch/handoffs/godot-ui.md)驗證正式場景；AI 非阻塞規劃屬可操作功能，仍須完成。重負載由battle序列排程，禁GUI不變；人工美觀評閱不是本次遷移完成門檻。
+2026-12-08 使用者先追加畫面美觀需求，後明確調整為「UI美化可以晚一點，先做遷移」。保留已建立的共用樣式與字型，停止追加裝飾；先收完整操作、存讀、原生工具與發行。三頁與主場景已落地，依UI交接書（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-ui.md`）驗證正式場景；AI 非阻塞規劃屬可操作功能，仍須完成。重負載由battle序列排程，禁GUI不變；人工美觀評閱不是本次遷移完成門檻。
 
 資料層具備可用 session/controller 後，並行戰鬥 UI、營運 UI、百科；共用 shell/grid/input/theme 只歸 UI 整合者。UI 邏輯保留 VM 純函式；Godot 場景以訊號送 action，headless 測試實例化真正場景並觸發 Button/InputEvent 路由，驗輸出狀態與生命週期。不是只呼叫 controller 的替身測試。
 
@@ -52,12 +52,14 @@ fuzz已驗zero與2000ms初始化硬deadline，以及seed2218/random/jobs1真tria
 
 ## 並行路徑與接縫
 
-派線路徑、前提、驗收已抽到 [godot-migration.json](godot-migration.json)（11 列）。欄位為 `id`、`write_scope`、`dependency`、`contract`、`gate`、`status`。此表是之後派線的建議領地，實際授權以現役交接書與CLAIMS為準，phase 2與營運已各開三線。主線要先建立交接書與 CLAIMS，再啟動；共享檔永遠單一擁有者。
+派線路徑、前提、驗收已抽到 [godot-migration.json](godot-migration.json)（11 列）。欄位為 `id`、`write_scope`、`dependency`、`contract`、`gate`、`status`。此表只建議領地；啟動前須交接書與CLAIMS授權，共享檔單一owner。phase 2及營運曾各開三線。
 
 同時建議 3–4 條靜態實作線、1 個測試程序；Godot/node 重負載序列執行且低優先權。每線做對應單元，領導收件才跑跨模組與完整 suite。未完成依賴時可寫受凍結型別約束的程式，但不得以 stub 通過當真實整合驗收。
 
 ## 完成判定與未決事項
 
-12/08 15:39使用者更新：只做必要測試、17:00關機。停止追全舊案例、新audit與效能擴測；16:25產品freeze、16:35所有重負載結束，保留root lint／commit／清理時間。只續必要功能首驗、修後確認及最終成品；未驗案例與已知測試缺口明列，不把部分綠燈寫成完整舊行為等價。
+12/08 使用者裁示：只做必要測試、17:00關機；16:25產品freeze、16:35重負載結束，留root收尾。停止補全舊案例、新audit與效能擴測；必要首驗、修後及成品驗證不代完整行為等價，未驗明列。
 
-正式12領域完整功能仍依契約，測試覆蓋不以累積assert數代替。舊檔刪除清單由root收口；使用者實際瀏覽器存檔需自行匯出文字。玩法、美術與手機手感保持未驗，追加美化延後。
+12領域完整功能依契約，累積assert不代覆蓋。舊檔刪除清單由root收口；使用者實際瀏覽器存檔需自行匯出文字。玩法、美術與手機手感保持未驗，追加美化延後。
+
+收線 git 5fca534e：營運basic 55/0（前置71.8秒／首畫面0.529秒／真choiceButton0.666秒）；完整opening/e2e未驗。Windows/Web同成品READY綠，最後UI兩行未重export。續作見 [backlog](../engine-backlog.md) 98–107／[精確對照](../../../../tests/godot/migration/README.md)。交接書歷史留git；舊TS未刪。

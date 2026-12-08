@@ -98,7 +98,7 @@ function treeBytes(directory) {
     return sum + (entry.isDirectory() ? treeBytes(path) : statSync(path).size);
   }, 0);
 }
-const reportDir = 'wf/workflows/dispatch/handoffs/godot-ops-world-regression';
+const reportDir = 'tests/godot/migration/godot-ops-world-regression';
 let total = treeBytes('tests/godot/ops/world') + treeBytes(reportDir) + statSync(import.meta.filename).size;
 for (const data of outputs.values()) total += Buffer.byteLength(data);
 if (outputs.size !== 7) throw new Error('world trace must contain all seven domains');

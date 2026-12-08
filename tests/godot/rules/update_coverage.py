@@ -14,7 +14,7 @@ from tabledb import Table
 
 
 ORACLES = ROOT / "tests/godot/oracles/rules"
-REPORT = ROOT / "wf/workflows/dispatch/handoffs/godot-rules"
+REPORT = ROOT / "tests/godot/migration/godot-rules"
 COLUMNS = [
     "id", "name", "original_path", "oracle_path", "expected_shard",
     "calls", "supplement", "source_error_or_exclusion", "verification", "status",
@@ -167,7 +167,7 @@ def main():
     verified, supplements = verification_logs(args.verified_log)
     table = Table(str(REPORT / "coverage.json"), columns=COLUMNS, meta={
         "contract": "wf-table/1",
-        "source": "REPORT.md",
+        "source": "../README.md",
         "extracted": "2026-12-08",
         "link_columns": ["original_path", "oracle_path"],
     })

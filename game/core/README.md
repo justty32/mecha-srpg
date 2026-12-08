@@ -30,7 +30,7 @@ ContentDB 以 `create_content_db(packs, registries, rules, defs)` 回傳 Result�
 
 ## 排序與集合相等
 
-[collation/collation.gd](collation/collation.gd) 以固定 ICU 78.3／Unicode 17 資料作純 GDScript 比較：`default_compare` 凍結本機原 Node 的 zh-TW 基線，`zh_hant_compare` 與 `en_numeric_compare` 對應另外兩種來源用法；不再隨 Godot 宿主語系改變。`stable_sort(items, less)` 原地排序，以布林比較函式保留相等項目的輸入序。資料版本、授權與有界差分證據見 [排序報告](../../wf/workflows/dispatch/handoffs/godot-collation/REPORT.md)；2059項通過不代表已窮舉所有Unicode字串。原WSL／瀏覽器未指定locale的歷史行為可能依宿主不同，不能反推為同一基線。
+[collation/collation.gd](collation/collation.gd) 以固定 ICU 78.3／Unicode 17 資料作純 GDScript 比較：`default_compare` 凍結本機原 Node 的 zh-TW 基線，`zh_hant_compare` 與 `en_numeric_compare` 對應另外兩種來源用法；不再隨 Godot 宿主語系改變。`stable_sort(items, less)` 原地排序，以布林比較函式保留相等項目的輸入序。資料版本、授權與有界差分證據見 排序報告（git 5fca534e：`wf/workflows/dispatch/handoffs/godot-collation/REPORT.md`）；2059項通過不代表已窮舉所有Unicode字串。原WSL／瀏覽器未指定locale的歷史行為可能依宿主不同，不能反推為同一基線。
 
 [js_value.gd](js_value.gd) 提供純資料的 `same_value_zero(a,b)` 與 `includes(values,value)`。數字不因 Godot int／float 分類而漏配，混合型別仍需可逆精確相等；NaN 匹配自身、正負零相等，bool／字串不轉型，Array／Dictionary／物件只比身份。Undefined sentinel 視為同一原始值。不要直接用 Godot Array.has 取代 JS includes：前者會漏掉 1 與 1.0，又會把內容相同的兩個不同容器判成相同。此 helper 不提供自訂物件轉型、StringName、Vector 等 Godot 專屬值的 JS 語義；各引用集合需由 owner 依原用途稽核，不機械替換所有字串集合。
 
