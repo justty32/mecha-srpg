@@ -18,3 +18,5 @@
 - [refactor] F 類程式碼拆檔：18 檔超過 300 行 → [STRUCTURE](STRUCTURE.md)
 - [balance] 數值（經濟變緊、命中變異）待使用者試玩後再定 → [WAIT_USER](WAIT_USER.md)
 - [testing] 契約回歸、戰鬥目標與出口複驗：11/24 三項修正完成，完整 UI 208案與build通過；已分離觀戰準備預算，修改後完整e2e 19案全過；FSM astra新局實玩已收件回收，覆蓋與限制已記，15:40補驗三項已收件回收，十分鐘實機單見 org/manual-playtest-2026-11-24.md；待使用者整合確認 → [本輪狀態](org/round-2026-11-24.md)
+
+- [feature-dev] 12/08 Godot 準備階段已提交 20d9ba2；phase 1 地基完成，原基準 62/62、Godot 整合與主線獨驗均 5377/0，完整 base 對照通過。完整替換目標仍 open，下一階段 rules／AI／sim → [地基報告](workflows/dispatch/handoffs/godot-foundation/REPORT.md)／[遷移計畫](workflows/planning/plans/godot-migration.md)。

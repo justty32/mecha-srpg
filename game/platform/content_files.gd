@@ -1,0 +1,96 @@
+extends RefCounted
+
+const Loader = preload("res://game/content/loader.gd")
+const Values = preload("res://game/content/value.gd")
+const JsonNumbers = preload("res://game/content/json_numbers.gd")
+
+const SCHEMA_PATH := "res://schemas/content.schema.json"
+# 先驗 JSON 文法，維持 Node 拒收尾逗號與未跳脫控制字元的行為。
+const STRICT_JSON := r"""(?x) \A (?&ws) (?&value) (?&ws) \z
+(?(DEFINE)
+	(?<ws> [\x20\x09\x0a\x0d]*+ )
+	(?<string> " (?: [^"\\\x00-\x1f]++ | \\ (?: ["\\/bfnrt] | u(?&unicode) ) )*+ " )
+	(?<unicode> (?![dD][89a-fA-F])[0-9a-fA-F]{4} | [dD][89abAB][0-9a-fA-F]{2} \\u[dD][c-fC-F][0-9a-fA-F]{2} )
+	(?<number> -? (?: 0 | [1-9][0-9]*+ ) (?: \.[0-9]++ )? (?: [eE][+-]?[0-9]++ )? )
+	(?<array> \[ (?&ws) (?: (?&value) (?&ws) (?: , (?&ws) (?&value) (?&ws) )*+ )? \] )
+	(?<pair> (?&string) (?&ws) : (?&ws) (?&value) (?&ws) )
+	(?<object> \{ (?&ws) (?: (?&pair) (?: , (?&ws) (?&pair) )*+ )? \} )
+	(?<value> (?&string) | (?&number) | (?&array) | (?&object) | true | false | null )
+)
+"""
+
+
+static func _grammar() -> RegEx:
+	return RegEx.create_from_string(STRICT_JSON)
+
+
+static func read_json(path: String) -> Dictionary:
+	return _read_json(path, _grammar())
+
+
+static func _read_json(path: String, grammar: RegEx) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {"ok": false, "error": error_string(FileAccess.get_open_error())}
+	var source := file.get_as_text()
+	file.close()
+	if grammar.search(source) == null:
+		return {"ok": false, "error": "SyntaxError: invalid JSON"}
+	var parser := JSON.new()
+	if parser.parse(source) != OK:
+		return {"ok": false, "error": "SyntaxError: %s (line %d)" % [parser.get_error_message(), parser.get_error_line()]}
+	return JsonNumbers.restore(source, parser)
+
+
+static func read_schema_defs() -> Dictionary:
+	var result := read_json(SCHEMA_PATH)
+	if result.ok:
+		if result.value is Dictionary and result.value.get("$defs") is Dictionary:
+			return {"defs": result.value["$defs"], "errors": []}
+		result = {"error": "schema must contain a $defs dictionary"}
+	return {"defs": {}, "errors": [{"file": SCHEMA_PATH, "path": "$", "message": result.error}]}
+
+
+static func read_pack_dir(root: String) -> Dictionary:
+	var pack := {"root": root, "files": {}, "errors": []}
+	_read_dir(pack, "", _grammar())
+	return pack
+
+
+static func _read_dir(pack: Dictionary, relative: String, grammar: RegEx) -> void:
+	var absolute: String = pack.root if relative.is_empty() else pack.root.path_join(relative)
+	var dir := DirAccess.open(absolute)
+	if dir == null:
+		Values.issue(pack.errors, absolute, "$", error_string(DirAccess.get_open_error()))
+		return
+	dir.include_hidden = true
+	dir.include_navigational = false
+	var directories := dir.get_directories()
+	var files := dir.get_files()
+	var entries := directories + files
+	entries.sort()
+	for entry in entries:
+		if dir.is_link(entry):
+			continue
+		var name := entry if relative.is_empty() else relative.path_join(entry)
+		if entry in directories:
+			_read_dir(pack, name, grammar)
+		elif entry.ends_with(".json"):
+			var result := _read_json(pack.root.path_join(name), grammar)
+			if result.ok:
+				pack.files[name] = result.value
+			else:
+				Values.issue(pack.errors, "%s/%s" % [pack.root, name], "$", result.error)
+
+
+static func load_content_dirs(dirs: Array) -> Dictionary:
+	var packs: Array = []
+	var read_errors: Array = []
+	var schema := read_schema_defs()
+	for root in dirs:
+		var pack := read_pack_dir(root)
+		packs.append(pack)
+		read_errors.append_array(pack.errors)
+	var result := Loader.load_packs(packs if schema.errors.is_empty() else [], schema.defs)
+	result.errors = schema.errors + read_errors + result.errors
+	return result

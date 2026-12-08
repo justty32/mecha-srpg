@@ -20,6 +20,8 @@
 
 ## 先凍結的接縫
 
+地基的 GDScript API 與錯誤傳遞契約見 [core API](../../../../game/core/README.md)，Dictionary 的 Command／BattleState／BattleResult 接縫見 [資料契約](../../../../game/core/data-contract.md)。原會 throw 的核心 API 使用 `{ok:true,value}`／`{ok:false,error}`，呼叫端必先判斷成功再取值；原查無結果仍可回 null。這不改後續 rules 的既有命令拒絕格式。字串鍵、binary64 數值、undefined 省略與有效 Unicode scalar 的邊界已明列，存檔匯入仍須獨立驗證。
+
 `ContentDB` 保持 `get/require/all/ids/counts` 語義、pack 載入順序與後包覆蓋優先序；查詢資料不可由呼叫端污染。世界內容 loader 與百科 loader 分開，不能將只有戰鬥需要的 kind 當全部內容。
 
 戰鬥 session 保留 `submit/step_ai/legal_actions/preview/outcome/result/hash/observe` 語義；預覽與合法動作查詢不得消耗 RNG、寫知識或改狀態。全部手動、AI、觀戰、MCP、戰役出戰用同一個 session 路徑。`Command`／`BattleResult`／事件 payload 的 JSON 形狀先維持，避免每條線自行改格式。
