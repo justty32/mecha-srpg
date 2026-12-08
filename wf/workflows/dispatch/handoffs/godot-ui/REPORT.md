@@ -72,3 +72,11 @@ stage-files.json為UI獨占dirty/authored與正常generated metadata精確清單
 UI產品已凍結，不再追加測試/功能/美化。最後窄修basic（161525-083757600）effective124/engine1、120.465s，PID10444及子樹查空；tick60827在root.add_child(真OpsPage)前，直到期限仍未page-added，無SCRIPT ERROR/FAIL。pendingChoice預覽短路依原snapshot.ts198–200保持相同disabled優先序與文字，但沒有證明它是唯一首載成本或已改善可用性。營運backend真17/0與營運UI首次掛頁未完成驗證須分開；不可將UI三頁全稱已驗可用。原完整run與薄basic兩模式保留，沒有刪原assert/擴120。
 
 最後必要結果：Web query/hash/history 60/0；原生Page async生命週期17/0；原兩檔Node37/0；正式資訊/出口9案348/0；可攜字型381/0；較早PCK Windows/Web真job accept/command/hash相合。後續新路由與最終窄修PCK由export/root刷新核驗，不追認未跑原案例/DOM/e2e。未驗範圍與時間限制保留。
+
+## 收線補充：營運首次掛頁已確認修通
+
+root最後專授僅改Vm.button：pendingChoices非空且非choose先沿原snapshot.ts198–200回『先回應事件』disabled，保choice試跑/name-required與原disabled優先序，不改research呈現或規則。這避免首畫面41項research各做拒絕前後雙clone（約82次完整campaign圖拷貝）。
+
+既有thin basic120實跑163858-854432600：55/0、engine/effective0、73.579s、非timeout，PID10436及子樹CIM查空，無SCRIPT ERROR/leak。載內容/真seed3建局後，掛真OpsPage前tick71810、掛後72339（529ms）；真Button單一choose前72438、後73104（666ms），後端Chosen事件確認，tick73135完成hide/dispose/owner釋放。測項還驗真pendingChoice、禁用頁籤、可用選擇按鈕及InputEvent映射，沒有先跑完opening或繞過正常Page。此前『首次頁未驗完成』風險由此窄範圍實證更新，但不宣稱整段營運旅程或性能達標。
+
+剩餘仍未驗：122/19全量原案例、完整DOM呈現與人工觀感；本次最後窄修尚未重新產生/驗證獨立PCK。backend17/0、既有Windows/Web背景AI成品結果及路由60/0仍各按其原快照範圍記錄。產品/測試已freeze，不再追加或commit；後續durable整理與收線由root處理。

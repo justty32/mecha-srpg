@@ -12,6 +12,8 @@ const TITLES: Array = ["船艙","世界圖","契約","名冊","機體","帳本",
 static func button(c: RefCounted, title: String, cmd: Dictionary, disabled: String = "") -> Dictionary:
 	# 預覽不執行日循環/戰鬥，其他交易使用正式 rollback 複本並釋快取。
 	var reason: String = disabled
+	# 原snapshot.ts最終鎖優先於既有reason；choice仍走真正預覽（含name-required）。
+	if not c._state.pendingChoices.is_empty() and cmd.v != "choose": reason = "先回應事件"
 	if reason.is_empty() and not cmd.v in ["wait","sortie"]:
 		var trial: Dictionary = Commands.apply_command(c._state,c.db,c.world,cmd,{"releaseTransientCache":true})
 		if not trial.result.ok: reason = Labels.rejection(str(trial.result.error))

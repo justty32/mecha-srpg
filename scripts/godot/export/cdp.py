@@ -22,24 +22,33 @@ class Client:
         self.events = []
         self.responses = {}
         self.event_handler = None
-        key = base64.b64encode(os.urandom(16)).decode()
-        request = (f'GET {parsed.path} HTTP/1.1\r\nHost: 127.0.0.1:{parsed.port}\r\n'
-                   f'Upgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {key}\r\n'
-                   'Sec-WebSocket-Version: 13\r\n\r\n')
-        self.socket.sendall(request.encode())
-        while b'\r\n\r\n' not in self.buffer:
-            if time.monotonic() >= self.deadline:
-                raise TimeoutError('CDP handshake deadline')
-            chunk = self.socket.recv(4096)
-            if not chunk:
-                raise ConnectionError('CDP handshake closed')
-            self.buffer += chunk
-            if len(self.buffer) > 16384:
-                raise ValueError('Oversized CDP handshake')
-        headers, self.buffer = self.buffer.split(b'\r\n\r\n', 1)
-        accept = base64.b64encode(hashlib.sha1((key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').encode()).digest())
-        if not headers.startswith(b'HTTP/1.1 101') or accept not in headers:
-            raise ValueError('Invalid CDP WebSocket handshake')
+        try:
+            key = base64.b64encode(os.urandom(16)).decode()
+            request = (f'GET {parsed.path} HTTP/1.1\r\nHost: 127.0.0.1:{parsed.port}\r\n'
+                       f'Upgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {key}\r\n'
+                       'Sec-WebSocket-Version: 13\r\n\r\n')
+            self.socket.sendall(request.encode())
+            while b'\r\n\r\n' not in self.buffer:
+                if time.monotonic() >= self.deadline:
+                    raise TimeoutError('CDP handshake deadline')
+                self.socket.settimeout(min(1, max(0.001, self.deadline - time.monotonic())))
+                try:
+                    chunk = self.socket.recv(4096)
+                except socket.timeout:
+                    continue
+                if not chunk:
+                    raise ConnectionError('CDP handshake closed')
+                self.buffer += chunk
+                if len(self.buffer) > 16384:
+                    raise ValueError('Oversized CDP handshake')
+            headers, self.buffer = self.buffer.split(b'\r\n\r\n', 1)
+            accept = base64.b64encode(hashlib.sha1((key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').encode()).digest())
+            if not headers.startswith(b'HTTP/1.1 101') or accept not in headers:
+                raise ValueError('Invalid CDP WebSocket handshake')
+            self.socket.settimeout(1)
+        except BaseException:
+            self.socket.close()
+            raise
 
     def _read(self, length):
         while len(self.buffer) < length:

@@ -1,9 +1,12 @@
 """Offline/loopback tests for CDP framing and the bare isolation test server."""
 import functools
+import base64
+import hashlib
 from http.client import HTTPConnection
 import json
 from pathlib import Path
 import struct
+import socket
 import sys
 import threading
 import time
@@ -51,6 +54,49 @@ def client(data):
 
 
 class BrowserTests(unittest.TestCase):
+    def test_real_handshake_waits_for_delayed_response_and_closes_on_deadline(self):
+        for reply in (True, False):
+            with self.subTest(reply=reply), socket.socket() as server:
+                server.bind(('127.0.0.1', 0))
+                server.listen(1)
+                server.settimeout(4)
+                closed = threading.Event()
+                errors = []
+                def serve():
+                    try:
+                        with server.accept()[0] as peer:
+                            peer.settimeout(4)
+                            request = b''
+                            while b'\r\n\r\n' not in request:
+                                request += peer.recv(4096)
+                            if reply:
+                                key = next(line.split(b': ', 1)[1] for line in request.split(b'\r\n')
+                                           if line.startswith(b'Sec-WebSocket-Key:'))
+                                time.sleep(1.2)
+                                accept = base64.b64encode(hashlib.sha1(key + b'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest())
+                                peer.sendall(b'HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n'
+                                             b'Connection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + b'\r\n\r\n')
+                            if peer.recv(1) == b'':
+                                closed.set()
+                    except BaseException as error:
+                        errors.append(error)
+                thread = threading.Thread(target=serve, daemon=True)
+                thread.start()
+                url = 'ws://127.0.0.1:' + str(server.getsockname()[1]) + '/devtools/browser/test'
+                began = time.monotonic()
+                if reply:
+                    connected = Client(url, began + 4)
+                    self.assertGreaterEqual(time.monotonic() - began, 1.1)
+                    connected.close()
+                else:
+                    with self.assertRaisesRegex(TimeoutError, 'handshake deadline'):
+                        Client(url, began + 0.25)
+                    self.assertLess(time.monotonic() - began, 1.5)
+                thread.join(timeout=4)
+                self.assertFalse(thread.is_alive())
+                self.assertEqual(errors, [])
+                self.assertTrue(closed.is_set())
+
     def test_port_file_write_lock_is_bounded_and_bad_port_rejected(self):
         port = Mock()
         port.read_text.side_effect = [PermissionError('write locked'), '', '12345\n/devtools/browser/owned\n']

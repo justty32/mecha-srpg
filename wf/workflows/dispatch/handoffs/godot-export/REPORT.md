@@ -37,3 +37,11 @@ root追加授權的profile收口已落地：唯一manifest現66stage，預設rel
 最後Chrome92967在CDP WebSocket handshake recv逾時，18.686秒，尚未Page/App，states=[]；沒有取得COI/worker/READY值。最新Web包只可稱匯出／PCK已驗，功能READY未驗。舊Web148.969秒真READY保留為舊快照證據。依battle不重試；自有browser35800/server39816及50631 listener均離場，browser tree cleanup true，無本線live。證據browser-20261208-162444-91874000/evidence.json。
 
 最終source metadata只讀清點：game385檔7595bytes、tests230檔4536bytes、assets109檔86630bytes、addons46檔2843bytes，總770檔101604bytes，最大1030bytes。這是全部metadata當下數量，非宣稱全由本線新增；未stage或刪除。UI營運首次頁basic最後124，未驗保紅；新路由60/0是owner source證據，不冒稱已測新包deepURL。
+
+## 握手缺陷修後最終補驗（16:38）
+
+root另授工具窄修與同成品唯一重驗。cdp.py握手原socket1秒timeout未retry，現暫時timeout等至原deadline，保HTTP/accept驗證，constructor失敗即關自有socket。真loopback延遲1.2秒後成功及0.25秒deadline失敗／peer EOF清理皆驗；受影響test_browser僅跑一次8/8。未改遊戲或重匯。
+
+同最新Web包Chrome95192實際0／166.813秒，SUCCESS true；裸server無COOP/COEP、子路徑／完整query保留、COI與SAB true、SW activated/controller正確、8workers。RELEASE_READY sessionBuilt/jobCompleted/accepted皆true、command1、beforeHash20c855a82fead34d→afterHashcab5088953a65ed6；worker69.561秒，性能未宣稱達標。證據browser-20261208-163532-592289200/evidence.json。14自有Chrome handles皆自然退出，forcedfalse／treeKilledfalse；server24360、Chrome28328及51704 listener均離場，無本線live。這次確證取代前節『最新Web READY未驗』狀態，前輪紅證據保留。
+
+新UI Vm.button研究預覽窄修在本次已匯出成品之後，未包含於此成品；其必要UI頁gate另由root安排，不以Web READY替代營運頁驗收。
